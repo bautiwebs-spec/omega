@@ -88,7 +88,7 @@ export const produccionCargada = [
   { p: 'P2 · 2027', TP: '63.000 + 30.000', PE: '210.000 + 100.000', DH: '41.000 + 10.000', nota: 'Japón + USA; DH USA a media carga' },
   { p: 'P3 · 2028', TP: '63.000 + 31.500', PE: '210.000 + 105.000', DH: '42.000 + 17.000', nota: 'DH real 61.028' },
   { p: 'P4 · 2029', TP: '63.000 + 31.500', PE: '210.000 + 105.000', DH: '42.000 + 21.000', nota: 'todo a capacidad' },
-  { p: 'P5 · 2030', TP: '63.000 + 63.000', PE: '210.000 + 210.000', DH: '42.000 + 42.000', nota: 'cuarta planta (2ª en USA)' },
+  { p: 'P5 · 2030', TP: '63.000 + 63.000', PE: '210.000 + 210.000', DH: '42.000 + 42.000', nota: 'cuarta planta (segunda en USA)' },
 ];
 
 // Costo unitario y margen por producto (Diagnóstico; Informes 1, 2, 3, 5 §3g)

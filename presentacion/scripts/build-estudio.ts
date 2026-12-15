@@ -8,7 +8,7 @@ import { HOJAS } from '../src/slides/annex';
 import { PREGUNTAS } from '../src/preguntas';
 import { TEAM } from '../src/data';
 
-const out = path.resolve(process.argv[2] ?? '../entregables/OMEGA_Material_de_estudio.docx');
+const out = path.resolve(process.argv[2] ?? '../entregables/V3/OMEGA_Material_de_estudio_V3.docx');
 const md = out.replace(/\.docx$/, '.md');
 const esc = (s: string) => s.replace(/\|/g, '\\|');
 const ref = (ids: string[]) => ids.map((id) => {
@@ -33,9 +33,9 @@ L.push('| Bloque | Tema | Diapositivas (en orden de exposición) | Duración sug
 L.push(`| A | La compañía, diagnóstico, estrategia y P1 | ${rango('portada', 'p1-resultado')} | 5–6 min |`);
 L.push(`| B | Expansión (P2), competencia, marketing y precios | ${rango('p2-seleccion', 'p2-costo')} y luego ${rango('mercado-juega', 'comercial')} | 6–7 min |`);
 L.push(`| C | Consolidación (P3), rentabilidad (P4) y producción | ${rango('p3', 'p4-resultado')} y luego ${slideNum('operativa')} | 4–5 min |`);
-L.push(`| D | Decisión final (P5), economía, cash flow, finanzas y balance | ${rango('p5-decision', 'p5-resultado')} y luego ${rango('ingresos', 'cierre')} | 7–8 min |`);
+L.push(`| D | Decisión final (P5), economía, cash flow, finanzas y balance | ${rango('p5-decision', 'tablero')} y luego ${rango('ingresos', 'cierre')} | 7–8 min |`);
 L.push('');
-L.push('Recomendaciones: (1) A presenta al equipo y anuncia los cuatro bloques. (2) En cada cambio de turno, una frase puente ("esta expansión cambió la competencia en USA, que explica…"). (3) El bloque C es más corto: que esa persona tome además las preguntas de innovación, tecnología y hojas del simulador (Anexo A0). (4) Asignen los nombres a cada bloque según el tema que cada uno domine mejor.');
+L.push('Recomendaciones: (1) A presenta al equipo y anuncia los cuatro bloques. (2) En cada cambio de turno, una frase puente ("esta expansión cambió la competencia en USA, que explica…"). (3) El bloque C es más corto: que esa persona tome además las preguntas de innovación, tecnología y hojas del simulador (sección «Hojas del simulador» de este documento y el Tablero de decisiones de la presentación). (4) Asignen los nombres a cada bloque según el tema que cada uno domine mejor.');
 L.push('');
 
 L.push('# Mapa temático de la presentación', '');
@@ -78,6 +78,7 @@ L.push('- **Fuentes 2030:** ventas $113,7M. **Usos:** operación $85,4M, fábric
 L.push('');
 
 L.push('# Hojas del simulador', '');
+L.push(`Cómo funciona cada hoja del simulador. Esta explicación queda solo en este documento: en la presentación, las decisiones de cada hoja están integradas en los capítulos de cada período y resumidas en el Tablero de decisiones (diapositiva ${slideNum('tablero')}).`, '');
 L.push('| Hoja | Qué se decide | Qué hizo OMEGA | A qué afecta |', '|---|---|---|---|');
 HOJAS.forEach(([a, b, c, d]) => L.push(`| ${esc(a)} | ${esc(b)} | ${esc(c)} | ${esc(d)} |`));
 L.push('');

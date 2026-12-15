@@ -21,7 +21,7 @@ export function MercadoJuega() {
   const sx = lin(0, 42, 0, 330);
   return (
     <>
-      <Eyebrow acc="Acto 3" rest="Competencia" />
+      <Eyebrow acc="Acto 3" sec={0} />
       <Source>Diagnóstico §1 · Informes 1, 2, 3, 5 §3d · Planes 2–5 §3</Source>
       <Title w={1600}>El mercado también juega: <span className="sub">cada decisión respondió a lo que hacían los demás.</span></Title>
       <Box x={120} y={318} w={1180} className="rv" d={1}>
@@ -70,7 +70,7 @@ export function Marketing4P() {
   ];
   return (
     <>
-      <Eyebrow acc="Acto 3" rest="Marketing" />
+      <Eyebrow acc="Acto 3" sec={1} />
       <Source>Diagnóstico §3, §5 · Planes 1–5 §3–§4 · Informes 1–5 §3c</Source>
       <Title w={1600}>Marketing: la diferenciación aplicada <span className="sub">a producto, precio, plaza y promoción.</span></Title>
       <Box x={120} y={320} w={1060}>
@@ -119,15 +119,15 @@ export function Precios() {
   const sx = lin(0, 5, X0, X1); const sy = lin(215, 265, Y0, Y1);
   const line = (v: number[]) => v.map((p, i) => `${sx(i)},${sy(p)}`).join(' ');
   const crit: [string, string, string][] = [
-    ['Demanda vs. capacidad', 'Si sobra demanda, el precio sube sin perder unidades.', 'TP +4,4% en P1 (99% de planta); +3–5% en P4 con demanda 60% mayor.'],
-    ['Posicionamiento', 'Diferenciados, pero debajo de la referencia: la marca justifica el precio, no un sobreprecio.', 'Japón 250 / 72 / 705 contra referencia 260 / 70 / 720.'],
-    ['Competencia', 'El rival directo fija el techo en la línea más sensible.', 'PE a 74 con Delta en 72 perdió 14,9%; en P5 bajamos a 72.'],
-    ['Mercado', 'Cada mercado tiene su referencia y su renta.', 'USA 205 / 61 / 660 (referencia 200 / 60 / 650).'],
-    ['Capacidad nueva', 'Con más capacidad que demanda sobrante, subir dejaría stock.', 'P5: precios quietos al sumar la 2ª planta.'],
+    ['Demanda vs. capacidad', 'Subimos donde la demanda superaba lo que podíamos producir.', 'TP 228 → 238 en P1 (planta al 99%); +3–5% en P4 con demanda 60% mayor.'],
+    ['Posicionamiento', 'Diferenciados, pero debajo de la referencia de cada mercado: la marca sostuvo el precio.', 'Japón 250 / 72 / 705 contra referencia 260 / 70 / 720.'],
+    ['Competencia', 'En Pequeño Electrodoméstico, Delta marcó el techo.', 'A 74 con Delta en 72 perdimos 14,9%; en P5 bajamos a 72.'],
+    ['Mercado', 'USA se preció distinto: otra referencia, marca nueva y Gama como rival.', 'Entrada 195 / 59 / 640; P4 205 / 61 / 660 (ref. 200 / 60 / 650).'],
+    ['Capacidad nueva', 'En P5 no subimos: la segunda planta igualaba capacidad y demanda.', 'Precios quietos salvo PE en Japón.'],
   ];
   return (
     <>
-      <Eyebrow acc="Acto 3" rest="Precios" />
+      <Eyebrow acc="Acto 3" sec={1} />
       <Source>Diagnóstico · Planes 1–5 §3–§4 · Informes 1–3, 5 §3d</Source>
       <Title w={1600}>Precio: lo fijamos mirando demanda, competencia y capacidad, <span className="sub">no solo el costo.</span></Title>
       <svg width="1920" height="1080" className="abs" style={{ inset: 0 }} role="img" aria-label="Precio de TecnoPersonal en Japón: Omega, Delta y referencia">
@@ -147,7 +147,7 @@ export function Precios() {
         {SHORT.map((s, i) => <text key={s} x={sx(i)} y={Y0 + 36} fontSize="15" fontFamily={M} fill="#77746C" textAnchor="middle">{s}</text>)}
       </svg>
       <Box x={120} y={840} w={880} className="rv" d={4} style={{ fontSize: 18, lineHeight: 1.45, color: '#3D3C38' }}>
-        En 2025 Delta vendía más barato; desde P1 Omega quedó <b>por debajo de Delta</b> en TecnoPersonal: diferenciados sin ser los más caros.
+        En 2025 Delta vendía más barato; desde P1 Omega quedó <b>por debajo de Delta</b> en TecnoPersonal. En 2030: Japón con marca 100 y TP al 96% de la referencia; USA con marca 82–87 y precios apenas sobre la referencia (205 vs. 200).
       </Box>
       <Box x={1100} y={320} w={700} className="rv" d={3}>
         <div className="lbl" style={upper}>Criterios que usamos</div>
@@ -182,7 +182,7 @@ export function CuentaResultados() {
   let level = 0;
   return (
     <>
-      <Eyebrow acc="Acto 3" rest="Economía · cuenta de resultados 2030" />
+      <Eyebrow acc="Acto 3" sec={3} />
       <Source>Reconstrucción propia: Informe 5 §3b, §3e · planilla D5 filas 14–22 · Diagnóstico §4</Source>
       <Title w={1600}>De cada $100 vendidos quedaron $16,5 de resultado neto: <span className="sub">así se construye.</span></Title>
       <svg width="1920" height="1080" className="abs" style={{ inset: 0 }} role="img" aria-label="Cascada de la cuenta de resultados 2030">
@@ -207,17 +207,23 @@ export function CuentaResultados() {
         <text x={x0 + 2 * (bw + gap) + bw / 2} y={base - sy(cuenta.margenBruto[k]) + 50} fontSize="12" fontFamily={M} fill="#fff" textAnchor="middle">"margen"</text>
       </svg>
       <Box x={1270} y={320} w={530} className="rv" d={9}>
-        <div className="lbl" style={upper}>Qué incluye cada línea</div>
+        <div className="lbl" style={upper}>Composición 2030 ($M)</div>
         <div style={{ fontSize: 17, lineHeight: 1.45, marginTop: 10 }}>
           <b>Costo de ventas</b> = fabricación 55,72 + logística 2,17 + calidad 0,22.<br />
           <b>Gastos operativos</b> = marketing 7,29 + personal 4,98 + I+D 3,65 + generales 11,56 + otros 1,50*.
         </div>
         <div style={{ marginTop: 22, background: '#E9E5DA', padding: '16px 20px' }}>
-          <div style={{ fontSize: 21, fontWeight: 600 }}>Si cae el resultado bruto, ¿es costo o gasto?</div>
-          <div style={{ fontSize: 17, lineHeight: 1.42, marginTop: 8 }}>Es <b>costo</b>: solo lo mueven precio, unidades, mezcla de productos, costo unitario y logística. Los gastos (marketing, I+D, personal) bajan el resultado operativo, no el bruto.</div>
-          <div style={{ fontSize: 16, lineHeight: 1.42, marginTop: 10, color: '#3D3C38' }}><b className="dec">Caso OMEGA 2029 → 2030:</b> el margen bruto bajó de 50% a 49% (costo unitario con depreciación de la planta nueva y logística +78,4%), pero en pesos subió +$12,0M porque vendimos 31% más.</div>
+          <div style={{ fontSize: 21, fontWeight: 600 }}>Qué movió el resultado entre 2029 y 2030</div>
+          {[
+            ['Volumen', 'Unidades +31,3% con la segunda planta: ingresos +30,4%.'],
+            ['Costo unitario', 'TP 105,9 → 107,4 · PE 27,2 → 27,6 · DH 383,3 → 389,6: la planta nueva sumó depreciación.'],
+            ['Logística', '$1,22M → $2,17M: la producción de USA se vendió en Japón.'],
+            ['Margen bruto', '50% → 49%, pero +$12,0M en pesos por el volumen.'],
+            ['Gastos operativos', '+17,2%, menos que las ventas: el resultado operativo pasó de 21,6% a 23,4% de los ingresos.'],
+          ].map(([k, v]) => <div key={k} style={{ fontSize: 15.5, lineHeight: 1.38, marginTop: 7 }}><b>{k}.</b> {v}</div>)}
         </div>
-        <div className="lbl" style={{ marginTop: 14, fontSize: 13, lineHeight: 1.4 }}>* $1,5M por año que las fuentes no desagregan. No son gastos: la fábrica (inversión, va al activo) ni la amortización del préstamo (solo salida de caja).</div>
+        <div style={{ fontSize: 16, lineHeight: 1.4, marginTop: 14 }}><b className="dec">→</b> Ese resultado, sumado a la caja acumulada, pagó la segunda planta sin deuda.</div>
+        <div className="lbl" style={{ marginTop: 10, fontSize: 13, lineHeight: 1.4 }}>* $1,5M por año que las fuentes no desagregan. 48,9% es el "margen sobre ingresos" que informa el simulador (49%).</div>
       </Box>
     </>
   );
@@ -249,7 +255,7 @@ export function CashFlow() {
   ];
   return (
     <>
-      <Eyebrow acc="Acto 3" rest="Finanzas · cash flow" />
+      <Eyebrow acc="Acto 3" sec={3} />
       <Source>Planillas de cash flow D3–D5 (filas 7–40) · Informes 2 y 5 §3f · Plan 2 §8 · Plan 5 §8–§9</Source>
       <Title w={1600}>Dos fábricas, dos formas de pagarlas: <span className="sub">de dónde vino la plata y adónde fue.</span></Title>
       <Box x={120} y={322} w={1060}>
@@ -276,11 +282,11 @@ export function CashFlow() {
             <span>{a}</span><span className="mono" style={{ fontSize: 15 }}>{b}</span><span className="mono" style={{ fontSize: 15 }}>{c}</span>
           </div>
         ))}
-        <div style={{ fontSize: 16, lineHeight: 1.42, marginTop: 14, color: '#C8CCD6' }}>Con préstamo crece el pasivo y el riesgo; con caja baja la liquidez pero mejora la solvencia.</div>
+        <div style={{ fontSize: 16, lineHeight: 1.42, marginTop: 14, color: '#C8CCD6' }}>2027: el préstamo sumó $20M de pasivo y los intereses llegaron a $1,42M en 2028. 2030: la planta salió de la caja propia; el pasivo pasó de $29,4M a $30,4M y el endeudamiento bajó a 0,35.</div>
       </Box>
       <Box x={120} y={830} w={1680} className="rv" d={12} style={{ borderTop: '1px solid rgba(243,240,232,.16)', paddingTop: 16, display: 'grid', gridTemplateColumns: '1.3fr 1fr', gap: 40 }}>
-        <div style={{ fontSize: 18, lineHeight: 1.45, color: '#C8CCD6' }}><b style={{ color: '#F3F0E8' }}>Económico ≠ financiero.</b> En 2030 ganamos $18,8M y la caja bajó $8,1M: la fábrica es inversión (no gasto), la depreciación es gasto sin salida de caja y la amortización del préstamo es salida de caja sin ser gasto.</div>
-        <div className="mono" style={{ fontSize: 15, lineHeight: 1.8, color: '#8C93A6' }}>Liquidez = caja disponible · Solvencia = pasivo ÷ patrimonio · Rentabilidad = ROE 7,1% → 21,9%</div>
+        <div style={{ fontSize: 18, lineHeight: 1.45, color: '#C8CCD6' }}><b style={{ color: '#F3F0E8' }}>Resultado y caja no coinciden.</b> En 2030 OMEGA ganó $18,8M y su caja bajó $8,1M: pagó la planta ($31,5M) con fondos propios, amortizó $1,76M del préstamo y distribuyó $2,6M de dividendos. La planilla de la cátedra cierra en $0,42M porque descuenta la depreciación incluida en fabricación.</div>
+        <div className="mono" style={{ fontSize: 15, lineHeight: 1.8, color: '#8C93A6' }}>2030 · caja $31,3M · endeudamiento 0,35 · ROE 21,9%<br />2027 · caja $12,1M · endeudamiento 0,61 · ROE 16,6%</div>
       </Box>
     </>
   );
@@ -299,7 +305,7 @@ export function Interdependencia() {
   const colW = 1680 / nodes.length;
   return (
     <>
-      <Eyebrow acc="Acto 3" rest="Interdependencia" />
+      <Eyebrow acc="Acto 3" sec={4} />
       <Source>Informes 1–5 §3–§4 · Planes 2–5</Source>
       <Title w={1600}>Una decisión mueve toda la empresa: <span className="sub">ninguna área decide sola.</span></Title>
       <Box x={120} y={318} w={1680} className="rv" d={1}>

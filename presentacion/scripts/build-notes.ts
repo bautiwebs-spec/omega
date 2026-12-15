@@ -6,7 +6,7 @@ import { NOTAS, TRAZABILIDAD, CONTRADICCIONES } from '../src/notes';
 import { SLIDES } from '../src/slides/index';
 import { TEAM } from '../src/data';
 
-const outDocx = path.resolve(process.argv[2] ?? '../entregables/OMEGA_Notas_de_exposicion.docx');
+const outDocx = path.resolve(process.argv[2] ?? '../entregables/V3/OMEGA_Notas_de_exposicion_V3.docx');
 const outMd = outDocx.replace(/\.docx$/, '.md');
 const esc = (s: string) => s.replace(/\|/g, '\\|');
 

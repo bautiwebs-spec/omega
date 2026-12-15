@@ -1,10 +1,10 @@
 import type { ComponentType } from 'react';
 import { Portada, EmpresaRecibida, Diagnostico, CincoDecisiones } from './act1';
 import { P2Mapa, P2Costo } from './act2';
-import { P1Decision, P1Resultado, P2Seleccion, P3, P4Decision, P4Resultado, P5Decision, P5Resultado } from './act2v';
+import { P1Decision, P1Resultado, P2Seleccion, P3, P4Decision, P4Resultado, P5Decision, P5Resultado, Tablero } from './act2v';
 import { EvolucionValor, IngresosResultados, Comercial, Operativa, Financiera } from './act3';
 import { GanarVsValer, Balance, Cierre } from './act45';
-import { A0, A1, A2, A3, A4, A5, A6, A7, A8, A9 } from './annex';
+import { A1, A2, A3, A4, A5, A6, A7, A8, A9 } from './annex';
 import { QueEsOmega, Estrategia } from './intro';
 import { MercadoJuega, Marketing4P, Precios, CuentaResultados, CashFlow, Interdependencia } from './areas';
 
@@ -29,6 +29,7 @@ export const SLIDES: SlideDef[] = [
   { id: 'p4-resultado', name: 'P4 · Resultados', theme: 'paper2', C: P4Resultado, act: 'Acto 2 · Cinco períodos' },
   { id: 'p5-decision', name: 'P5 · La decisión final', theme: 'dark', C: P5Decision, chapter: true, curtain: { num: '05', title: 'La decisión final', bg: '#F3F0E8', fg: '#0E1424', accent: '#2F5BFF' }, act: 'Acto 2 · Cinco períodos' },
   { id: 'p5-resultado', name: 'P5 · Resultados', theme: 'light', C: P5Resultado, act: 'Acto 2 · Cinco períodos' },
+  { id: 'tablero', name: 'Tablero de decisiones', theme: 'light', C: Tablero, act: 'Acto 2 · Cinco períodos' },
   { id: 'mercado-juega', name: 'El mercado también juega', theme: 'dark', C: MercadoJuega, chapter: true, curtain: { num: 'Acto 3', title: 'Las áreas de la empresa', bg: '#141B2D', fg: '#F3F0E8', accent: '#35D0E8' }, act: 'Acto 3 · Las áreas de la empresa' },
   { id: 'valor', name: 'Evolución del valor', theme: 'graphite', C: EvolucionValor, act: 'Acto 3 · Las áreas de la empresa' },
   { id: 'marketing', name: 'Marketing: las 4P', theme: 'light', C: Marketing4P, act: 'Acto 3 · Las áreas de la empresa' },
@@ -43,7 +44,6 @@ export const SLIDES: SlideDef[] = [
   { id: 'ganar-valer', name: 'Ganar más no es valer más', theme: 'blue', C: GanarVsValer, chapter: true, curtain: { num: 'Acto 4', title: 'Balance estratégico', bg: '#0A0F1E', fg: '#F3F0E8', accent: '#5B82FF' }, act: 'Acto 4 · Balance estratégico' },
   { id: 'balance', name: 'Qué aprendimos', theme: 'light', C: Balance, act: 'Acto 4 · Balance estratégico' },
   { id: 'cierre', name: 'Cierre', theme: 'light', C: Cierre, chapter: true, act: 'Acto 5 · Cierre' },
-  { id: 'a0', name: 'A0 · Hojas del simulador', theme: 'light', C: A0, annex: true, act: 'Anexo' },
   { id: 'a1', name: 'A1 · Precios', theme: 'light', C: A1, annex: true, act: 'Anexo' },
   { id: 'a2', name: 'A2 · Presupuestos', theme: 'light', C: A2, annex: true, act: 'Anexo' },
   { id: 'a3', name: 'A3 · Producción y capacidad', theme: 'light', C: A3, annex: true, act: 'Anexo' },
@@ -68,6 +68,6 @@ export const TEMAS: { t: string; ids: string[] }[] = [
   { t: 'Economía · resultados', ids: ['cuenta', 'ingresos', 'p5-resultado', 'a5', 'a9'] },
   { t: 'Finanzas · cash flow', ids: ['cashflow', 'financiera', 'p2-costo', 'p5-decision', 'a6', 'a7'] },
   { t: 'Valor de la compañía', ids: ['valor', 'ganar-valer', 'a8'] },
-  { t: 'Hojas del simulador', ids: ['a0'] },
+  { t: 'Decisiones por área (las hojas)', ids: ['tablero', 'decisiones'] },
   { t: 'Balance y aprendizajes', ids: ['interdependencia', 'balance', 'cierre'] },
 ];

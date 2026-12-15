@@ -15,7 +15,7 @@ export function EvolucionValor() {
   const ann: [number, string][] = [[1, '+10,98%'], [2, '+2,19%'], [3, '+5,87%'], [4, '+1,59%'], [5, '+0,45%']];
   return (
     <>
-      <Eyebrow acc="Acto 3" rest="Valor de la compañía" />
+      <Eyebrow acc="Acto 3" sec={0} />
       <Source>Informes 1, 2, 3, 5 §3a · Plan 5 §0</Source>
       <Title w={1500}>De 3.139 a 3.847 puntos: <span className="hl">+22,6%</span>. <span className="sub">Primeros en 2028, segundos al cierre, a 44 puntos de Beta.</span></Title>
       <svg width="1920" height="1080" className="abs" style={{ inset: 0 }} role="img" aria-label="Evolución del valor de las cinco compañías">
@@ -52,7 +52,7 @@ export function IngresosResultados() {
   return (
     <>
       <div className="abs" style={{ left: 680, top: 0, width: 1240, height: 1080, background: '#E9E5DA' }} />
-      <Eyebrow acc="Acto 3" rest="Ingresos y resultados" />
+      <Eyebrow acc="Acto 3" sec={3} />
       <Source>Diagnóstico §4 · Informes 1–5 §3b, §3e · Plan 5 §0</Source>
       <Box x={120} y={150} w={500} className="rv">
         <h2 style={{ fontWeight: 500, fontSize: 54, lineHeight: 1.06, letterSpacing: '-.03em' }}>Ingresos ×2,35 y resultado ×5,87: <span className="muted">crecimos más en rentabilidad que en tamaño.</span></h2>
@@ -120,7 +120,7 @@ export function Comercial() {
   ];
   return (
     <>
-      <Eyebrow acc="Acto 3" rest="Evolución comercial" />
+      <Eyebrow acc="Acto 3" sec={1} />
       <Source>Informes 1–5 §3b, §3c · Plan 5 §0 · Diagnóstico</Source>
       <Title w={1560}>De un mercado a dos, <span className="sub">con la marca y la innovación más altas del sector al cierre.</span></Title>
       <svg width="1920" height="1080" className="abs" style={{ inset: 0 }} role="img" aria-label="Unidades vendidas por mercado">
@@ -160,7 +160,7 @@ export function Comercial() {
           </div>
         ))}
         <div className="rv" style={{ ...d(9), borderTop: '2px solid #0E1424', paddingTop: 14, fontSize: 19, lineHeight: 1.4 }}>
-          <b>Precio:</b> TecnoPersonal Japón 228 → 250; entrada a USA debajo de la referencia (195 / 59 / 640) y suba a 205 / 61 / 660 en P4.
+          <b>Posicionamiento:</b> innovación 8 / 8 / 8 frente a referencias de Japón 7 / 6 / 6 y USA 7 / 6 / 5. Esa ventaja, con la marca en 96, sostuvo precios cerca de la referencia (TP Japón 228 → 250).
         </div>
       </Box>
     </>
@@ -176,7 +176,7 @@ export function Operativa() {
   const shade = (v: number | null) => v == null ? 'transparent' : `rgba(47,91,255,${0.12 + ((v - 50) / 50) * 0.75})`;
   return (
     <>
-      <Eyebrow acc="Acto 3" rest="Evolución operativa" />
+      <Eyebrow acc="Acto 3" sec={2} />
       <Source>Planes 1–5 (capacidad) · Informes 1–5 (unidades, ocupación, costo unitario)</Source>
       <Title w={1560}>Duplicamos la capacidad <span className="sub">y aun así la demanda fue siempre mayor.</span></Title>
       <svg width="1920" height="1080" className="abs" style={{ inset: 0 }} role="img" aria-label="Capacidad instalada y unidades vendidas">
@@ -220,7 +220,7 @@ export function Operativa() {
             ))}
           </tbody>
         </table>
-        <div style={{ fontSize: 18, lineHeight: 1.38, marginTop: 14, color: '#3D3C38' }}>La tecnología (7 → 10) bajó el costo hasta 2028. Con la escala en el máximo, desde 2029 ya no baja.</div>
+        <div style={{ fontSize: 18, lineHeight: 1.38, marginTop: 14, color: '#3D3C38' }}>La tecnología (7 → 10) bajó el costo hasta 2028. Con la escala en el máximo, desde 2029 ya no baja. Logística sobre ventas: 1,3% · 1,7% · 2,0% · 1,4% · 1,9% (2026–2030): producir en destino la contiene; enviar de USA a Japón la sube (2027 y 2030).</div>
       </Box>
     </>
   );
@@ -234,7 +234,7 @@ export function Financiera() {
   const comp: [string, number][] = [['Omega', 0.35], ['Delta', 0.20], ['Gama', 0.15], ['Alfa', 0.10], ['Beta', 0.08]];
   return (
     <>
-      <Eyebrow acc="Acto 3" rest="Evolución financiera" />
+      <Eyebrow acc="Acto 3" sec={3} />
       <Source>Informes 1–5 §3f · Plan 5 §0 · planillas de cash flow (D3, D4, D5)</Source>
       <Title w={1560}>El préstamo de 2027 financió la expansión; <span className="sub">lo licuamos con utilidades retenidas, sin pedir más deuda.</span></Title>
       <svg width="1920" height="1080" className="abs" style={{ inset: 0 }} role="img" aria-label="Caja, préstamo y endeudamiento">
@@ -256,7 +256,7 @@ export function Financiera() {
           );
         })}
         <line x1={x0 - 10} x2={x0 + 6 * (gw + gap)} y1={base} y2={base} stroke="#F3F0E8" strokeOpacity=".4" />
-        <text x="120" y="770" fontSize="16" fontFamily={M} fill="#8C93A6" letterSpacing="2">ENDEUDAMIENTO (PASIVO / PATRIMONIO) · EL MÁS ALTO DEL SECTOR DESDE 2027</text>
+        <text x="120" y="770" fontSize="16" fontFamily={M} fill="#8C93A6" letterSpacing="2">ENDEUDAMIENTO DE OMEGA · EL MÁS ALTO DEL SECTOR DESDE 2027</text>
         <polyline className="draw" pathLength={1} style={d(6)} fill="none" stroke="#D9363E" strokeWidth="4" points={serie.endeudamiento.map((v, i) => `${x0 + 58 + i * (gw + gap)},${930 - ey(v)}`).join(' ')} />
         {serie.endeudamiento.map((v, i) => (
           <g key={i}>

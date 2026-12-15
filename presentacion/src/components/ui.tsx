@@ -28,13 +28,23 @@ export function Num({ v, fmt, delay = 300 }: { v: number; fmt: (x: number) => st
   return <span style={{ fontVariantNumeric: 'tabular-nums' }}>{fmt(x)}</span>;
 }
 
-export const Eyebrow = ({ num, acc, rest }: { num?: string; acc?: string; rest: string }) => (
-  <div className="eyebrow">
-    {num && <span className="num">{num} </span>}
-    {acc && <span className="acc">{acc} </span>}
-    <span className="rest">· {rest}</span>
-  </div>
-);
+const SECCIONES: Record<string, string[]> = {
+  'Acto 1': ['La compañía', 'Punto de partida', 'Diagnóstico', 'Estrategia'],
+  'Acto 3': ['Competencia', 'Marketing y precios', 'Producción', 'Economía y finanzas', 'Síntesis'],
+};
+/** Encabezado. Con `sec`, muestra las secciones del acto y resalta la actual (conecta las diapositivas del acto). */
+export const Eyebrow = ({ num, acc, rest, sec }: { num?: string; acc?: string; rest?: string; sec?: number }) => {
+  const items = acc && sec != null ? SECCIONES[acc] : null;
+  return (
+    <div className="eyebrow">
+      {num && <span className="num">{num} </span>}
+      {acc && <span className="acc">{acc} </span>}
+      {items ? (
+        <span className="secs">{items.map((t, i) => <span key={t} className={i === sec ? 'sec on' : 'sec'}>{t}</span>)}</span>
+      ) : <span className="rest">· {rest}</span>}
+    </div>
+  );
+};
 
 export const Source = ({ children }: { children: ReactNode }) => <div className="source">Fuente: {children}</div>;
 

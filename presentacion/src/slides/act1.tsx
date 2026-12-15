@@ -1,4 +1,4 @@
-import { Box, Concepts, Eyebrow, Source, Title, lin } from '../components/ui';
+import { Box, Eyebrow, Source, Title, lin } from '../components/ui';
 import { TEAM, serie, SHORT } from '../data';
 
 /* 1 · Portada */
@@ -59,7 +59,7 @@ function OccBar({ name, v, y }: { name: string; v: number; y: number }) {
 export function EmpresaRecibida() {
   return (
     <>
-      <Eyebrow acc="Acto 1" rest="El punto de partida · 2025" />
+      <Eyebrow acc="Acto 1" sec={1} />
       <Source>Diagnóstico §1, §4, §5 · Plan 1 §0</Source>
       <Title w={1500}>Recibimos la marca y la tecnología más altas del sector, <span className="sub">en la compañía más chica y con un solo mercado.</span></Title>
       <Box x={120} y={370} w={980}>
@@ -96,7 +96,6 @@ export function EmpresaRecibida() {
           <div className="small" style={{ color: '#3D3C38', fontSize: 19, marginTop: 8 }}>Participación en Japón de <b>49% a 43%</b>: el mercado creció 19,5% y nuestros ingresos 7,3%. El freno fue la capacidad.</div>
         </div>
       </Box>
-      <Concepts items={['Análisis interno', 'Capacidad instalada', 'Participación de mercado', 'Indicadores de gestión']} bottom={70} />
     </>
   );
 }
@@ -121,7 +120,7 @@ const pestel: [string, string][] = [
 export function Diagnostico() {
   return (
     <>
-      <Eyebrow acc="Acto 1" rest="Diagnóstico estratégico" />
+      <Eyebrow acc="Acto 1" sec={2} />
       <Source>Diagnóstico §1 (PESTEL, FODA), §3 (Porter), §6 (5 fuerzas)</Source>
       <Title w={1560}>Estrategia de diferenciación: <span className="sub">competir con marca, tecnología e innovación, no con precio.</span></Title>
       <Box x={120} y={318} w={1240}>

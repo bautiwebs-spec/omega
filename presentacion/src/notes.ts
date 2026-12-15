@@ -382,6 +382,20 @@ export const NOTAS: Nota[] = [
     ],
   },
   {
+    id: 'tablero',
+    objetivo: 'Cerrar el recorrido por períodos mostrando que cada hoja del simulador se decidió en función de la misma estrategia.',
+    decir: [
+      'Este tablero resume las nueve hojas en los cinco períodos. Las dos columnas destacadas son las fábricas: todo lo demás se movió para llenarlas, venderlas y pagarlas.',
+      'Producción siempre al tope de lo que la demanda permitía; precios solo donde sobraba demanda (P1 y P4) o para igualar a Delta (P5).',
+      'Innovación subió un grado cada vez que pudimos (salvo P2, donde la sostuvimos y el parámetro lo castigó); tecnología llegó a 10 en P3 y después solo mantenimiento.',
+      'Financiación: un solo préstamo, el de 2027, y dividendos decrecientes (80 → 20%) para retener caja y pagar la segunda planta sin deuda.',
+      'Los informes del consultor se compraron un período antes de cada decisión grande; en P5 no, porque llegarían después del final.',
+    ],
+    datos: ['Valor 3.483 → 3.560 → 3.769 (1°) → 3.829 → 3.847', 'Innovación $1,85M → $3,15M · niveles 7/4/4 → 8/8/8', 'Promoción $4,6M → $7,0M', 'Préstamo LP $20M al 6,3% (P2)', 'Informes $70k / $60k / $40k / $50k / —'],
+    conceptos: [],
+    preguntas: [],
+  },
+  {
     id: 'valor',
     objetivo: 'Integrar la evolución del valor de las cinco compañías.',
     decir: [

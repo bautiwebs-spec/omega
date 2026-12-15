@@ -156,3 +156,11 @@ table.t td.neg { color: var(--risk); }
 .tema-l:hover, .tema-l:focus-visible { color: #fff; background: rgba(91,130,255,.15); }
 .tema-l.now { color: var(--cyan); }
 .tema-n { font: 500 13px var(--mono); color: #8C93A6; display: inline-block; min-width: 38px; }
+
+/* guía de secciones en el encabezado de los actos 1 y 3 */
+.eyebrow .secs { font-size: 15px; letter-spacing: .1em; }
+.eyebrow .sec { opacity: .38; }
+.eyebrow .sec::before { content: '·'; margin: 0 12px; opacity: .6; }
+.eyebrow .sec.on { opacity: 1; font-weight: 500; }
+.light .eyebrow .sec.on, .paper2 .eyebrow .sec.on { color: var(--ink); border-bottom: 2px solid var(--omega); padding-bottom: 4px; }
+.dark .eyebrow .sec.on, .graphite .eyebrow .sec.on { color: #F3F0E8; border-bottom: 2px solid var(--cyan); padding-bottom: 4px; }

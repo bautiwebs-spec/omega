@@ -57,7 +57,7 @@ export function Balance() {
       ['Tecnología 7 → 10', 'costo TP 124,2 → 106,6 hasta 2028'],
       ['Fábrica y mercado juntos', 'ocupación 96,9% el primer año'],
       ['Reasignar el gasto en P3', '+106 puntos de innovación sin gastar más'],
-      ['Pagar la 2ª planta con caja', 'resultado +44,7% y deuda 0,42 → 0,35'],
+      ['Pagar la segunda planta con caja', 'resultado +44,7% y deuda 0,42 → 0,35'],
     ] },
     { t: 'Nos costó', c: 'var(--risk)', i: [
       ['Sostener la innovación en P2', '−61 puntos en el parámetro'],
@@ -73,9 +73,9 @@ export function Balance() {
     ] },
   ];
   const chain = [
-    ['Marketing', 'Promoción e innovación crean demanda. La promoción rinde hasta saturar la marca; después conviene moverla.'],
-    ['Producción', 'La demanda pide capacidad. Producir donde se vende y cargar las plantas según la demanda real.'],
-    ['Finanzas', 'La capacidad pide inversión. La deuda se paga en valor durante varios períodos; la caja propia no.'],
+    ['Marketing', 'Con la marca en 100 en Japón, más promoción no sumaba: el presupuesto pasó a innovación (P3) y a USA (P4–P5).'],
+    ['Producción', 'Las plantas llenas bajaron el costo, pero desde 2027 la demanda siempre superó la capacidad: el límite fue producir, no vender.'],
+    ['Finanzas', 'El préstamo de 2027 pesó en el valor hasta 2030; la segunda planta, pagada con caja, mejoró resultado y solvencia a la vez.'],
   ];
   return (
     <>

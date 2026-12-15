@@ -1,6 +1,6 @@
 // Composiciones variadas del Acto 2 (cada período con su propia estructura visual).
 import type { ReactNode } from 'react';
-import { Box, Concepts, Eyebrow, Kpi, Num, Panel, Source, Thread, Title, lin } from '../components/ui';
+import { Box, Eyebrow, Kpi, Num, Panel, Source, Thread, Title, lin } from '../components/ui';
 import { dec } from '../data';
 
 const M = 'Geist Mono';
@@ -69,7 +69,6 @@ export function P1Decision() {
         {lev.map((l) => <Row key={l[0]} w="230px 330px 1fr" cells={[<b key="a">{l[0]}</b>, <span key="b" className="mono" style={{ fontSize: 18 }}>{l[1]}</span>, <span key="c" style={{ color: '#3D3C38', fontSize: 19 }}>{l[2]}</span>]} />)}
         <div className="lbl" style={{ marginTop: 20 }}><span className="dec">Plan ≠ ejecución:</span> el plan proponía bajar los dividendos a 50%; se mantuvieron en 80%.</div>
       </Box>
-      <Concepts left={800} items={['Capacidad instalada', 'Precio según demanda', 'Costo unitario', 'Planificación']} />
       <Thread now={1} left={800} />
     </>
   );
@@ -167,7 +166,6 @@ export function P2Seleccion() {
         </div>
         <div className="lbl" style={{ marginTop: 18 }}>Fábrica y mercado en el mismo período: la planta abastece USA desde el primer día.</div>
       </Box>
-      <Concepts left={800} items={['Segmentación', 'Análisis de demanda', 'Costos logísticos', 'Inversión']} />
       <Thread now={2} left={800} />
     </>
   );
@@ -346,7 +344,7 @@ export function P5Decision() {
         <div className="lbl" style={{ fontSize: 15 }}><span style={{ color: '#8C93A6' }}>■</span> sin atender (72% / 70% / 73% cubierto) <span style={{ color: '#5B82FF' }}>■</span> una HighTechnology</div>
       </Box>
       <Box x={1330} y={340} w={470} className="rv" d={5}>
-        <div className="lbl" style={{ ...upper, color: 'var(--decision)' }}>Pasivo ÷ patrimonio</div>
+        <div className="lbl" style={{ ...upper, color: 'var(--decision)' }}>Pasivo y patrimonio de OMEGA ($M)</div>
         <svg width="470" height="290" style={{ marginTop: 12 }}>
           {bal.map(([y, pas, pat, rr], i) => (
             <g key={y} transform={`translate(0 ${i * 135 + 6})`}>
@@ -364,7 +362,6 @@ export function P5Decision() {
       <Box x={800} y={790} w={1000} className="rv" d={8} style={{ fontSize: 19, lineHeight: 1.45, color: '#C8CCD6', borderTop: '1px solid rgba(243,240,232,.16)', paddingTop: 16 }}>
         Con préstamo hubiéramos empeorado el único parámetro donde Beta nos sacaba ventaja clara (68 puntos). Además: innovación 7 → 8 en las tres líneas y delegación comercial en USA.
       </Box>
-      <Concepts left={800} items={['Inversión', 'Financiamiento propio', 'Estructura de capital']} />
       <Thread now={5} left={800} />
     </>
   );
@@ -399,6 +396,51 @@ export function P5Resultado() {
         <div style={{ fontSize: 20, lineHeight: 1.5, marginTop: 22, color: '#3D3C38' }}>Ingresos $19,6M (−6,9%) · DomoHogar −38,6% con la marca subiendo de 60 a 87. Logística total +78,4% y margen 50% → 49%.</div>
       </Box>
       <Thread now={5} />
+    </>
+  );
+}
+
+/* Tablero de decisiones: cierre del Acto 2, todas las áreas del simulador período por período */
+export const TABLERO_COLS = ['P1 · 2026', 'P2 · 2027', 'P3 · 2028', 'P4 · 2029*', 'P5 · 2030'];
+export const TABLERO: [string, string[]][] = [
+  ['Estrategia', ['Sin expansión: optimizar · techo de gasto usado 75%', 'Fábrica HighTechnology USA + entrada a USA y Canadá · techo 88%', 'Sin expansión: consolidar', 'Sin expansión: rentabilizar', 'Segunda HighTechnology en USA, pagada con caja']],
+  ['Producción', ['61,8k / 206k / 32k: TP y PE casi al tope, DomoHogar 25k → 32k', '93k / 310k / 51k: Japón completo, DomoHogar USA a media carga', '94,5k / 315k / 59k: TP y PE al máximo', '94,5k / 315k / 63k: las tres líneas a capacidad', '126k / 420k / 84k en cuatro plantas']],
+  ['Precios', ['TP Japón 228 → 238', 'Japón sin cambios · USA 195 / 59 / 640', 'Sin cambios en ambos mercados', 'Japón 250 / 74 / 705 · USA 205 / 61 / 660', 'PE Japón 74 → 72 para igualar a Delta']],
+  ['Promoción', ['$4,6M · segmentos 7 / 6 / 8', '$6,9M (lanzamiento USA $2,3M)', '$6,4M: −$0,6M Japón, + USA', '$6,3M: Japón 3,3 · USA 3,0', '$7,0M + delegación comercial USA']],
+  ['Innovación', ['$1,85M · PE y DH 4 → 5', '$1,85M · se sostuvo 7 / 5 / 5', '$2,2M · PE y DH 5 → 6', '$2,55M · PE y DH 6 → 7', '$3,15M · las tres 7 → 8']],
+  ['Tecnología', ['$0,75M · nivel 7 → 8', '$0,85M · 8 → 9 (tres plantas)', '$1,0M · 9 → 10, el máximo', '$0,4M · mantenimiento', '$0,5M · cuatro plantas']],
+  ['Capacitación', ['$0,7M · innovación y marketing', '$0,9M · logística internacional primero', '$0,9M · dirección, logística y marketing', '$0,9M · compras, marketing e innovación', '$0,9M · + logística internacional (cuarta planta)']],
+  ['Financiación', ['Sin préstamo · dividendos 80%', 'Préstamo LP $20M · dividendos 50%', 'Sin préstamo · 50%', 'Sin préstamo · 30%', 'Sin préstamo · 20%']],
+  ['Informes', ['USA, UE, Japón y demanda ($70k)', 'USA, Japón, demanda y promoción ($60k)', 'USA, demanda y comparativa ($40k)', 'Japón, USA y demanda ($50k)', 'Ninguno: llegarían tarde']],
+];
+export const TABLERO_RES = ['3.483 · 2°', '3.560 · 2°', '3.769 · 1°', '3.829 · 2°', '3.847 · 2°'];
+
+export function Tablero() {
+  const cols = TABLERO_COLS, rows = TABLERO, res = TABLERO_RES;
+  const W = '190px repeat(5, 1fr)';
+  return (
+    <>
+      <Eyebrow acc="Acto 2" rest="Tablero de decisiones" />
+      <Source>Planes 1–5 · Informes 1, 2, 3 y 5 §2 · *P4: Plan 4, confirmado por el punto de partida del Plan 5</Source>
+      <Title w={1600}>Cinco años de decisiones, área por área: <span className="sub">cada hoja del simulador movida con un mismo objetivo.</span></Title>
+      <Box x={120} y={300} w={1680} className="rv" d={1}>
+        <div style={{ display: 'grid', gridTemplateColumns: W, gap: 14, paddingBottom: 8, borderBottom: '2px solid var(--ink)' }}>
+          <span />{cols.map((c, i) => <span key={c} className="mono" style={{ fontSize: 16, color: i === 1 || i === 4 ? 'var(--decision)' : 'var(--mute)', letterSpacing: '.08em' }}>{c}</span>)}
+        </div>
+        {rows.map(([k, v], r) => (
+          <div key={k} className="rv" style={{ ...({ ['--d' as string]: 2 + r }), display: 'grid', gridTemplateColumns: W, gap: 14, padding: '11px 0', borderBottom: '1px solid var(--line)', alignItems: 'baseline' }}>
+            <b style={{ fontSize: 18 }}>{k}</b>
+            {v.map((x, i) => <span key={i} style={{ fontSize: 17, lineHeight: 1.3, color: x.startsWith('Sin ') ? 'var(--mute)' : '#0E1424' }}>{x}</span>)}
+          </div>
+        ))}
+        <div style={{ display: 'grid', gridTemplateColumns: W, gap: 14, padding: '10px 0', background: 'rgba(47,91,255,.07)', alignItems: 'baseline' }}>
+          <b style={{ fontSize: 17, paddingLeft: 8 }}>Valor · puesto</b>
+          {res.map((x, i) => <span key={i} className="mono" style={{ fontSize: 17, fontWeight: 600, color: i === 2 ? 'var(--decision)' : 'var(--omega)' }}>{x}</span>)}
+        </div>
+      </Box>
+      <Box x={120} y={1000} w={1680} className="rv lbl" d={12} style={{ fontSize: 15 }}>
+        Las dos grandes decisiones (columnas destacadas) fueron las fábricas; el resto de las áreas se ajustó cada período para llenarlas, venderlas y pagarlas.
+      </Box>
     </>
   );
 }

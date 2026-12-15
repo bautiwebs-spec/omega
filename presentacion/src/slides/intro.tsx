@@ -23,7 +23,7 @@ function SegBar({ label, s }: { label: string; s: { innov: number; ahorr: number
 export function QueEsOmega() {
   return (
     <>
-      <Eyebrow acc="Acto 1" rest="La compañía" />
+      <Eyebrow acc="Acto 1" sec={0} />
       <Source>Diagnóstico §1, §5 (Canvas) · Plan 1 §1.2 · Informes 2 y 5</Source>
       <Title w={1600}>OMEGA fabrica y vende productos tecnológicos para el hogar, <span className="sub">diferenciados por marca, tecnología e innovación.</span></Title>
       <Box x={120} y={316} w={1680} className="rv" d={1}>
@@ -85,11 +85,11 @@ export function Estrategia() {
   ];
   return (
     <>
-      <Eyebrow acc="Acto 1" rest="Estrategia" />
-      <Source>Diagnóstico §3 · Planes 1–5 · lectura de crecimiento con la matriz de Ansoff (propia)</Source>
+      <Eyebrow acc="Acto 1" sec={3} />
+      <Source>Diagnóstico §3 · Planes 1–5</Source>
       <Title w={1600}>Tres niveles de estrategia: <span className="sub">qué ventaja buscamos, cómo crecemos y cómo lo ejecuta cada área.</span></Title>
       <Box x={120} y={330} w={500} className="rv" d={1} style={{ borderTop: '4px solid var(--cyan)', paddingTop: 18 }}>
-        <div className="mono" style={{ fontSize: 15, color: 'var(--cyan)', ...upper }}>1 · Competitiva (Porter)</div>
+        <div className="mono" style={{ fontSize: 15, color: 'var(--cyan)', ...upper }}>1 · Competitiva</div>
         <div className="big" style={{ fontSize: 58, marginTop: 14 }}>Diferenciación</div>
         <div style={{ fontSize: 20, lineHeight: 1.45, marginTop: 16, color: '#C8CCD6' }}>Marca, tecnología e innovación por encima del rival, con precio cerca de la referencia.</div>
         <div style={{ fontSize: 18, lineHeight: 1.45, marginTop: 14, color: '#8C93A6' }}>No competir por costo contra Delta (mejor margen del sector) ni por escala contra Beta (2,6 veces nuestras unidades).</div>
@@ -114,7 +114,7 @@ export function Estrategia() {
         ))}
       </Box>
       <Box x={120} y={920} w={1680} className="rv lbl" d={5} style={{ fontSize: 16 }}>
-        La competitiva define <b style={{ color: '#F3F0E8' }}>cómo</b> ganamos; la de desarrollo, <b style={{ color: '#F3F0E8' }}>dónde y con qué</b> crecemos; las funcionales, <b style={{ color: '#F3F0E8' }}>qué hace cada área</b> para lograrlo.
+        Las tres se sostienen entre sí: <b style={{ color: '#F3F0E8' }}>la marca y la innovación</b> justificaron el precio, <b style={{ color: '#F3F0E8' }}>las plantas llenas y la tecnología</b> bajaron el costo y <b style={{ color: '#F3F0E8' }}>la caja retenida</b> pagó la segunda planta sin deuda.
       </Box>
     </>
   );

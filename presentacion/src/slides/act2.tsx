@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Box, Concepts, Eyebrow, Kpi, Num, Source, Thread, Title, lin } from '../components/ui';
+import { Box, Eyebrow, Kpi, Num, Source, Thread, Title, lin } from '../components/ui';
 import { dec } from '../data';
 
 const M = 'Geist Mono';
@@ -100,7 +100,6 @@ export function P2Costo() {
           <div style={{ fontSize: 22, lineHeight: 1.4, marginTop: 16 }}><b>El préstamo fue más grande de lo necesario.</b> <span style={{ color: '#B9BECB' }}>Cerramos con $12,1M de caja (estimábamos ≈$5,5M): con $13M a $14M alcanzaba.</span></div>
         </div>
       </Box>
-      <Concepts items={['Financiamiento', 'Riesgo financiero', 'Apalancamiento', 'Indicadores']} />
       <Thread now={2} />
     </>
   );
