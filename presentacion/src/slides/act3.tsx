@@ -15,7 +15,7 @@ export function EvolucionValor() {
   const ann: [number, string][] = [[1, '+10,98%'], [2, '+2,19%'], [3, '+5,87%'], [4, '+1,59%'], [5, '+0,45%']];
   return (
     <>
-      <Eyebrow acc="Acto 3" rest="La evolución global · Valor de la compañía" />
+      <Eyebrow acc="Acto 3" rest="Valor de la compañía" />
       <Source>Informes 1, 2, 3, 5 §3a · Plan 5 §0</Source>
       <Title w={1500}>De 3.139 a 3.847 puntos: <span className="hl">+22,6%</span>. <span className="sub">Primeros en 2028, segundos al cierre, a 44 puntos de Beta.</span></Title>
       <svg width="1920" height="1080" className="abs" style={{ inset: 0 }} role="img" aria-label="Evolución del valor de las cinco compañías">

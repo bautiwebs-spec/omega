@@ -160,3 +160,60 @@ export const A8 = () => (
 );
 
 export const ANNEX_YEARS = YEARS;
+
+/* ---------- Agregados en la auditoría ---------- */
+import { cuenta as cta } from '../data';
+
+export const HOJAS: [string, string, string, string][] = [
+  ['Estratégicas', 'Construir fábricas, abrir mercados; techo de gasto (promoción + innovación + tecnología = % de ingresos del año anterior)', 'P2: HighTechnology USA + entrada a USA. P5: 2ª HighTechnology USA. Techo usado 75% (P1) y 88% (P2)', 'Capacidad, mercados, inversión'],
+  ['Producción', 'Unidades por fábrica y línea; flexibilidad de planta (hasta 16%); cesar producción', 'Plantas a capacidad; DomoHogar ajustado a la demanda (P1–P3)', 'Costo unitario, inventario, ocupación'],
+  ['Precios', 'Precio por producto y mercado (se carga en el período de entrada)', 'Ver A1: subas donde sobraba demanda, PE 74 → 72 en P5', 'Margen, demanda, posición frente al rival'],
+  ['Promoción', 'Presupuesto por producto y mercado; prioridad de segmentos (suma 21); delegación comercial (1,5% de ventas, mín. $200.000)', '$3,7M → $7,0M; prioridad 7/6/8; delegación USA solo en P5', 'Marca → demanda'],
+  ['Innovación de producto', 'Presupuesto por línea (mínimo del manual + adicional); el gasto es acumulativo', 'Niveles 7/4/4 → 8/8/8', 'Parámetro de innovación (premia la mejora); costo de componentes (hasta +28%)'],
+  ['Tecnología industrial', 'Presupuesto por tipo de fábrica (HighTechnology hasta nivel 10)', '7 → 10; mantenimiento desde P4', 'Costo unitario, capacidad, fiabilidad'],
+  ['Capacitación', 'Presupuesto y prioridad de 7 áreas (suma 21)', '$580k → $900k; prioridades según el período', 'Capacidades de organización (rendimiento del gasto)'],
+  ['Financiación', 'Préstamo corto y largo plazo, dividendos; si falta caja: Crédito Extraordinario', 'LP $20M (P2); dividendos 80 → 50 → 30 → 20%; nunca Crédito Extraordinario', 'Endeudamiento, gastos financieros, caja'],
+  ['Informes del consultor', 'Informes de mercado e internos (demanda estimada vs. ventas, inversión en promoción, comparativa)', 'Comprados P1–P4 ($70k, $60k, $40k, $50k); ninguno en P5', 'Información para decidir'],
+  ['Resultados', 'Cuenta de resultados, balance, indicadores y Valor de la compañía (6 parámetros)', '—', 'Evaluación del período'],
+];
+
+export const A0 = () => (
+  <A code="A0" title="Hojas del simulador: qué se decide en cada una" src="Planes 1–5 (incluido el orden de carga) · Informes 1–5" note="Reconstruido desde los planes e informes: no se dispuso de capturas de las pantallas del simulador ni del manual completo.">
+    <div style={{ display: 'grid', gridTemplateColumns: '210px 1fr 1fr 330px', gap: 18, padding: '0 0 10px', borderBottom: '2px solid var(--ink)' }} className="lbl">
+      <span>HOJA</span><span>QUÉ SE DECIDE</span><span>QUÉ HIZO OMEGA</span><span>A QUÉ AFECTA</span>
+    </div>
+    {HOJAS.map(([h, a, b, c]) => (
+      <div key={h} style={{ display: 'grid', gridTemplateColumns: '210px 1fr 1fr 330px', gap: 18, padding: '9px 0', borderBottom: '1px solid var(--line)', fontSize: 16, lineHeight: 1.32 }}>
+        <b>{h}</b><span>{a}</span><span>{b}</span><span style={{ color: '#3D3C38' }}>{c}</span>
+      </div>
+    ))}
+  </A>
+);
+
+export const A9 = () => {
+  const f = (v: number | null) => (v == null ? '—' : n(v));
+  const rows: [string, (number | null)[], boolean?][] = [
+    ['Ingresos por ventas', cta.ingresos, true],
+    ['  Fabricación', cta.fabricacion], ['  Logística', cta.logistica], ['  Calidad y pérdidas', cta.calidad],
+    ['Costo de ventas', cta.costoVentas, true],
+    ['Margen bruto', cta.margenBruto, true],
+    ['Gastos operativos', cta.gastosOp],
+    ['Resultado operativo', cta.resOperativo, true],
+    ['Gastos financieros', cta.gastosFin],
+    ['Resultado antes de impuestos', cta.resAntesImp, true],
+    ['Impuestos', cta.impuestos],
+    ['Resultado después de impuestos', cta.resNeto, true],
+    ['Amortización del préstamo (caja, no gasto)', cta.amortizacionPrestamo],
+  ];
+  return (
+    <A code="A9" title="Cuenta de resultados reconstruida 2025–2030" src="Diagnóstico §4 (2025) · planillas D3–D5 filas 14–22 · Informes 1–5 §3b" note="Margen sobre ingresos del simulador = margen bruto ÷ ingresos. Gastos operativos incluyen $1.500.000 anuales no desagregados (diferencia constante con el resultado operativo informado). Calidad 2026–2028 derivada: fila 20 − impuestos − amortización.">
+      <table className="t" style={{ fontSize: 16 }}>
+        <thead><tr><th>Concepto</th>{cta.anios.map((a) => <th key={a}>{a}</th>)}</tr></thead>
+        <tbody>
+          {rows.map(([k, v, b]) => <tr key={k} className={b ? 'tot' : ''}><td style={{ whiteSpace: 'pre' }}>{k}</td>{v.map((x, i) => <td key={i}>{f(x)}</td>)}</tr>)}
+          <tr className="hi"><td><b>Margen bruto / ingresos</b></td>{cta.margenBruto.map((m, i) => <td key={i}><b>{dec((m / cta.ingresos[i]) * 100, 1)}%</b></td>)}</tr>
+        </tbody>
+      </table>
+    </A>
+  );
+};

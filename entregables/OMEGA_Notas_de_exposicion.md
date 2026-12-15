@@ -8,7 +8,7 @@ toc-title: "Índice"
 
 # Cómo usar este documento
 
-La presentación tiene 22 diapositivas principales y un anexo de 8 tablas (tecla **A** en la versión web). Las diapositivas muestran solo lo esencial; la explicación está acá.
+La presentación tiene 30 diapositivas principales y un anexo de 10 tablas (tecla **A** en la versión web; **T** abre el índice por temas). Las diapositivas muestran solo lo esencial; la explicación está acá.
 
 Para cada diapositiva: **objetivo**, **qué decir**, **datos para recordar**, **conceptos teóricos** y **preguntas probables con respuesta y fuente**. Al final: matriz de trazabilidad y registro de contradicciones entre documentos.
 
@@ -21,31 +21,39 @@ Para cada diapositiva: **objetivo**, **qué decir**, **datos para recordar**, **
 | # | Diapositiva | Idea en una frase |
 |---|---|---|
 | 1 | Portada | Presentar al equipo y la tesis de la exposición en una frase. |
-| 2 | La empresa que recibimos | Mostrar qué empresa recibimos: líder en intangibles, rezagada en tamaño y concentrada en un mercado. |
-| 3 | Diagnóstico estratégico | Sintetizar FODA, PESTEL y 5 fuerzas y justificar la estrategia genérica. |
-| 4 | Cinco decisiones | Dar el mapa del Acto 2: cinco decisiones con su resultado en valor. |
-| 5 | P1 · Optimizar antes de expandir | Justificar por qué en P1 no salimos a otro mercado y qué palancas usamos. |
-| 6 | P1 · Resultados | Mostrar que P1 funcionó y que dejó en evidencia el límite de capacidad. |
-| 7 | P2 · Por qué USA | Defender la elección de USA y de una fábrica HighTechnology en USA. |
-| 8 | P2 · La expansión | El momento visual de la expansión: qué pasó en cada mercado. |
-| 9 | P2 · El costo de crecer | Explicar honestamente por qué el valor creció poco y qué aprendimos. |
-| 10 | P3 · Consolidar y corregir | Mostrar la consolidación: mismo gasto, reasignado, y la corrección del error de innovación. |
-| 11 | P4 · Rentabilidad y eficiencia | Explicar la lógica de rentabilidad: margen por unidad, precio y retorno marginal. |
-| 12 | P4 · Resultados | Mostrar el efecto del precio en el margen y el resultado, y el efecto no buscado. |
-| 13 | P5 · La decisión final | Defender la segunda planta en USA pagada con caja propia en el último período. |
-| 14 | P5 · Resultados | Mostrar el mejor año económico y explicar honestamente qué no salió como se planeó. |
-| 15 | Evolución del valor | Integrar la evolución del valor de las cinco compañías. |
-| 16 | Ingresos y resultados | Mostrar que la rentabilidad creció más que el tamaño. |
-| 17 | Evolución comercial | Integrar mercados, participación, marca, innovación y precio. |
-| 18 | Evolución operativa | Integrar capacidad, ocupación, demanda insatisfecha y costos. |
-| 19 | Evolución financiera | Integrar caja, deuda, dividendos y rentabilidad. |
-| 20 | Ganar más no es valer más | Responder por qué maximizar resultados no siempre maximiza el valor. |
-| 21 | Qué aprendimos | Autocrítica con evidencia y aprendizajes por área. |
-| 22 | Cierre | Cerrar con la comparación 2025-2030 y el aprendizaje principal. |
+| 2 | Qué es OMEGA | Presentar la compañía antes de cualquier decisión: qué vende, dónde, a quién y cómo gana dinero (pedido explícito de la profesora). |
+| 3 | La empresa que recibimos | Mostrar qué empresa recibimos: líder en intangibles, rezagada en tamaño y concentrada en un mercado. |
+| 4 | Diagnóstico estratégico | Sintetizar FODA, PESTEL y 5 fuerzas y justificar la estrategia genérica. |
+| 5 | Tres niveles de estrategia | Distinguir los tres niveles de estrategia: competitiva, de desarrollo y funcionales. |
+| 6 | Cinco decisiones | Dar el mapa del Acto 2: cinco decisiones con su resultado en valor. |
+| 7 | P1 · Optimizar antes de expandir | Justificar por qué en P1 no salimos a otro mercado y qué palancas usamos. |
+| 8 | P1 · Resultados | Mostrar que P1 funcionó y que dejó en evidencia el límite de capacidad. |
+| 9 | P2 · Por qué USA | Defender la elección de USA y de una fábrica HighTechnology en USA. |
+| 10 | P2 · La expansión | El momento visual de la expansión: qué pasó en cada mercado. |
+| 11 | P2 · El costo de crecer | Explicar honestamente por qué el valor creció poco y qué aprendimos. |
+| 12 | P3 · Consolidar y corregir | Mostrar la consolidación: mismo gasto, reasignado, y la corrección del error de innovación. |
+| 13 | P4 · Rentabilidad y eficiencia | Explicar la lógica de rentabilidad: margen por unidad, precio y retorno marginal. |
+| 14 | P4 · Resultados | Mostrar el efecto del precio en el margen y el resultado, y el efecto no buscado. |
+| 15 | P5 · La decisión final | Defender la segunda planta en USA pagada con caja propia en el último período. |
+| 16 | P5 · Resultados | Mostrar el mejor año económico y explicar honestamente qué no salió como se planeó. |
+| 17 | El mercado también juega | Demostrar que las decisiones dependieron de los movimientos de la competencia (pedido del segundo correo). |
+| 18 | Evolución del valor | Integrar la evolución del valor de las cinco compañías. |
+| 19 | Marketing: las 4P | Mostrar la estrategia de marketing completa, con las 4P aplicadas a OMEGA. |
+| 20 | Precios: criterios | Explicar los criterios de fijación de precios con ejemplos de los cinco períodos. |
+| 21 | Evolución comercial | Integrar mercados, participación, marca, innovación y precio. |
+| 22 | Producción y capacidad | Integrar capacidad, ocupación, demanda insatisfecha y costos. |
+| 23 | Ingresos y resultados | Mostrar que la rentabilidad creció más que el tamaño. |
+| 24 | Cuenta de resultados | Interpretar la cuenta de resultados: qué afecta al resultado bruto, operativo y neto (pregunta explícita de la profesora). |
+| 25 | Cash flow: fuentes y usos | Explicar de dónde vino y adónde fue la plata, y comparar las dos formas de financiar las fábricas. |
+| 26 | Evolución financiera | Integrar caja, deuda, dividendos y rentabilidad. |
+| 27 | Interdependencia entre áreas | Mostrar que marketing, producción y finanzas están conectados, con cinco casos reales. |
+| 28 | Ganar más no es valer más | Responder por qué maximizar resultados no siempre maximiza el valor. |
+| 29 | Qué aprendimos | Autocrítica con evidencia y aprendizajes por área. |
+| 30 | Cierre | Cerrar con la comparación 2025-2030 y el aprendizaje principal. |
 
 # 1. Portada
 
-*Acto 1 · El punto de partida*
+*Acto 1 · La compañía*
 
 **Objetivo.** Presentar al equipo y la tesis de la exposición en una frase.
 
@@ -69,9 +77,42 @@ Para cada diapositiva: **objetivo**, **qué decir**, **datos para recordar**, **
 >
 > **R:** Porque desde el diagnóstico elegimos diferenciación (marca, tecnología, innovación) y nunca competimos por precio bajo: todas las decisiones de precio, promoción, innovación e inversión se explican desde ahí.
 
-# 2. La empresa que recibimos
+# 2. Qué es OMEGA
 
-*Acto 1 · El punto de partida*
+*Acto 1 · La compañía*
+
+**Objetivo.** Presentar la compañía antes de cualquier decisión: qué vende, dónde, a quién y cómo gana dinero (pedido explícito de la profesora).
+
+**Qué explicar oralmente**
+
+- OMEGA es una de las cinco compañías del simulador (Alfa, Beta, Delta, Gama y Omega). Fabrica y vende productos tecnológicos para el hogar en tres líneas: TecnoPersonal, Pequeño Electrodoméstico y DomoHogar.
+- En 2025 DomoHogar era la línea que más facturaba ($19,0M), Pequeño Electrodoméstico la de más unidades (204.607) y TecnoPersonal la más limitada por capacidad (cubría el 54% de su demanda).
+- Empezamos vendiendo solo en Japón y Corea con dos fábricas HighTechnology en Japón; terminamos en Japón y Corea + USA y Canadá, con cuatro HighTechnology (2 en Japón y 2 en USA).
+- Clientes: el simulador distingue Innovadores, Ahorradores y Conservadores. En Japón son 15 / 57 / 28%; en USA 24 / 45 / 31%. Priorizamos 7 / 6 / 8 porque Innovadores y Conservadores valoran marca y tecnología.
+- Cómo genera valor: vender con un precio respaldado por la marca, con plantas llenas y deuda controlada. El simulador mide el Valor de la compañía con seis parámetros ponderados.
+
+**Datos para recordar**
+
+- Ingresos 2025 por línea: TP $14,1M · PE $15,1M · DH $19,0M
+- Precios 2025: 228 / 74 / 685
+- Segmentos Japón 15/57/28 · USA 24/45/31 (Ahorradores USA derivado: 100 − 55)
+- Pesos del valor: 41 / 13 / 13 / 13 / 10 / 10
+
+**Conceptos teóricos relacionados.** Modelo de negocio (Canvas) · Segmentación · Propuesta de valor · Creación de valor
+
+**Preguntas que podría hacer la profesora**
+
+> **P:** ¿Qué vende OMEGA y a quién?
+>
+> **R:** Tres líneas de productos tecnológicos para el hogar. Vende a consumidores de Japón y Corea (y desde 2027 de USA y Canadá), priorizando Innovadores y Conservadores, que valoran marca y tecnología más que precio (Diagnóstico §5).
+
+> **P:** ¿Cómo se mide si a la empresa le fue bien?
+>
+> **R:** Con el Valor de la compañía: Resultados Económicos 41%, Participación 13%, Marca 13%, Innovación 13%, Endeudamiento 10% y Tecnología 10%. El manual pide crecer al menos 8% por período (Informe 5 §3a; Diagnóstico §2).
+
+# 3. La empresa que recibimos
+
+*Acto 1 · La compañía*
 
 **Objetivo.** Mostrar qué empresa recibimos: líder en intangibles, rezagada en tamaño y concentrada en un mercado.
 
@@ -103,9 +144,9 @@ Para cada diapositiva: **objetivo**, **qué decir**, **datos para recordar**, **
 >
 > **R:** Valor de la compañía, marca, unidades, participación, margen, resultado neto, innovación, endeudamiento, inventario sobre ventas y ocupación de fábricas (Diagnóstico §2).
 
-# 3. Diagnóstico estratégico
+# 4. Diagnóstico estratégico
 
-*Acto 1 · El punto de partida*
+*Acto 1 · La compañía*
 
 **Objetivo.** Sintetizar FODA, PESTEL y 5 fuerzas y justificar la estrategia genérica.
 
@@ -135,7 +176,38 @@ Para cada diapositiva: **objetivo**, **qué decir**, **datos para recordar**, **
 >
 > **R:** La rivalidad: cinco compañías con fábricas cerca del límite (87% a 93% de ocupación), que iban a salir a buscar mercados nuevos, y Delta como único rival en Japón con precios más bajos.
 
-# 4. Cinco decisiones
+# 5. Tres niveles de estrategia
+
+*Acto 1 · La compañía*
+
+**Objetivo.** Distinguir los tres niveles de estrategia: competitiva, de desarrollo y funcionales.
+
+**Qué explicar oralmente**
+
+- Estrategia competitiva (Porter): diferenciación. Competimos con marca, tecnología e innovación, no con el precio más bajo. Delta tenía mejores costos y margen; Beta, escala.
+- Estrategia de desarrollo y crecimiento: es el camino por el que crecimos. Leído con la matriz de Ansoff: 2026 penetración (rentabilizar Japón), 2027 desarrollo de mercado (USA con fábrica propia), 2028 consolidación, 2029 rentabilidad y 2030 ampliación de capacidad. Siempre crecimiento orgánico, con los mismos productos.
+- Estrategias funcionales: marketing (segmentos 7/6/8, marca, promoción donde rinde), producción (HighTechnology, producir donde se vende, plantas llenas, tecnología) y finanzas (deuda baja, préstamo a largo plazo solo para invertir, retener utilidades).
+- La lectura con Ansoff es nuestra; los documentos describen las decisiones, no usan ese nombre.
+
+**Datos para recordar**
+
+- Delta: margen 49% en 2025 (mejor del sector)
+- Beta: 763.465 u. (2,6 veces OMEGA)
+- Préstamo LP $20M solo en 2027; nunca Crédito Extraordinario
+
+**Conceptos teóricos relacionados.** Estrategia genérica de Porter · Matriz de Ansoff · Estrategias funcionales · Crecimiento orgánico
+
+**Preguntas que podría hacer la profesora**
+
+> **P:** ¿Cuál es la diferencia entre la estrategia competitiva y la de desarrollo?
+>
+> **R:** La competitiva dice cómo le ganamos al rival (diferenciación). La de desarrollo dice dónde y con qué crecemos: primero en el mismo mercado, después abriendo USA, después ampliando capacidad.
+
+> **P:** ¿Una empresa diferenciada puede bajar precios?
+>
+> **R:** Sí, si el precio queda fuera de mercado en una línea sensible. En P5 bajamos PE de 74 a 72 para igualar a Delta: a 74 había perdido 14,9% de unidades. La diferenciación no es cobrar siempre más, es no competir por ser el más barato.
+
+# 6. Cinco decisiones
 
 *Acto 2 · Cinco períodos*
 
@@ -161,7 +233,7 @@ Para cada diapositiva: **objetivo**, **qué decir**, **datos para recordar**, **
 >
 > **R:** La del P2 (fábrica en USA + entrada al mercado en el mismo período): transformó la empresa (de 2 a 3 fábricas, de 1 a 2 mercados, resultado +99,5%), aunque también trajo el endeudamiento que nos frenó después.
 
-# 5. P1 · Optimizar antes de expandir
+# 7. P1 · Optimizar antes de expandir
 
 *Acto 2 · Cinco períodos*
 
@@ -201,7 +273,7 @@ Para cada diapositiva: **objetivo**, **qué decir**, **datos para recordar**, **
 >
 > **R:** El plan lo proponía para proteger la caja, pero finalmente quedó en 80% (Informe 1 §2g). No tuvo impacto negativo: la caja llegó a $10,1M.
 
-# 6. P1 · Resultados
+# 8. P1 · Resultados
 
 *Acto 2 · Cinco períodos*
 
@@ -236,7 +308,7 @@ Para cada diapositiva: **objetivo**, **qué decir**, **datos para recordar**, **
 >
 > **R:** Aplicando la baja del costo unitario (TP 124,2→116,4; PE 30,3→28,8; DH 426,4→405,1) a las unidades producidas (Informe 1 §4d).
 
-# 7. P2 · Por qué USA
+# 9. P2 · Por qué USA
 
 *Acto 2 · Cinco períodos*
 
@@ -272,7 +344,7 @@ Para cada diapositiva: **objetivo**, **qué decir**, **datos para recordar**, **
 >
 > **R:** Porque entrábamos con marca cero. El aprendizaje de Delta en UE fue que entrar a la referencia obligó a bajar precio después. Entramos entre Gama y la referencia, apoyados en mejor innovación (Plan 2 §3).
 
-# 8. P2 · La expansión
+# 10. P2 · La expansión
 
 *Acto 2 · Cinco períodos*
 
@@ -305,7 +377,7 @@ Para cada diapositiva: **objetivo**, **qué decir**, **datos para recordar**, **
 >
 > **R:** Con un orden de carga: primero se compró la fábrica, se verificó que aparecieran sus filas de producción y recién después se tildó el mercado nuevo (Plan 2 §11.1).
 
-# 9. P2 · El costo de crecer
+# 11. P2 · El costo de crecer
 
 *Acto 2 · Cinco períodos*
 
@@ -342,7 +414,7 @@ Para cada diapositiva: **objetivo**, **qué decir**, **datos para recordar**, **
 >
 > **R:** Porque el parámetro premia la mejora del período: Beta, con nivel 3, obtuvo el máximo (601). Lo confirmamos en P3, cuando subir un grado sumó 106 puntos (Informe 2 §3a, Informe 3 §3a).
 
-# 10. P3 · Consolidar y corregir
+# 12. P3 · Consolidar y corregir
 
 *Acto 2 · Cinco períodos*
 
@@ -381,7 +453,7 @@ Para cada diapositiva: **objetivo**, **qué decir**, **datos para recordar**, **
 >
 > **R:** Al cargar la planta de 10.000 a 17.000 unidades, los costos fijos de la línea se repartieron entre más unidades (de $431 a $377).
 
-# 11. P4 · Rentabilidad y eficiencia
+# 13. P4 · Rentabilidad y eficiencia
 
 *Acto 2 · Cinco períodos*
 
@@ -419,7 +491,7 @@ Para cada diapositiva: **objetivo**, **qué decir**, **datos para recordar**, **
 >
 > **R:** Hubo un error en la simulación en ese período. Los datos de 2029 están en el punto de partida del Plan 5 y en la columna 2029 del Informe 5.
 
-# 12. P4 · Resultados
+# 14. P4 · Resultados
 
 *Acto 2 · Cinco períodos*
 
@@ -454,7 +526,7 @@ Para cada diapositiva: **objetivo**, **qué decir**, **datos para recordar**, **
 >
 > **R:** Principalmente Endeudamiento y Solvencia: 68 puntos detrás de Beta (Plan 5 §0).
 
-# 13. P5 · La decisión final
+# 15. P5 · La decisión final
 
 *Acto 2 · Cinco períodos*
 
@@ -493,7 +565,7 @@ Para cada diapositiva: **objetivo**, **qué decir**, **datos para recordar**, **
 >
 > **R:** En la planilla de la cátedra el saldo 2030 queda en $417.768 (proyectábamos entre −$2M y +$1M), porque el modelo descuenta depreciación. La caja real del balance cerró en $31,3M (Plan 5 §9, Informe 5 §3f).
 
-# 14. P5 · Resultados
+# 16. P5 · Resultados
 
 *Acto 2 · Cinco períodos*
 
@@ -526,9 +598,47 @@ Para cada diapositiva: **objetivo**, **qué decir**, **datos para recordar**, **
 >
 > **R:** Reforzar antes la presencia comercial en USA (la delegación se instaló recién en P5) para que la producción local se vendiera localmente y evitar el flete a Japón.
 
-# 15. Evolución del valor
+# 17. El mercado también juega
 
-*Acto 3 · La evolución global*
+*Acto 3 · Las áreas de la empresa*
+
+**Objetivo.** Demostrar que las decisiones dependieron de los movimientos de la competencia (pedido del segundo correo).
+
+**Qué explicar oralmente**
+
+- El simulador es un entorno competitivo: cada período leímos qué hicieron los rivales y ajustamos.
+- Japón: Delta era nuestro único rival. En 2025 vendía más barato y nos sacó 6 puntos de participación. No respondimos bajando precios (sería perder la diferenciación), sino con marca e innovación. Cuando Delta subió precios en P1, quedamos más baratos que ella sin bajar los nuestros.
+- USA: Gama era el único rival y no cubría la demanda. Entramos un poco por encima de Gama y debajo de la referencia; cuando Gama subió a la referencia, quedamos los más baratos. Después entraron dos rivales nuevos.
+- P4: con Delta en 250 / 72 / 710 subimos precios, pero en Pequeño Electrodoméstico nos pasamos (74 contra 72) y perdimos 14,9%.
+- El ranking: en P3 fuimos primeros con Beta penalizada; al final Beta ganó $40,5M antes de impuestos contra $25,4M y tenía deuda 0,08 contra 0,35. Mejorar nosotros no alcanza si el rival mejora más.
+- Aclarar: mostramos lo observado en los informes; no conocemos las intenciones de los rivales.
+
+**Datos para recordar**
+
+- Delta 2025: 224 / 68 / 680; Japón 51% → 57% de las unidades
+- Delta: 242/70/710 (P1) · 250/72/710 (P2–P4) · 258/73/720 (P5)
+- Gama USA: 190/58/630 → 200/60/650
+- Resultado antes de impuestos Omega vs Beta: 5,99/9,93 · 11,94/25,42 · 14,58/26,42 · —/— · 25,37/40,50 ($M)
+
+**Conceptos teóricos relacionados.** Análisis competitivo · Rivalidad (5 fuerzas) · Posicionamiento relativo · Teoría de juegos (acción y reacción)
+
+**Preguntas que podría hacer la profesora**
+
+> **P:** ¿Cómo influyeron Delta y Gama en sus decisiones?
+>
+> **R:** Delta fijó el techo de precio en Japón (por eso PE volvió a 72) y su suba de P1 nos dejó más baratos sin bajar. Gama dejaba demanda sin cubrir en USA: esa fue la oportunidad que justificó la fábrica, y su suba a la referencia nos dejó como opción más barata.
+
+> **P:** ¿Por qué Beta terminó arriba si ustedes tuvieron su mejor año?
+>
+> **R:** Porque el valor se mide contra el sector. Beta ganó $40,5M antes de impuestos (nosotros $25,4M) y tenía endeudamiento 0,08 (nosotros 0,35). Empatamos en participación, innovación y tecnología; perdimos en Resultados Económicos (1.436 vs 1.459) y Endeudamiento (335 vs 394).
+
+> **P:** ¿Qué datos de la competencia no tienen?
+>
+> **R:** Del período 4 no hay informe, así que no tenemos el resultado ni el margen de Beta en 2029; solo el ranking de valor (Plan 5 §0, Informe 5).
+
+# 18. Evolución del valor
+
+*Acto 3 · Las áreas de la empresa*
 
 **Objetivo.** Integrar la evolución del valor de las cinco compañías.
 
@@ -553,9 +663,131 @@ Para cada diapositiva: **objetivo**, **qué decir**, **datos para recordar**, **
 >
 > **R:** Solo en P1 (+10,98%). En el total de la etapa el valor creció 22,6%, con P2 +2,19%, P3 +5,87%, P4 +1,59% y P5 +0,45%.
 
-# 16. Ingresos y resultados
+# 19. Marketing: las 4P
 
-*Acto 3 · La evolución global*
+*Acto 3 · Las áreas de la empresa*
+
+**Objetivo.** Mostrar la estrategia de marketing completa, con las 4P aplicadas a OMEGA.
+
+**Qué explicar oralmente**
+
+- Producto: tres líneas con innovación siempre en o por encima de la referencia (terminamos 8/8/8, la más alta del sector) y la marca como activo central (55 → 96).
+- Precio: posicionado cerca de la referencia, sin ser el más barato; sube donde la demanda supera la capacidad. En USA entramos debajo de la referencia porque la marca arrancaba en cero.
+- Plaza: de Japón y Corea a USA y Canadá. Elegimos USA porque es el mercado con más Innovadores + Conservadores (55%) y mayor renta; producimos en destino (flete cat. 1). La delegación comercial apoya promoción y logística; se instaló recién en P5.
+- Promoción: de $3,7M a $7,0M, con prioridad de segmentos 7/6/8. Medimos el retorno con la marca y las ventas: cuando la marca llegó a 100 en Japón, movimos presupuesto a USA.
+- Autocrítica: en P5 la promoción en USA subió la marca 22–27 puntos pero las ventas en USA crecieron solo 11,1%.
+
+**Datos para recordar**
+
+- Promoción total: 3,715 · 4,6 · 6,9 · 6,4 · 6,3 · 7,0 $M
+- Delegación USA P5: $294.157 (1,5% de ventas USA)
+- Marca USA 26/27/26 → 82/84/87
+
+**Conceptos teóricos relacionados.** Marketing mix (4P) · Segmentación y posicionamiento · Valor de marca · Retorno de la inversión comercial
+
+**Preguntas que podría hacer la profesora**
+
+> **P:** ¿Cuál fue la estrategia de marketing?
+>
+> **R:** Diferenciación: posicionarnos por marca e innovación en los segmentos que menos miran el precio (Innovadores y Conservadores), con precios cerca de la referencia y promoción concentrada donde todavía sube la marca.
+
+> **P:** ¿Qué pasa si invierten en marketing con la planta al 100%?
+>
+> **R:** Sube la demanda pero no las ventas: no hay producto. Pasó en P1: la marca subió en las tres líneas, pero solo DomoHogar, que tenía capacidad libre, vendió más (+28,1%). En TP y PE la mejor respuesta fue subir el precio.
+
+> **P:** ¿Para qué sirve la delegación comercial?
+>
+> **R:** Apoya la promoción y la logística en un mercado. Cuesta 1,5% de las ventas del mercado (mínimo $200.000). La instalamos en USA en P5 ($294.157); la marca USA subió 22–27 puntos (Plan 2 §4.2; Informe 5 §2c).
+
+# 20. Precios: criterios
+
+*Acto 3 · Las áreas de la empresa*
+
+**Objetivo.** Explicar los criterios de fijación de precios con ejemplos de los cinco períodos.
+
+**Qué explicar oralmente**
+
+- No fijamos precios solo por costo. Usamos cinco criterios: demanda frente a capacidad, posicionamiento, competencia, mercado y capacidad nueva.
+- Demanda vs. capacidad: si sobra demanda, el precio sube sin perder unidades. TP pasó de 228 a 238 en P1 (planta al 99%) y en P4 subimos 3–5% con la demanda 60% por encima de la capacidad.
+- Competencia: en la línea más sensible el rival marca el techo. PE a 74 con Delta en 72 perdió 14,9%; en P5 volvimos a 72.
+- Mercado: el mismo producto vale distinto en cada mercado porque cada uno tiene su referencia y su renta (Japón 260/70/720, USA 200/60/650).
+- Capacidad nueva: en P5 no subimos porque la segunda planta igualaba capacidad y demanda: subir habría dejado stock.
+- Si subimos demasiado: perdemos unidades frente al rival y, si la demanda cae por debajo de la capacidad, acumulamos inventario.
+
+**Datos para recordar**
+
+- TP Japón Omega: 228 · 238 · 238 · 238 · 250 · 250
+- TP Japón Delta: 224 · 242 · 250 · 250 · 250 · 258
+- Precio medio 2030: TP 239,2 · PE 68,5 · DH 700,2
+
+**Conceptos teóricos relacionados.** Fijación de precios (costo, demanda, competencia) · Elasticidad precio · Posicionamiento · Discriminación de precios por mercado
+
+**Preguntas que podría hacer la profesora**
+
+> **P:** ¿Por qué un mismo producto tiene precios distintos según el mercado?
+>
+> **R:** Porque cada mercado tiene su propio precio de referencia, renta y competidores. En USA la referencia es 200/60/650 y en Japón 260/70/720; por eso TP se vende a 205 en USA y 250 en Japón.
+
+> **P:** ¿Qué relación hay entre demanda insatisfecha y precio?
+>
+> **R:** Si hay más compradores que producto, subir el precio no reduce las ventas (igual vendemos todo) y aumenta el margen. Es lo que hicimos en P1 y P4.
+
+# 21. Evolución comercial
+
+*Acto 3 · Las áreas de la empresa*
+
+**Objetivo.** Integrar mercados, participación, marca, innovación y precio.
+
+**Qué explicar oralmente**
+
+- Pasamos de un mercado a dos; USA llegó a representar hasta 24% de los ingresos (2029) [D: 21,07/87,2].
+- La participación en unidades subió de 13,0% a 15,8% y en ingresos de 18,3% a 23,2%: vendemos más caro que el promedio, coherente con la diferenciación.
+- Marca 55 → 96, innovación 5,0 → 8,0 y tecnología 7 → 10: los tres activos intangibles terminaron primeros o empatados en el primer lugar.
+
+**Datos para recordar**
+
+- Unidades Japón 294.412 → 446.785 · USA 0 → 167.097
+- Marca USA 26 → 87 (DH)
+- Segmentos 7/6/8 desde P1 en ambos mercados
+
+**Conceptos teóricos relacionados.** Marketing mix · Posicionamiento · Valor de marca · Segmentación
+
+**Preguntas que podría hacer la profesora**
+
+> **P:** ¿Por qué la participación en ingresos es mayor que en unidades?
+>
+> **R:** Porque nuestros precios medios son mayores que los del sector: es lo esperable en una estrategia de diferenciación.
+
+# 22. Producción y capacidad
+
+*Acto 3 · Las áreas de la empresa*
+
+**Objetivo.** Integrar capacidad, ocupación, demanda insatisfecha y costos.
+
+**Qué explicar oralmente**
+
+- La capacidad pasó de 309.000 a 630.000 unidades y la ocupación se mantuvo entre 97% y 99% desde 2026.
+- Aun así nunca cubrimos toda la demanda propia: siempre fuimos un negocio limitado por la oferta.
+- El costo unitario bajó hasta 2028 gracias a la tecnología; en 2029-2030 dejó de bajar porque llegamos al nivel máximo y se sumó depreciación.
+
+**Datos para recordar**
+
+- Fábricas 2 → 2 → 3 → 3 → 3 → 4
+- Cobertura TP 54% → 76%; DH 86% → 95%
+- Costo TP 124,2 → 106,6 (2028) → 107,4
+- Inventario siempre ≈5% de las ventas
+
+**Conceptos teóricos relacionados.** Capacidad instalada · Productividad · Economías de escala · Demanda insatisfecha
+
+**Preguntas que podría hacer la profesora**
+
+> **P:** ¿Por qué la cobertura de TP bajó en 2028?
+>
+> **R:** Porque la marca y la innovación generaron más demanda que la capacidad disponible, que no creció ese año (Informe 3 §4b).
+
+# 23. Ingresos y resultados
+
+*Acto 3 · Las áreas de la empresa*
 
 **Objetivo.** Mostrar que la rentabilidad creció más que el tamaño.
 
@@ -581,62 +813,76 @@ Para cada diapositiva: **objetivo**, **qué decir**, **datos para recordar**, **
 >
 > **R:** Es el indicador de margen que informa el simulador para cada compañía (45% en 2025, 49% en 2030). Para el resultado usamos las cifras del estado de resultados de cada informe.
 
-# 17. Evolución comercial
+# 24. Cuenta de resultados
 
-*Acto 3 · La evolución global*
+*Acto 3 · Las áreas de la empresa*
 
-**Objetivo.** Integrar mercados, participación, marca, innovación y precio.
-
-**Qué explicar oralmente**
-
-- Pasamos de un mercado a dos; USA llegó a representar hasta 24% de los ingresos (2029) [D: 21,07/87,2].
-- La participación en unidades subió de 13,0% a 15,8% y en ingresos de 18,3% a 23,2%: vendemos más caro que el promedio, coherente con la diferenciación.
-- Marca 55 → 96, innovación 5,0 → 8,0 y tecnología 7 → 10: los tres activos intangibles terminaron primeros o empatados en el primer lugar.
-
-**Datos para recordar**
-
-- Unidades Japón 294.412 → 446.785 · USA 0 → 167.097
-- Marca USA 26 → 87 (DH)
-- Segmentos 7/6/8 desde P1 en ambos mercados
-
-**Conceptos teóricos relacionados.** Marketing mix · Posicionamiento · Valor de marca · Segmentación
-
-**Preguntas que podría hacer la profesora**
-
-> **P:** ¿Por qué la participación en ingresos es mayor que en unidades?
->
-> **R:** Porque nuestros precios medios son mayores que los del sector: es lo esperable en una estrategia de diferenciación.
-
-# 18. Evolución operativa
-
-*Acto 3 · La evolución global*
-
-**Objetivo.** Integrar capacidad, ocupación, demanda insatisfecha y costos.
+**Objetivo.** Interpretar la cuenta de resultados: qué afecta al resultado bruto, operativo y neto (pregunta explícita de la profesora).
 
 **Qué explicar oralmente**
 
-- La capacidad pasó de 309.000 a 630.000 unidades y la ocupación se mantuvo entre 97% y 99% desde 2026.
-- Aun así nunca cubrimos toda la demanda propia: siempre fuimos un negocio limitado por la oferta.
-- El costo unitario bajó hasta 2028 gracias a la tecnología; en 2029-2030 dejó de bajar porque llegamos al nivel máximo y se sumó depreciación.
+- Ingresos − costo de ventas = margen bruto (en el simulador lo vemos como "margen sobre ingresos": margen bruto ÷ ingresos). En 2030: 113,67 − 58,12 = 55,55 (48,9%).
+- El costo de ventas incluye fabricación (con la depreciación de las plantas), logística y calidad. Si cae el resultado bruto, el problema está en ventas o en costos: precio, unidades, mezcla de productos, costo unitario o logística. No en los gastos.
+- Los gastos operativos (marketing, personal, I+D, generales) llevan del margen bruto al resultado operativo: 55,55 − 28,98 = 26,57.
+- Los gastos financieros (intereses del préstamo) llevan al resultado antes de impuestos: 25,37. Con impuestos del 26% queda el resultado neto: 18,78.
+- Ejemplo real: entre 2029 y 2030 el margen bruto bajó de 50% a 49% porque subió el costo unitario (depreciación de la planta nueva) y la logística (+78,4%), pero en pesos subió $12,0M por el mayor volumen.
+- No confundir: la fábrica es inversión (va al activo y se deprecia), la amortización del préstamo es salida de caja pero no gasto.
 
 **Datos para recordar**
 
-- Fábricas 2 → 2 → 3 → 3 → 3 → 4
-- Cobertura TP 54% → 76%; DH 86% → 95%
-- Costo TP 124,2 → 106,6 (2028) → 107,4
-- Inventario siempre ≈5% de las ventas
+- 2030: ingresos 113,67 · costo de ventas 58,12 · margen bruto 55,55 · gastos op. 28,98 · RO 26,57 · GF 1,19 · RAI 25,37 · impuestos 6,60 · neto 18,78 ($M)
+- Margen bruto/ingresos: 44,6% · 47,5% · 48,1% · 48,5% · 50,0% · 48,9%
+- Gastos operativos incluyen $1,5M/año no desagregados
 
-**Conceptos teóricos relacionados.** Capacidad instalada · Productividad · Economías de escala · Demanda insatisfecha
+**Conceptos teóricos relacionados.** Estado de resultados · Costo vs. gasto · Margen bruto y operativo · Apalancamiento operativo
 
 **Preguntas que podría hacer la profesora**
 
-> **P:** ¿Por qué la cobertura de TP bajó en 2028?
+> **P:** Si cae el resultado bruto, ¿qué revisan primero?
 >
-> **R:** Porque la marca y la innovación generaron más demanda que la capacidad disponible, que no creció ese año (Informe 3 §4b).
+> **R:** Costo unitario por línea, precios y unidades, la mezcla de productos y la logística. Por ejemplo, en 2030 el margen bajó por costo unitario (depreciación de la planta nueva) y logística (envíos de USA a Japón), no por gastos.
 
-# 19. Evolución financiera
+> **P:** ¿Un aumento de ingresos garantiza más rentabilidad?
+>
+> **R:** No necesariamente: si los costos crecen más que los ingresos, el margen baja. En 2030 los costos de fabricación crecieron 31,9% y los ingresos 30,4%: el margen bajó un punto, aunque el resultado creció porque los gastos crecieron menos.
 
-*Acto 3 · La evolución global*
+# 25. Cash flow: fuentes y usos
+
+*Acto 3 · Las áreas de la empresa*
+
+**Objetivo.** Explicar de dónde vino y adónde fue la plata, y comparar las dos formas de financiar las fábricas.
+
+**Qué explicar oralmente**
+
+- El cash flow mide entradas y salidas de dinero; el resultado mide ganancias. Lo usamos para comprobar que cada decisión se podía pagar sin caer en Crédito Extraordinario.
+- 2027: entraron $77,8M de ventas y $20M de préstamo; salieron $63,3M de operación, $32,2M de fábrica, $3,5M de impuestos, calidad y amortización, $2,2M de dividendos y $0,9M de intereses.
+- 2030: entraron $113,7M de ventas; la fábrica ($32,2M) se pagó con caja propia. Salieron $85,4M de operación, $8,6M de impuestos y amortización, $2,6M de dividendos y $1,2M de intereses.
+- Con préstamo (2027): sube el pasivo, el endeudamiento pasa de 0,22 a 0,61 y aparecen intereses (0,26 → 0,87 → 1,42 $M). Con caja (2030): baja la liquidez (39,4 → 31,3) pero el pasivo casi no cambia y el endeudamiento baja a 0,35.
+- Económico ≠ financiero: en 2030 ganamos $18,8M y la caja bajó $8,1M. La planilla de la cátedra cierra en $417.768 porque descuenta la depreciación como si fuera salida de dinero.
+- Liquidez es tener caja; solvencia es poder pagar las deudas (pasivo ÷ patrimonio); rentabilidad es ganar sobre lo invertido (ROE). Una empresa rentable puede quedarse sin caja si invierte o paga dividendos por encima de lo que genera.
+
+**Datos para recordar**
+
+- Planilla: flujo 2027 −24,31M + préstamo 20M; flujo 2030 −16,27M
+- Saldo planilla: 5,72 → 1,41 (2027); 16,69 → 0,42 (2030)
+- Caja balance: 10,1 → 12,1 (2027); 39,4 → 31,3 (2030)
+- Plan 5 proyectaba saldo de planilla entre −2M y +1M: real 0,42M
+
+**Conceptos teóricos relacionados.** Flujo de fondos (fuentes y aplicaciones) · Liquidez, solvencia y rentabilidad · Financiamiento propio vs. ajeno · Presupuesto de caja
+
+**Preguntas que podría hacer la profesora**
+
+> **P:** ¿Puede una empresa tener ganancias y quedarse sin caja?
+>
+> **R:** Sí. La ganancia es económica; la caja depende de cuándo se cobra y se paga y de las inversiones. En 2027 el flujo de la planilla fue −$24,3M (por la fábrica) aunque ganamos $8,8M: por eso pedimos el préstamo.
+
+> **P:** ¿Por qué no usaron toda la caja para cancelar deuda?
+>
+> **R:** El simulador no permite cancelar el préstamo antes de tiempo; solo baja por amortización (Plan 4 §9.1). La caja la usamos para la segunda fábrica, que bajó el endeudamiento al no sumar pasivo.
+
+# 26. Evolución financiera
+
+*Acto 3 · Las áreas de la empresa*
 
 **Objetivo.** Integrar caja, deuda, dividendos y rentabilidad.
 
@@ -667,7 +913,33 @@ Para cada diapositiva: **objetivo**, **qué decir**, **datos para recordar**, **
 >
 > **R:** La planilla registra gastos de fabricación que incluyen depreciación (no es salida de dinero) y la implantación estimada; la caja del balance refleja los movimientos reales (Plan 5 §9).
 
-# 20. Ganar más no es valer más
+# 27. Interdependencia entre áreas
+
+*Acto 3 · Las áreas de la empresa*
+
+**Objetivo.** Mostrar que marketing, producción y finanzas están conectados, con cinco casos reales.
+
+**Qué explicar oralmente**
+
+- La cadena es: marketing genera demanda, producción la convierte en ventas si hay capacidad, ventas y costos dan la rentabilidad, la rentabilidad genera caja, la caja financia inversión y todo termina en el valor.
+- P1: más marca no vendió más donde no había capacidad (solo DomoHogar creció).
+- P3: cargar más la planta de DomoHogar en USA bajó el costo de $431 a $377; si no hubiera demanda, habría sido inventario.
+- P4: subir precio mejoró el margen, pero en PE nos dejó por encima de Delta y perdimos ventas.
+- P2: la fábrica trajo ingresos, pero la deuda le restó valor. P5: las utilidades retenidas pagaron la segunda fábrica sin deuda.
+
+**Datos para recordar**
+
+- DH 2026 +28,1% · DH USA $431 → $377 · margen 48 → 50% · PE Japón −14,9% · endeudamiento 0,61 · caja $39,4M
+
+**Conceptos teóricos relacionados.** Enfoque sistémico · Interdependencia funcional · Toma de decisiones integrada
+
+**Preguntas que podría hacer la profesora**
+
+> **P:** Dé un ejemplo de una decisión de un área que afectó a todas.
+>
+> **R:** La fábrica de 2027: producción (más capacidad) → ventas (+48,6% unidades) → logística (envíos a Japón) → finanzas (préstamo de $20M, deuda 0,61, intereses) → valor (+2,19%, por debajo del 8%).
+
+# 28. Ganar más no es valer más
 
 *Acto 4 · Balance estratégico*
 
@@ -694,7 +966,7 @@ Para cada diapositiva: **objetivo**, **qué decir**, **datos para recordar**, **
 >
 > **R:** No: el resultado es el parámetro que más pesa (41%). Lo que faltó fue combinarlo con menos deuda: el préstamo de 2027 sobredimensionado fue el costo que arrastramos.
 
-# 21. Qué aprendimos
+# 29. Qué aprendimos
 
 *Acto 4 · Balance estratégico*
 
@@ -727,7 +999,7 @@ Para cada diapositiva: **objetivo**, **qué decir**, **datos para recordar**, **
 >
 > **R:** Que la deuda se paga en valor durante varios períodos y que el monto debe ajustarse a la necesidad real; la caja propia financia sin empeorar la solvencia.
 
-# 22. Cierre
+# 30. Cierre
 
 *Acto 5 · Cierre*
 
@@ -755,6 +1027,7 @@ Para cada diapositiva: **objetivo**, **qué decir**, **datos para recordar**, **
 
 # Anexo de la presentación
 
+- **A0 · Hojas del simulador**
 - **A1 · Precios**
 - **A2 · Presupuestos**
 - **A3 · Producción y capacidad**
@@ -763,6 +1036,7 @@ Para cada diapositiva: **objetivo**, **qué decir**, **datos para recordar**, **
 - **A6 · Cash flow**
 - **A7 · Endeudamiento e inversiones**
 - **A8 · Competencia y parámetros**
+- **A9 · Cuenta de resultados reconstruida**
 
 # Matriz de trazabilidad
 
@@ -811,6 +1085,9 @@ Para cada diapositiva: **objetivo**, **qué decir**, **datos para recordar**, **
 | Beta sin penalización 2028 [derivado] | ≈ 3.928 | 3.732 / 0,95 (Informe 3 §1, §3a) |
 | Crecimiento del valor de Beta 2025–2030 [derivado] | +24,0% | 3.891 / 3.139 − 1 (Informe 5 §3a) |
 | Suma de parámetros 2030 [derivado] | 3.822 (vs. valor 3.847) | Informe 5 §3a (tabla de parámetros) |
+| Margen bruto / ingresos [derivado] | 44,6% · 47,5% · 48,1% · 48,5% · 50,0% · 48,9% (coincide con el "margen sobre ingresos" informado) | Diagnóstico §4 (2025); planillas D3–D5 filas 7, 14, 15 y 20; Informes §3b |
+| Cuenta de resultados 2030 reconstruida [derivado] | Costo de ventas 58,12 · margen bruto 55,55 · gastos operativos 28,98 ($M) | Planilla D5 celdas G7, G14–G20; Informe 5 §3b (resultado operativo) |
+| Resultado neto por cada $100 vendidos (2030) [derivado] | $16,5 | 18.777.387 / 113.665.720 (Informe 5 §3b) |
 | Capacidad total 2027–2029 [derivado] | 472.500 | 94.500 + 315.000 + 63.000 (Plan 3 §1, §2) |
 
 Abreviaturas: "Informe N" = Informe_N_Omega.docx · "Plan N" = Plan_Decisiones_Omega_PeriodoN.docx · "planilla D3/D4/D5" = CASH_FLOW_OMEGA_DESPUES_DE_DECISION_3/4/5.xlsx, hoja *Cash Flow Detallado* (columnas C=2026 … G=2030).
@@ -831,4 +1108,6 @@ Abreviaturas: "Informe N" = Informe_N_Omega.docx · "Plan N" = Plan_Decisiones_O
 | Parámetros vs. valor total | La suma de los seis parámetros no coincide exactamente con el valor (2030: 3.822 vs 3.847). | Se presentan como componentes, sin afirmar que sumen el valor. |
 | Promoción heredada 2025 | Plan 1: promoción $3.715.000; Diagnóstico: gasto de marketing $4.005.000. | Para promoción se usa $3.715.000 (el marketing incluye otros conceptos). |
 | Precio PE de competidores USA 2029 | Plan 4 muestra 59/70; Plan 5 muestra 56/70. | Se citan con su documento de origen. |
+| Gastos operativos no desagregados | Reconstruyendo la cuenta con la planilla, los gastos visibles (marketing, personal, I+D, generales) dejan una diferencia constante de $1.500.000 por año con el resultado operativo informado. | Se muestra como "otros no desagregados"; no se le asigna un nombre. |
+| "Resultado bruto" | Los informes llaman "Resultado operativo (bruto)" al resultado operativo; el Diagnóstico usa "Margen bruto" para ingresos − costo de ventas. | En la presentación se usa "margen bruto" y "resultado operativo"; en el examen, aclarar a cuál se refiere la pregunta. |
 | Endeudamiento "último del sector" | Los informes 2, 3 y 5 dicen que OMEGA fue última en el parámetro; para 2029 solo consta que estaba 68 puntos detrás de Beta. | Se afirma "el ratio más alto del sector desde 2027" (Informe 5 §7). |

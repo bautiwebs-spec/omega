@@ -17,16 +17,17 @@ function Row({ cells, head, w }: { cells: ReactNode[]; head?: boolean; w: string
 
 /** Apertura de período: panel a sangre con número gigante y la pregunta del período.
  *  Las cinco aperturas comparten estructura y cada período tiene su color. */
-function Opening({ num, label, q, a, bg, numColor, fg = '#F3F0E8', children, w = 700 }: { num: string; label: string; q: string; a: string; bg: string; numColor: string; fg?: string; children?: ReactNode; w?: number }) {
+function Opening({ num, label, q, a, bg, numColor, fg = '#F3F0E8', comp, children, w = 700 }: { num: string; label: string; q: string; a: string; bg: string; numColor: string; fg?: string; comp?: string; children?: ReactNode; w?: number }) {
   return (
     <Panel w={w} bg={bg} color={fg}>
       <div className="eyebrow" style={{ color: fg }}>
         <span style={{ color: numColor }}>{num} </span><span style={{ opacity: 0.7 }}>· {label}</span>
       </div>
-      <Box x={110} y={150} className="rv" d={1}><div className="big" style={{ fontSize: 250, color: numColor, letterSpacing: '-.06em' }}>{num}</div></Box>
-      <Box x={120} y={430} w={w - 200} className="rv" d={2}>
-        <div style={{ fontSize: 46, fontWeight: 500, lineHeight: 1.1, letterSpacing: '-.025em' }}>{q}</div>
-        <div className="mono" style={{ fontSize: 18, marginTop: 26, color: numColor, ...upper }}>→ {a}</div>
+      <Box x={112} y={140} className="rv" d={1}><div className="big" style={{ fontSize: 210, color: numColor, letterSpacing: '-.06em' }}>{num}</div></Box>
+      <Box x={120} y={360} w={w - 200} className="rv" d={2}>
+        <div style={{ fontSize: 42, fontWeight: 500, lineHeight: 1.1, letterSpacing: '-.025em' }}>{q}</div>
+        <div className="mono" style={{ fontSize: 17, marginTop: 20, color: numColor, ...upper }}>→ {a}</div>
+        {comp && <div style={{ fontSize: 16, lineHeight: 1.4, marginTop: 16, opacity: 0.85 }}><span className="mono" style={{ fontSize: 13, ...upper, letterSpacing: '.1em', color: numColor }}>Competencia · </span>{comp}</div>}
       </Box>
       {children}
     </Panel>
@@ -48,8 +49,8 @@ export function P1Decision() {
   ];
   return (
     <>
-      <Opening num="01" label="Período 1 · 2026" q="¿Salir a otro mercado o rentabilizar el que ya teníamos?" a="Rentabilizar Japón" bg="#0A0F1E" numColor="#F2602F">
-        <Box x={120} y={760} w={500} className="rv" d={3}>
+      <Opening num="01" label="Período 1 · 2026" q="¿Salir a otro mercado o rentabilizar el que ya teníamos?" a="Rentabilizar Japón" comp="Delta, único rival en Japón, vendía más barato y había pasado de 51% a 57% de las unidades." bg="#0A0F1E" numColor="#F2602F">
+        <Box x={120} y={740} w={500} className="rv" d={3}>
           {alts.map(([t, h, x]) => (
             <div key={t} style={{ borderTop: '1px solid rgba(243,240,232,.16)', padding: '12px 0' }}>
               <span className="mono" style={{ fontSize: 13, color: '#8C93A6', ...upper }}>{t} · </span>
@@ -141,7 +142,7 @@ export function P2Seleccion() {
   const W = '260px 230px 210px 1fr';
   return (
     <>
-      <Opening num="02" label="Período 2 · 2027" q="¿Dónde crecer y dónde producir?" a="USA y Canadá, con fábrica propia" bg="#F2602F" numColor="#FFFFFF" fg="#FFFFFF">
+      <Opening num="02" label="Período 2 · 2027" q="¿Dónde crecer y dónde producir?" a="USA y Canadá, con fábrica propia" comp="en USA, Gama era el único rival y el sector atendía solo el 61–64% de la demanda." bg="#F2602F" numColor="#FFFFFF" fg="#FFFFFF">
         <Box x={120} y={720} w={500} className="rv" d={3}>
           <div className="mono" style={{ fontSize: 14, opacity: 0.8, ...upper }}>Dónde construir · inversión</div>
           {fab.map(([n, v, x, ok]) => (
@@ -185,7 +186,7 @@ export function P3() {
   const mv: [string, string, string][] = [['Promoción', '6,90 → 6,40', '−0,50'], ['Innovación', '1,85 → 2,20', '+0,35'], ['Tecnología', '0,85 → 1,00', '+0,15']];
   return (
     <>
-      <Opening num="03" label="Período 3 · 2028" q="¿Cómo seguir creciendo sin gastar más?" a="Mismo presupuesto, mejor repartido" bg="#2F5BFF" numColor="#FFFFFF">
+      <Opening num="03" label="Período 3 · 2028" q="¿Cómo seguir creciendo sin gastar más?" a="Mismo presupuesto, mejor repartido" comp="Gama subió a la referencia (200 / 60 / 650) y quedamos los más baratos de USA sin bajar precio." bg="#2F5BFF" numColor="#FFFFFF">
         <Box x={120} y={720} w={500} className="rv" d={3}>
           <div className="mono" style={{ fontSize: 14, color: 'rgba(255,255,255,.7)', ...upper }}>Presupuesto estratégico · $M · total 9,6</div>
           {mv.map(([a, b, c]) => (
@@ -229,8 +230,8 @@ export function P4Decision() {
   ];
   return (
     <>
-      <Opening num="04" label="Período 4 · 2029" q="¿Qué producto deja más plata?" a="Subir precios y llenar las tres líneas" bg="#141B2D" numColor="#35D0E8">
-        <Box x={120} y={690} w={500} className="rv" d={3}>
+      <Opening num="04" label="Período 4 · 2029" q="¿Qué producto deja más plata?" a="Subir precios y llenar las tres líneas" comp="Delta cobraba 250 / 72 / 710 y en USA había dos rivales nuevos: teníamos espacio para subir." bg="#141B2D" numColor="#35D0E8">
+        <Box x={120} y={700} w={500} className="rv" d={3}>
           {dec4.map(([k, v]) => (
             <div key={k} style={{ display: 'grid', gridTemplateColumns: '150px 1fr', borderTop: '1px solid rgba(243,240,232,.14)', padding: '8px 0', fontSize: 16 }}>
               <b>{k}</b><span style={{ color: '#B9BECB' }}>{v}</span>
@@ -318,7 +319,7 @@ export function P5Decision() {
   const bal: [string, number, number, string][] = [['2029', 29.4, 69.5, '0,42'], ['2030', 30.4, 85.7, '0,35']];
   return (
     <>
-      <Opening num="05" label="Período 5 · 2030" q="¿Invertir en el último período? ¿Con qué fondos?" a="Segunda planta en USA, con caja propia" bg="#F3F0E8" numColor="#2F5BFF" fg="#0E1424">
+      <Opening num="05" label="Período 5 · 2030" q="¿Invertir en el último período? ¿Con qué fondos?" a="Segunda planta en USA, con caja propia" comp="Beta nos sacaba 68 puntos en endeudamiento: no podíamos financiar la planta con deuda." bg="#F3F0E8" numColor="#2F5BFF" fg="#0E1424">
         <Box x={120} y={720} w={500} className="rv" d={3} style={{ fontSize: 18, lineHeight: 1.45, color: '#3D3C38' }}>
           <div style={{ borderTop: '1px solid #D9D4C7', paddingTop: 12 }}>Caja disponible <b style={{ color: '#0E1424' }}>$39,4M</b> · inversión <b style={{ color: '#0E1424' }}>$31,46M</b> + implantación estimada $0,73M.</div>
           <div style={{ borderTop: '1px solid #D9D4C7', paddingTop: 12, marginTop: 12 }}><b style={{ color: '#0E1424' }}>Descartado:</b> mercado nuevo (marca cero en el último período, flete cat. 4–5) y préstamo.</div>

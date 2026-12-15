@@ -9,7 +9,8 @@
     "pptx": "tsx scripts/build-pptx.ts",
     "pdf": "node scripts/build-pdf.mjs",
     "notas": "tsx scripts/build-notes.ts",
-    "all": "npm run build && npm run pdf && npm run pptx && npm run notas"
+    "estudio": "tsx scripts/build-estudio.ts",
+    "all": "npm run build && npm run pdf && npm run pptx && npm run notas && npm run estudio"
   },
   "dependencies": {
     "@fontsource/geist-mono": "^5.3.0",

@@ -162,3 +162,56 @@ export const mill = (v: number, d = 1) => '$' + (v / 1e6).toLocaleString('es-AR'
 export const pct = (v: number, d = 1) => v.toLocaleString('es-AR', { minimumFractionDigits: d, maximumFractionDigits: d }) + '%';
 export const dec = (v: number, d = 2) => v.toLocaleString('es-AR', { minimumFractionDigits: d, maximumFractionDigits: d });
 export const growth = (a: number, b: number) => (b / a - 1) * 100;
+
+// ---------- Datos agregados en la auditoría ----------
+
+// Ventas 2025 por línea (Diagnóstico §5e) y precios 2025 (Diagnóstico §1)
+export const lineas2025 = [
+  { n: 'TecnoPersonal', ing: 14146032, u: 62044, precio: 228 },
+  { n: 'Pequeño Electrodoméstico', ing: 15140918, u: 204607, precio: 74 },
+  { n: 'DomoHogar', ing: 19016285, u: 27761, precio: 685 },
+];
+
+// Segmentos (% de la demanda). Japón: Diagnóstico §5a. USA: Plan 1 §1.2 (Ahorradores = 100 − 55, derivado).
+export const segmentos = {
+  japon: { innov: 15, ahorr: 57, cons: 28 },
+  usa: { innov: 24, ahorr: 45, cons: 31 },
+  prioridad: '7 / 6 / 8',
+};
+
+// Precios de TecnoPersonal en Japón (Diagnóstico; Informes 1–3, 5; Planes 2–5)
+export const preciosTP = {
+  omega: [228, 238, 238, 238, 250, 250],
+  delta: [224, 242, 250, 250, 250, 258],
+  referencia: 260,
+};
+
+// Competencia por período (Informes 1, 2, 3, 5 §3d). Resultado = antes de impuestos. null = no informado.
+export const sector = {
+  rai: {
+    Omega: [4322995, 5985196, 11937698, 14578144, 17534966, 25374847],
+    Beta: [null, 9932192, 25420364, 26421419, null, 40495148] as (number | null)[],
+  },
+  margen: { Omega: [45, 47, 48, 48, 50, 49], Beta: [null, 50, 58, 57, null, 58] as (number | null)[], Delta: [49, 53, 53, 55, null, 58] as (number | null)[] },
+  deuda: { Omega: [0.22, 0.22, 0.61, 0.52, 0.42, 0.35], Beta: [null, null, 0.19, null, null, 0.08] as (number | null)[], Delta: [null, null, 0.41, 0.33, null, 0.20] as (number | null)[] },
+};
+
+// Cuenta de resultados reconstruida (Diagnóstico §4 para 2025; planillas D3–D5 filas 14–22 e Informes §3b para 2026–2030).
+// costoVentas = fabricación + logística + calidad y pérdidas. calidad 2026–2028 = fila 20 − impuestos − amortización (derivado).
+// gastosOp = marketing + personal + I+D + generales + 1.500.000 no desagregados (diferencia constante con el resultado operativo informado).
+export const cuenta = {
+  anios: ['2025', '2026', '2027', '2028', '2029', '2030'],
+  ingresos: [48303235, 54277510, 77792570, 83944565, 87202235, 113665720],
+  fabricacion: [null, 27597497, 38961213, 41397497, 42250876, 55720300] as (number | null)[],
+  logistica: [null, 712954, 1287485, 1674093, 1216968, 2171586] as (number | null)[],
+  calidad: [null, 205762, 150231, 160738, 164674, 224442] as (number | null)[],
+  costoVentas: [26750889, 28516213, 40398929, 43232328, 43632518, 58116328],
+  margenBruto: [21552346, 25761297, 37393641, 40712237, 43569717, 55549392],
+  gastosOp: [16961259, 19519261, 24588521, 24717295, 24737711, 28984355],
+  resOperativo: [4591088, 6242036, 12805119, 15994942, 18832006, 26565037],
+  gastosFin: [268093, 256840, 867421, 1416798, 1297040, 1190189],
+  resAntesImp: [4322995, 5985196, 11937698, 14578144, 17534966, 25374847],
+  impuestos: [1123979, 1556151, 3103801, 3790317, 4559091, 6597460],
+  resNeto: [3199016, 4429045, 8833897, 10787827, 12975875, 18777387],
+  amortizacionPrestamo: [null, 217271, 244125, 2175823, 1656436, 1762785] as (number | null)[],
+};

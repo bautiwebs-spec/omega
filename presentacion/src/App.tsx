@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { SLIDES, MAIN_COUNT, type Curtain } from './slides';
+import { SLIDES, MAIN_COUNT, TEMAS, slideNum, type Curtain } from './slides';
 import { SlideCtx } from './components/ui';
 
 // Todo acceso a APIs del navegador va protegido: la presentación puede abrirse dentro de
@@ -61,6 +61,7 @@ const PREV_CODES = [37, 38, 33, 8];
 function Deck() {
   const [idx, setIdx] = useState(fromHash);
   const [grid, setGrid] = useState(false);
+  const [temas, setTemas] = useState(false);
   const [scale, setScale] = useState(1);
   const [chrome, setChrome] = useState(true);
   const lastMain = useRef(0);
@@ -113,6 +114,10 @@ function Deck() {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const k = e.key; const c = e.keyCode;
+      if (temas) {
+        if (k === 'Escape' || k === 'Esc' || k === 't' || k === 'T') { e.preventDefault(); setTemas(false); }
+        return;
+      }
       if (grid) {
         if (k === 'Escape' || k === 'Esc' || k === 'g' || k === 'G') { e.preventDefault(); setGrid(false); }
         return;
@@ -123,12 +128,13 @@ function Deck() {
       else if (k === 'End') { e.preventDefault(); go(MAIN_COUNT - 1); }
       else if (k === 'f' || k === 'F') toggleFullscreen();
       else if (k === 'g' || k === 'G') setGrid(true);
+      else if (k === 't' || k === 'T') setTemas(true);
       else if (k === 'a' || k === 'A') go(SLIDES[idx].annex ? lastMain.current : MAIN_COUNT);
       else if ((k === 'Escape' || k === 'Esc') && SLIDES[idx].annex) go(lastMain.current);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [idx, grid, go]);
+  }, [idx, grid, temas, go]);
 
   // Gestos táctiles: deslizar a la izquierda = siguiente, a la derecha = anterior.
   const onTouchStart = (e: React.TouchEvent) => {
@@ -180,12 +186,14 @@ function Deck() {
         <span className="pos" aria-live="polite">{s.annex ? `Anexo · ${s.name.split(' · ')[0]}` : `${String(idx + 1).padStart(2, '0')} / ${MAIN_COUNT}`}</span>
         <button type="button" onClick={stop(() => go(idx + 1))} disabled={idx === SLIDES.length - 1} aria-label="Diapositiva siguiente">›</button>
         <span className="sep" />
+        <button type="button" className="txt" onClick={stop(() => setTemas(true))} aria-label="Índice por temas">Temas</button>
         <button type="button" className="txt" onClick={stop(() => setGrid(true))} aria-label="Ver todas las diapositivas">Índice</button>
         <button type="button" className="txt" onClick={stop(() => go(s.annex ? lastMain.current : MAIN_COUNT))}>{s.annex ? 'Volver' : 'Anexo'}</button>
         {canFullscreen() && <button type="button" className="txt" onClick={stop(toggleFullscreen)} aria-label="Pantalla completa">⤢</button>}
       </nav>
       <div className="counter">{s.annex ? `ANEXO · ${s.name}` : `${String(idx + 1).padStart(2, '0')} / ${MAIN_COUNT}`}</div>
       {grid && <Grid idx={idx} onPick={(i) => { go(i); setGrid(false); }} onClose={() => setGrid(false)} />}
+      {temas && <Temas idx={idx} onPick={(i) => { go(i); setTemas(false); }} onClose={() => setTemas(false)} />}
     </div>
   );
 }
@@ -214,6 +222,33 @@ function Grid({ idx, onPick, onClose }: { idx: number; onPick: (i: number) => vo
           </div>
         );
       })}
+    </div>
+  );
+}
+
+function Temas({ idx, onPick, onClose }: { idx: number; onPick: (i: number) => void; onClose: () => void }) {
+  return (
+    <div className="temas" role="dialog" aria-label="Índice por temas" onClick={onClose}>
+      <div className="temas-in" onClick={(e) => e.stopPropagation()}>
+        <div className="temas-head"><span>Índice por temas</span><button type="button" className="grid-close" onClick={onClose}>Cerrar ✕</button></div>
+        <div className="temas-grid">
+          {TEMAS.map((t) => (
+            <div key={t.t} className="tema">
+              <div className="tema-t">{t.t}</div>
+              {t.ids.map((id) => {
+                const k = slideNum(id) - 1;
+                if (k < 0) return null;
+                const sl = SLIDES[k];
+                return (
+                  <button type="button" key={id} className={'tema-l' + (k === idx ? ' now' : '')} onClick={() => onPick(k)}>
+                    <span className="tema-n">{sl.annex ? sl.name.split(' · ')[0] : String(k + 1).padStart(2, '0')}</span>{sl.annex ? sl.name.split(' · ').slice(1).join(' · ') : sl.name}
+                  </button>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

@@ -13,7 +13,7 @@ const esc = (s: string) => s.replace(/\|/g, '\\|');
 const L: string[] = [];
 L.push('---', 'title: "OMEGA · Cinco decisiones. Una estrategia."', 'subtitle: "Notas de exposición para el examen final oral"', `author: "${TEAM.join(', ')}"`, 'lang: es', 'toc-title: "Índice"', '---', '');
 L.push('# Cómo usar este documento', '');
-L.push('La presentación tiene 22 diapositivas principales y un anexo de 8 tablas (tecla **A** en la versión web). Las diapositivas muestran solo lo esencial; la explicación está acá.');
+L.push('La presentación tiene 30 diapositivas principales y un anexo de 10 tablas (tecla **A** en la versión web; **T** abre el índice por temas). Las diapositivas muestran solo lo esencial; la explicación está acá.');
 L.push('');
 L.push('Para cada diapositiva: **objetivo**, **qué decir**, **datos para recordar**, **conceptos teóricos** y **preguntas probables con respuesta y fuente**. Al final: matriz de trazabilidad y registro de contradicciones entre documentos.');
 L.push('');

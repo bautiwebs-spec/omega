@@ -4,10 +4,13 @@ import PptxGenJS from 'pptxgenjs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import {
-  SHORT, TEAM, capacidad, cashflow, competencia2030, costoUnitario, margenProducto, marcaLinea, n, money, dec,
+  SHORT, TEAM, capacidad, cashflow, competencia2030, costoUnitario, margenProducto, marcaLinea, n, money, dec, mill,
+  lineas2025, segmentos, preciosTP, cuenta,
   nivelesInnov, parametros, precios, presupuestos, produccionCargada, referencia, serie, unidadesMercado, valorCompetencia,
 } from '../src/data';
 import { NOTAS } from '../src/notes';
+import { SLIDES } from '../src/slides/index';
+import { HOJAS } from '../src/slides/annex';
 
 const C = {
   night: '0A0F1E', graphite: '141B2D', paper: 'F3F0E8', paper2: 'E9E5DA', ink: '0E1424', ink2: '3D3C38',
@@ -106,6 +109,192 @@ function tableRows(s: S, t: Theme, rows: (string | number)[][], x: number, y: nu
 }
 const axisTxt = (dk: boolean) => ({ catAxisLabelColor: dk ? C.muteD : C.mute, valAxisLabelColor: dk ? C.muteD : C.mute, catAxisLabelFontFace: F, valAxisLabelFontFace: F, catAxisLabelFontSize: 9, valAxisLabelFontSize: 8, catAxisLineShow: true, catAxisLineColor: dk ? '3A4156' : 'B9B3A6', valGridLine: { color: dk ? '232B40' : 'E2DDD0', size: 0.5 }, valAxisLineShow: false } as any);
 
+// ===== Bloques nuevos (auditoría) =====
+function ppQueEs() {
+  const t: Theme = 'paper2';
+  const s = base(t, { acc: 'Acto 1', rest: 'La compañía' }, 'Diagnóstico §1, §5 (Canvas) · Plan 1 §1.2 · Informes 2 y 5');
+  title(s, t, 'OMEGA fabrica y vende productos tecnológicos para el hogar,', 'diferenciados por marca, tecnología e innovación.');
+  txt(s, 'QUÉ VENDE · TRES LÍNEAS DE PRODUCTO (2025)', 120, 316, 900, 22, { fontSize: 8.5, color: C.mute, charSpacing: 2.5 });
+  lineas2025.forEach((l, i) => {
+    const x = 120 + i * 570;
+    hline(s, x, 350, 540, i === 2 ? C.dec : C.ink, 2.5);
+    txt(s, [{ text: l.n + '\n', options: { fontSize: 17, bold: true, color: C.ink } }, { text: `${mill(l.ing)} · ${n(l.u)} u. · precio ${l.precio}\n`, options: { fontSize: 9, color: C.ink2 } }, { text: ['cubría solo el 54% de su demanda', 'la de más unidades', 'la línea que más factura'][i], options: { fontSize: 8.5, color: i === 2 ? C.dec : C.mute } }], x, 362, 540, 120, {});
+  });
+  txt(s, 'DÓNDE OPERA', 120, 560, 520, 22, { fontSize: 8.5, color: C.mute, charSpacing: 2.5 });
+  txt(s, [{ text: '2025  ', options: { color: C.mute } }, { text: 'Japón y Corea', options: { bold: true, color: C.ink } }, { text: ' · 2 fábricas HighTechnology en Japón\n\n', options: { color: C.ink } }, { text: '2030  ', options: { color: C.omega } }, { text: 'Japón y Corea + USA y Canadá', options: { bold: true, color: C.ink } }, { text: ' · 4 HighTechnology (2 en Japón, 2 en USA)\n\n', options: { color: C.ink } }, { text: 'Sector: 5 compañías (Alfa, Beta, Delta, Gama, Omega) con el mismo valor inicial: 3.139.', options: { color: C.mute, fontSize: 8.5 } }], 120, 594, 520, 300, { fontSize: 10.5 });
+  txt(s, 'A QUIÉN LE VENDE · SEGMENTOS', 700, 560, 520, 22, { fontSize: 8.5, color: C.mute, charSpacing: 2.5 });
+  ([['Japón y Corea', segmentos.japon], ['USA y Canadá (Ahorradores derivado)', segmentos.usa]] as const).forEach(([k, sg], i) => {
+    const y = 600 + i * 90;
+    txt(s, k, 700, y, 520, 22, { fontSize: 8.5, color: C.mute });
+    let x = 700;
+    ([[sg.innov, C.omega, 'FFFFFF'], [sg.ahorr, 'CFC9BA', C.ink], [sg.cons, C.ink, 'FFFFFF']] as [number, string, string][]).forEach(([v, c, fc]) => { const w = 5.2 * v; rect(s, x, y + 26, w, 34, c); txt(s, v + '%', x + 6, y + 26, w, 34, { fontSize: 8, color: fc, valign: 'middle' }); x += w; });
+  });
+  txt(s, 'Innovadores (azul) · Ahorradores (gris) · Conservadores (negro). Prioridad 7 / 6 / 8: más peso a quienes valoran marca y tecnología.', 700, 790, 520, 80, { fontSize: 9, color: C.ink2 });
+  txt(s, 'CÓMO GENERA VALOR', 1280, 560, 520, 22, { fontSize: 8.5, color: C.mute, charSpacing: 2.5 });
+  txt(s, [{ text: 'Vender con precio respaldado por la marca, en segmentos poco sensibles al precio, con plantas llenas y deuda controlada.\n\n', options: { color: C.ink, fontSize: 10.5 } }, { text: 'Valor de la compañía = Resultados 41% · Participación 13% · Marca 13% · Innovación 13% · Endeudamiento 10% · Tecnología 10%\n\n', options: { color: C.ink2, fontSize: 8.5 } }, { text: 'Meta del manual: +8% de valor por período.', options: { color: C.mute, fontSize: 8.5 } }], 1280, 594, 520, 320, {});
+  notes(s, 'que-es');
+}
+
+function ppEstrategia() {
+  const t: Theme = 'graphite';
+  const s = base(t, { acc: 'Acto 1', rest: 'Estrategia' }, 'Diagnóstico §3 · Planes 1–5 · lectura con la matriz de Ansoff (propia)');
+  title(s, t, 'Tres niveles de estrategia:', 'qué ventaja buscamos, cómo crecemos y cómo lo ejecuta cada área.');
+  rect(s, 120, 330, 500, 4, C.cyan); rect(s, 680, 330, 540, 4, C.dec); rect(s, 1280, 330, 520, 4, C.omegaD);
+  txt(s, [{ text: '1 · COMPETITIVA (PORTER)\n', options: { color: C.cyan, fontSize: 8, charSpacing: 2 } }, { text: 'Diferenciación\n', options: { color: C.white, fontSize: 28, bold: true } }, { text: 'Marca, tecnología e innovación por encima del rival, con precio cerca de la referencia.\n\n', options: { color: 'C8CCD6', fontSize: 10.5 } }, { text: 'No competir por costo contra Delta (mejor margen) ni por escala contra Beta (2,6 veces nuestras unidades).', options: { color: C.muteD, fontSize: 9.5 } }], 120, 350, 500, 560, {});
+  txt(s, '2 · DESARROLLO Y CRECIMIENTO', 680, 350, 540, 22, { fontSize: 8, color: C.dec, charSpacing: 2 });
+  ([['2026', 'Penetración', 'rentabilizar Japón con los mismos productos'], ['2027', 'Desarrollo de mercado', 'USA y Canadá, con fábrica propia'], ['2028', 'Consolidación', 'mismo gasto, mejor repartido'], ['2029', 'Rentabilidad', 'precio y eficiencia'], ['2030', 'Ampliación de capacidad', 'segunda planta en USA, con fondos propios']] as string[][]).forEach(([y, h, x], i) => {
+    txt(s, [{ text: y + '  ', options: { color: C.muteD } }, { text: h, options: { color: C.white, bold: true } }, { text: ' · ' + x, options: { color: 'B9BECB' } }], 680, 384 + i * 62, 540, 56, { fontSize: 10 });
+    hline(s, 680, 438 + i * 62, 540, '2A3248', 0.75);
+  });
+  txt(s, 'Crecimiento orgánico: mismos tres productos, plantas propias, sin adquisiciones.', 680, 700, 540, 50, { fontSize: 8.5, color: C.muteD });
+  txt(s, '3 · FUNCIONALES', 1280, 350, 520, 22, { fontSize: 8, color: C.omegaD, charSpacing: 2 });
+  ([['Marketing', 'Priorizar Innovadores y Conservadores (7/6/8), sostener la marca más alta y mover la promoción a donde todavía rinde.'], ['Producción', 'Plantas HighTechnology, producir donde se vende, cargar a capacidad y bajar el costo con tecnología.'], ['Finanzas', 'Deuda baja, préstamo a largo plazo solo para invertir, retener utilidades y nunca Crédito Extraordinario.']] as string[][]).forEach(([k, v], i) => txt(s, [{ text: k + '\n', options: { color: C.white, bold: true, fontSize: 11.5 } }, { text: v, options: { color: 'C8CCD6', fontSize: 9.5 } }], 1280, 384 + i * 130, 520, 120, {}));
+  txt(s, 'La competitiva define cómo ganamos; la de desarrollo, dónde y con qué crecemos; las funcionales, qué hace cada área.', 120, 930, 1680, 26, { fontSize: 8.5, color: C.muteD });
+  notes(s, 'estrategia');
+}
+
+function ppMercadoJuega() {
+  const t: Theme = 'dark';
+  const s = base(t, { acc: 'Acto 3', rest: 'Competencia' }, 'Diagnóstico §1 · Informes 1, 2, 3, 5 §3d · Planes 2–5 §3');
+  title(s, t, 'El mercado también juega:', 'cada decisión respondió a lo que hacían los demás.');
+  tableRows(s, t, [
+    ['', 'QUÉ HIZO LA COMPETENCIA (OBSERVADO)', 'CÓMO RESPONDIMOS', 'EFECTO'],
+    ['2025', 'Delta, único rival en Japón, vendía más barato (224/68/680) y pasó de 51% a 57% de las unidades.', 'No competir por precio: diferenciación con marca e innovación.', 'Partida: 43% de Japón'],
+    ['P1', 'Delta subió sus tres precios (242/70/710). Otros rivales se expandieron a UE y América Central y Sur.', 'TP solo a 238: más baratos que Delta en TP y DH.', 'Japón 42,9% → 44,5%'],
+    ['P2', 'En USA, Gama era el único rival; el sector atendía solo el 61–64% de la demanda. Luego subió a la referencia.', 'Entrar entre Gama y la referencia (195/59/640), con fábrica propia.', '85.769 u.; los más baratos de USA'],
+    ['P3', 'Gama retrocedía (−7 a −12% en 2027) y entraron dos rivales nuevos en USA. Beta penalizada ×0,95.', 'Mantener precios y vender más en USA.', 'USA +36,2% · OMEGA 1°'],
+    ['P4', 'Delta en 250/72/710. Demanda propia 60% mayor que la capacidad.', 'Subir 3–5%; PE quedó en 74, sobre Delta (72).', 'Margen 50% · PE −14,9%'],
+    ['P5', 'Beta: $40,5M antes de impuestos y endeudamiento 0,08. Delta a 258/73/720.', 'Invertir con caja e igualar PE a Delta (72).', '+44,7%, pero 2° a 44 pts'],
+  ], 120, 320, [70, 470, 380, 260], { fontSize: 8.5, rowH: 84, left: true });
+  txt(s, 'Movimientos observados en los informes; las intenciones de los rivales no se conocen.', 120, 950, 1180, 24, { fontSize: 7.5, color: C.muteD });
+  txt(s, 'RESULTADO ANTES DE IMPUESTOS · $M', 1380, 320, 420, 22, { fontSize: 8, color: C.muteD, charSpacing: 2 });
+  s.addChart(pptx.ChartType.bar, [
+    { name: 'Omega', labels: ['P1', 'P2', 'P3', 'P5'], values: [5.99, 11.94, 14.58, 25.37] },
+    { name: 'Beta', labels: ['P1', 'P2', 'P3', 'P5'], values: [9.93, 25.42, 26.42, 40.5] },
+  ], { x: p(1370), y: p(350), w: p(430), h: p(380), barDir: 'bar', chartColors: [C.omegaD, C.beta], showValue: true, dataLabelFormatCode: '0.0', dataLabelColor: C.white, dataLabelFontSize: 7.5, ...axisTxt(true), valAxisHidden: true, valGridLine: { style: 'none' } as any, catAxisOrientation: 'maxMin', showLegend: true, legendPos: 'b', legendColor: C.muteD, legendFontFace: F, legendFontSize: 8 } as any);
+  txt(s, 'Beta 2029: sin dato (no hay Informe 4). Crecimos todos los años, pero Beta ganó más y se endeudó menos (0,08 vs 0,35): el valor se mide contra los demás.', 1380, 750, 420, 180, { fontSize: 9.5, color: 'C8CCD6' });
+  notes(s, 'mercado-juega');
+}
+
+function ppMarketing() {
+  const t: Theme = 'light';
+  const s = base(t, { acc: 'Acto 3', rest: 'Marketing' }, 'Diagnóstico §3, §5 · Planes 1–5 §3–§4 · Informes 1–5 §3c');
+  title(s, t, 'Marketing: la diferenciación aplicada', 'a producto, precio, plaza y promoción.');
+  ([['Producto', 'INNOVACIÓN SIEMPRE ≥ REFERENCIA', 'Tres líneas; innovación 7/4/4 → 8/8/8 (la más alta del sector).\nMarca 55 → 96: el activo que sostiene el precio.'],
+    ['Precio', 'CERCA DE LA REFERENCIA, NO DEL MÁS BARATO', 'Sube donde la demanda supera la capacidad (TP 228 → 250).\nEn USA se entra debajo de la referencia: la marca arranca en cero.'],
+    ['Plaza', 'PRODUCIR DONDE SE VENDE', 'Japón y Corea → + USA y Canadá (renta 40.400, 55% Innov. + Conserv.).\nFlete local (cat. 1) y delegación comercial en USA (P5, $294.157).'],
+    ['Promoción', 'INVERTIR DONDE TODAVÍA RINDE', '$3,7M → $7,0M. Prioridad de segmentos 7 / 6 / 8.\nCon la marca en 100 en Japón, el presupuesto se movió a USA.']] as string[][]).forEach(([k, sub, body], i) => {
+    const x = 120 + (i % 2) * 530, y = 320 + Math.floor(i / 2) * 300;
+    rect(s, x, y, 506, 276, C.paper2);
+    txt(s, [{ text: 'P', options: { color: C.omega, bold: true, fontSize: 26 } }, { text: k.slice(1), options: { color: C.ink, bold: true, fontSize: 13 } }], x + 22, y + 14, 460, 60, {});
+    txt(s, sub, x + 22, y + 76, 460, 22, { fontSize: 7.5, color: C.dec, charSpacing: 1 });
+    txt(s, body, x + 22, y + 108, 460, 160, { fontSize: 9.5, color: C.ink2, paraSpaceAfter: 6 });
+  });
+  txt(s, 'SEGMENTACIÓN → ELECCIÓN DE MERCADO', 1240, 320, 560, 22, { fontSize: 8.5, color: C.mute, charSpacing: 2 });
+  txt(s, [{ text: 'Japón y Corea: 43% Innovadores + Conservadores (15 / 57 / 28)\n', options: { color: C.ink } }, { text: 'USA y Canadá: 55% Innovadores + Conservadores (24 / 45 / 31)\n\n', options: { color: C.ink, bold: true } }, { text: 'USA es donde los segmentos que valoran marca son mayoría: por eso encaja con la diferenciación.', options: { color: C.ink2 } }], 1240, 352, 560, 200, { fontSize: 10 });
+  txt(s, 'RETORNO DE LA PROMOCIÓN', 1240, 600, 560, 22, { fontSize: 8.5, color: C.mute, charSpacing: 2 });
+  txt(s, ['P1 · +$0,9M en PE y DH → marca +24 y +26 pts; DH vendió +28,1%.', 'P3 · −$0,6M en Japón y la marca llegó igual a 100: estaba saturada.', 'P5 · USA +$0,7M y delegación → marca +22 a +27, pero ventas USA solo +11,1%.'].map((x) => ({ text: x, options: { breakLine: true } })), 1240, 632, 560, 260, { fontSize: 10, color: C.ink, paraSpaceAfter: 10 });
+  notes(s, 'marketing');
+}
+
+function ppPrecios() {
+  const t: Theme = 'paper2';
+  const s = base(t, { acc: 'Acto 3', rest: 'Precios' }, 'Diagnóstico · Planes 1–5 §3–§4 · Informes 1–3, 5 §3d');
+  title(s, t, 'Precio: lo fijamos mirando demanda, competencia y capacidad,', 'no solo el costo.');
+  txt(s, 'TECNOPERSONAL · JAPÓN Y COREA ($ POR UNIDAD)', 120, 320, 900, 22, { fontSize: 8.5, color: C.mute, charSpacing: 2 });
+  s.addChart(pptx.ChartType.line, [
+    { name: 'Omega', labels: [...SHORT], values: preciosTP.omega },
+    { name: 'Delta', labels: [...SHORT], values: preciosTP.delta },
+    { name: 'Referencia Japón', labels: [...SHORT], values: Array(6).fill(preciosTP.referencia) },
+  ], { x: p(110), y: p(350), w: p(900), h: p(470), chartColors: [C.omega, '9C9588', C.dec], lineSize: 2.5, lineDataSymbol: 'circle', lineDataSymbolSize: 6, showValue: true, dataLabelFontSize: 7.5, dataLabelPosition: 't', ...axisTxt(false), valAxisMinVal: 215, valAxisMaxVal: 265, showLegend: true, legendPos: 'b', legendFontFace: F, legendFontSize: 8 } as any);
+  txt(s, 'En 2025 Delta vendía más barato; desde P1 Omega quedó por debajo de Delta en TecnoPersonal: diferenciados sin ser los más caros.', 120, 840, 880, 70, { fontSize: 9.5, color: C.ink2 });
+  txt(s, 'CRITERIOS QUE USAMOS', 1100, 320, 700, 22, { fontSize: 8.5, color: C.mute, charSpacing: 2 });
+  ([['Demanda vs. capacidad', 'Si sobra demanda, el precio sube sin perder unidades.', 'TP +4,4% en P1 (99% de planta); +3–5% en P4 con demanda 60% mayor.'],
+    ['Posicionamiento', 'Diferenciados, pero debajo de la referencia.', 'Japón 250 / 72 / 705 contra referencia 260 / 70 / 720.'],
+    ['Competencia', 'El rival directo fija el techo en la línea más sensible.', 'PE a 74 con Delta en 72 perdió 14,9%; en P5 bajamos a 72.'],
+    ['Mercado', 'Cada mercado tiene su referencia y su renta.', 'USA 205 / 61 / 660 (referencia 200 / 60 / 650).'],
+    ['Capacidad nueva', 'Con más capacidad que demanda sobrante, subir dejaría stock.', 'P5: precios quietos al sumar la 2ª planta.']] as string[][]).forEach(([k, a, b], i) => {
+    const y = 352 + i * 116;
+    hline(s, 1100, y, 700, C.line, 0.75);
+    txt(s, [{ text: `0${i + 1}  `, options: { color: C.dec, bold: true } }, { text: k + '\n', options: { color: C.ink, bold: true, fontSize: 10.5 } }, { text: a + '\n', options: { color: C.ink, fontSize: 9 } }, { text: b, options: { color: C.omega, fontSize: 8 } }], 1100, y + 8, 700, 104, { fontSize: 9 });
+  });
+  notes(s, 'precios');
+}
+
+function ppCuenta() {
+  const t: Theme = 'light';
+  const s = base(t, { acc: 'Acto 3', rest: 'Economía · cuenta de resultados 2030' }, 'Reconstrucción propia: Informe 5 §3b, §3e · planilla D5 filas 14–22 · Diagnóstico §4');
+  title(s, t, 'De cada $100 vendidos quedaron $16,5 de resultado neto:', 'así se construye.');
+  const k = 5;
+  const steps: [string, number, boolean][] = [['Ingresos por ventas', cuenta.ingresos[k], true], ['Costo de ventas', cuenta.costoVentas[k], false], ['Margen bruto', cuenta.margenBruto[k], true], ['Gastos operativos', cuenta.gastosOp[k], false], ['Resultado operativo', cuenta.resOperativo[k], true], ['Gastos financieros', cuenta.gastosFin[k], false], ['Res. antes de imp.', cuenta.resAntesImp[k], true], ['Impuestos (26%)', cuenta.impuestos[k], false], ['Resultado neto', cuenta.resNeto[k], true]];
+  const base0 = 860, sc = 470 / 120e6; let level = 0;
+  steps.forEach(([lab, v, tot], i) => {
+    const x = 150 + i * 122;
+    let y: number, h: number;
+    if (tot) { level = v; y = base0 - v * sc; h = v * sc; } else { y = base0 - level * sc; h = v * sc; level -= v; }
+    const col = tot ? (i === 0 ? C.ink : i === 8 ? C.omega : i === 2 ? C.dec : '3D4A6B') : C.risk;
+    rect(s, x, y, 96, Math.max(h, 2), col);
+    txt(s, (tot ? '' : '−') + (v / 1e6).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), x - 10, y - 30, 116, 24, { fontSize: 8.5, align: 'center', color: C.ink });
+    txt(s, lab, x - 12, base0 + 8, 120, 44, { fontSize: 7.5, align: 'center', color: C.ink });
+  });
+  hline(s, 140, base0, 1110, C.ink, 1);
+  txt(s, 'QUÉ INCLUYE CADA LÍNEA', 1270, 320, 530, 22, { fontSize: 8.5, color: C.mute, charSpacing: 2 });
+  txt(s, [{ text: 'Costo de ventas', options: { bold: true } }, { text: ' = fabricación 55,72 + logística 2,17 + calidad 0,22.\n', options: {} }, { text: 'Gastos operativos', options: { bold: true } }, { text: ' = marketing 7,29 + personal 4,98 + I+D 3,65 + generales 11,56 + otros 1,50*.', options: {} }], 1270, 350, 530, 120, { fontSize: 9.5, color: C.ink });
+  rect(s, 1270, 480, 530, 330, C.paper2);
+  txt(s, [{ text: 'Si cae el resultado bruto, ¿es costo o gasto?\n', options: { bold: true, fontSize: 11.5, color: C.ink } }, { text: 'Es costo: solo lo mueven precio, unidades, mezcla de productos, costo unitario y logística. Los gastos bajan el resultado operativo, no el bruto.\n\n', options: { fontSize: 9.5, color: C.ink } }, { text: 'Caso OMEGA 2029 → 2030: ', options: { bold: true, fontSize: 9, color: C.dec } }, { text: 'el margen bruto bajó de 50% a 49% (costo unitario con depreciación de la planta nueva y logística +78,4%), pero en pesos subió +$12,0M porque vendimos 31% más.', options: { fontSize: 9, color: C.ink2 } }], 1290, 496, 490, 300, {});
+  txt(s, '* $1,5M por año que las fuentes no desagregan. No son gastos: la fábrica (inversión, va al activo) ni la amortización del préstamo (solo salida de caja). Margen sobre ingresos del simulador = margen bruto ÷ ingresos (48,9%).', 1270, 830, 530, 110, { fontSize: 7.5, color: C.mute });
+  notes(s, 'cuenta');
+}
+
+function ppCashFlow() {
+  const t: Theme = 'graphite';
+  const s = base(t, { acc: 'Acto 3', rest: 'Finanzas · cash flow' }, 'Planillas de cash flow D3–D5 (filas 7–40) · Informes 2 y 5 §3f · Planes 2 y 5');
+  title(s, t, 'Dos fábricas, dos formas de pagarlas:', 'de dónde vino la plata y adónde fue.');
+  const sx = 900 / 132;
+  const years: [string, string, string, [string, number, string][], [string, number, string][], string][] = [
+    ['2027', 'PRIMERA FÁBRICA · CON PRÉSTAMO', C.risk, [['Cobros por ventas', 77.79, C.cyan], ['Préstamo LP', 20.0, C.risk]], [['Operación', 63.34, '4A5168'], ['Fábrica + implantación', 32.19, C.dec], ['Imp/cal/amort', 3.5, C.muteD], ['Div.', 2.21, C.beta], ['Int.', 0.87, C.risk]], 'saldo planilla 5,72 → 1,41 (−4,31)'],
+    ['2030', 'SEGUNDA FÁBRICA · CON CAJA PROPIA', C.cyan, [['Cobros por ventas', 113.67, C.cyan]], [['Operación', 85.37, '4A5168'], ['Fábrica + implantación', 32.19, C.dec], ['Imp/cal/amort', 8.58, C.muteD], ['Div.', 2.6, C.beta], ['Int.', 1.19, C.risk]], 'saldo planilla 16,69 → 0,42 (−16,27)'],
+  ];
+  years.forEach(([y, lab, c, f, u, v], yi) => {
+    const y0 = 330 + yi * 230;
+    txt(s, [{ text: y + '  ', options: { color: C.white, bold: true, fontSize: 17 } }, { text: lab, options: { color: c, fontSize: 8, charSpacing: 1.5 } }], 120, y0, 1000, 40, {});
+    ([['Fuentes', f], ['Usos', u]] as [string, [string, number, string][]][]).forEach(([k, segs], j) => {
+      const yy = y0 + 50 + j * 50; let x = 210;
+      txt(s, k, 120, yy + 6, 90, 26, { fontSize: 8.5, color: C.muteD });
+      segs.forEach(([nm, val, col]) => { const w = val * sx; rect(s, x, yy, w - 2, 38, col); if (w > 120) txt(s, `${nm} ${dec(val, 1)}`, x + 8, yy, w - 10, 38, { fontSize: 7.5, color: col === C.cyan ? C.night : 'FFFFFF', valign: 'middle' }); x += w; });
+    });
+    txt(s, '$M · ' + v, 210, y0 + 152, 900, 22, { fontSize: 7.5, color: C.muteD });
+  });
+  tableRows(s, t, [['EFECTO ($M)', '2027', '2030'], ['Caja (balance)', '10,1 → 12,1', '39,4 → 31,3'], ['Préstamo LP', '4,0 → 23,8', '19,9 → 18,2'], ['Patrimonio', '46,8 → 53,4', '≈69,5 → 85,7'], ['Endeudamiento', '0,22 → 0,61', '0,42 → 0,35'], ['Gastos financieros', '0,26 → 0,87', '1,30 → 1,19'], ['Resultado neto', '+99,5%', '+44,7%']], 1260, 330, [230, 150, 160], { fontSize: 9, rowH: 46 });
+  txt(s, 'Con préstamo crece el pasivo y el riesgo; con caja baja la liquidez pero mejora la solvencia.', 1260, 670, 540, 60, { fontSize: 9, color: 'C8CCD6' });
+  hline(s, 120, 830, 1680, '2A3248', 0.75);
+  txt(s, [{ text: 'Económico ≠ financiero. ', options: { bold: true, color: C.white } }, { text: 'En 2030 ganamos $18,8M y la caja bajó $8,1M: la fábrica es inversión (no gasto), la depreciación es gasto sin salida de caja y la amortización del préstamo es salida de caja sin ser gasto.', options: { color: 'C8CCD6' } }], 120, 846, 1000, 110, { fontSize: 9.5 });
+  txt(s, 'Liquidez = caja disponible · Solvencia = pasivo ÷ patrimonio · Rentabilidad = ROE 7,1% → 21,9%', 1180, 846, 620, 80, { fontSize: 8.5, color: C.muteD });
+  notes(s, 'cashflow');
+}
+
+function ppInterdependencia() {
+  const t: Theme = 'graphite';
+  const s = base(t, { acc: 'Acto 3', rest: 'Interdependencia' }, 'Informes 1–5 §3–§4 · Planes 2–5');
+  title(s, t, 'Una decisión mueve toda la empresa:', 'ninguna área decide sola.');
+  const nodes = ['Marketing', 'Demanda', 'Producción', 'Ventas', 'Costos', 'Rentabilidad', 'Cash flow', 'Inversión', 'Valor'];
+  const cw = 1680 / nodes.length;
+  nodes.forEach((nd, i) => { rect(s, 120 + i * cw, 318, cw - 4, 40, i % 2 ? '1D2640' : '232D4B'); txt(s, nd.toUpperCase(), 120 + i * cw, 318, cw - 4, 40, { fontSize: 7.5, color: C.white, align: 'center', valign: 'middle' }); });
+  ([['P1', 'Más marca no vende si no hay capacidad', 'La marca subió de 55 a 79, pero TP y PE estaban al 99%: solo DomoHogar, con planta libre, vendió +28,1%.', [0, 1, 2, 3]],
+    ['P3', 'Producir más baja el costo… si hay demanda', 'Cargar DomoHogar en USA de 10.000 a 17.000 u. bajó el costo de $431 a $377. Sin demanda habría sido inventario (OMEGA lo mantuvo en ≈5%).', [2, 3, 4, 5]],
+    ['P4', 'Precio: margen contra competitividad', 'Subir 3–5% llevó el margen de 48% a 50%, pero PE a 74 (Delta 72) perdió 14,9% de sus ventas en Japón.', [0, 1, 3, 5]],
+    ['P2', 'Crecer con deuda cuesta valor', 'La fábrica sumó +43% de ingresos, pero el préstamo de $20M subió el endeudamiento a 0,61 y restó 30 puntos de valor.', [3, 6, 7, 8]],
+    ['P5', 'Las utilidades retenidas financian el crecimiento', 'Dividendos de 50% a 20% y caja de $39,4M: planta 2030 sin deuda, resultado +44,7% y endeudamiento 0,35.', [5, 6, 7, 8]]] as [string, string, string, number[]][]).forEach(([pp, h, b, on], r) => {
+    const y = 390 + r * 118;
+    nodes.forEach((_, j) => { const cx = 120 + j * cw + cw / 2, rr = on.includes(j) ? 7 : 3; s.addShape(pptx.ShapeType.ellipse, { x: p(cx - rr), y: p(y + 4 - rr), w: p(2 * rr), h: p(2 * rr), fill: { color: on.includes(j) ? C.cyan : '3A4156' }, line: { type: 'none' } as any }); });
+    txt(s, pp, 120, y + 22, 60, 30, { fontSize: 9, color: C.dec });
+    txt(s, h, 180, y + 22, 440, 60, { fontSize: 10.5, bold: true, color: C.white });
+    txt(s, b, 640, y + 22, 1160, 70, { fontSize: 9.5, color: 'C8CCD6' });
+    hline(s, 120, y + 104, 1680, '2A3248', 0.75);
+  });
+  notes(s, 'interdependencia');
+}
+
 /* ================= SLIDES ================= */
 
 // 1 Portada
@@ -124,6 +313,8 @@ const axisTxt = (dk: boolean) => ({ catAxisLabelColor: dk ? C.muteD : C.mute, va
   txt(s, 'Valor de la compañía: 3.139 → 3.847 puntos', 1010, 950, 800, 24, { fontSize: 8.5, color: C.muteD });
   notes(s, 'portada');
 }
+
+ppQueEs();
 
 // 2 Empresa recibida
 {
@@ -185,6 +376,8 @@ const axisTxt = (dk: boolean) => ({ catAxisLabelColor: dk ? C.muteD : C.mute, va
   notes(s, 'diagnostico');
 }
 
+ppEstrategia();
+
 // 4 Cinco decisiones
 {
   const t: Theme = 'dark';
@@ -216,16 +409,17 @@ const axisTxt = (dk: boolean) => ({ catAxisLabelColor: dk ? C.muteD : C.mute, va
 // 5 P1 decisión — apertura partida
 function rawSlide(color: string) { const s = pptx.addSlide(); s.background = { color }; return s; }
 function eyebrowAt(s: S, x: number, runs: PptxGenJS.TextProps[]) { txt(s, runs, x, 84, 900, 30, { fontSize: 10, charSpacing: 3 }); }
-function opening(s: S, num: string, label: string, q: string, a: string, bgc: string, numC: string, fg: string = C.white) {
+function opening(s: S, num: string, label: string, q: string, a: string, bgc: string, numC: string, fg: string = C.white, comp = '') {
   rect(s, 0, 0, 700, 1080, bgc);
   eyebrowAt(s, 120, [{ text: num + '  ', options: { color: numC, bold: true } }, { text: '·  ' + label.toUpperCase(), options: { color: fg } }]);
-  txt(s, num, 110, 150, 560, 280, { fontSize: 125, bold: true, color: numC });
-  txt(s, q, 120, 430, 500, 220, { fontSize: 23, color: fg });
-  txt(s, '→ ' + a.toUpperCase(), 120, 660, 520, 30, { fontSize: 9, color: numC, charSpacing: 2 });
+  txt(s, num, 110, 140, 560, 240, { fontSize: 105, bold: true, color: numC });
+  txt(s, q, 120, 380, 500, 200, { fontSize: 21, color: fg });
+  txt(s, '→ ' + a.toUpperCase(), 120, 590, 520, 30, { fontSize: 8.5, color: numC, charSpacing: 2 });
+  if (comp) txt(s, [{ text: 'COMPETENCIA · ', options: { color: numC, fontSize: 7, charSpacing: 1.5 } }, { text: comp, options: { color: fg, fontSize: 8.5 } }], 120, 640, 500, 80, {});
 }
 {
   const s = rawSlide(C.paper);
-  opening(s, '01', 'Período 1 · 2026', '¿Salir a otro mercado o rentabilizar el que ya teníamos?', 'Rentabilizar Japón', C.night, C.dec);
+  opening(s, '01', 'Período 1 · 2026', '¿Salir a otro mercado o rentabilizar el que ya teníamos?', 'Rentabilizar Japón', C.night, C.dec, C.white, 'Delta, único rival en Japón, vendía más barato y había pasado de 51% a 57% de las unidades.');
   [['DESCARTADA · ', 'Mercado nuevo ya', 'TP al 99% y PE al 95,7%: no había producto libre.'], ['POSTERGADA · ', 'Fábrica nueva', 'Dónde vender define dónde producir: compramos informes ($70.000).']].forEach(([t, h, x], i) => {
     hline(s, 120, 760 + i * 100, 500, '2A3248', 0.75);
     txt(s, [{ text: t, options: { color: C.muteD, fontSize: 7.5 } }, { text: h + '\n', options: { color: C.white, bold: true, fontSize: 9.5 } }, { text: x, options: { color: 'B9BECB', fontSize: 8.5 } }], 120, 772 + i * 100, 500, 80, {});
@@ -241,7 +435,7 @@ function opening(s: S, num: string, label: string, q: string, a: string, bgc: st
     ['Producción DomoHogar', '25.000 → 32.000 u.', 'Usar la planta que trabajaba al 66,7%'],
   ], 800, 290, [230, 320, 450], { fontSize: 10, boldCol0: true, rowH: 62, left: true });
   txt(s, [{ text: 'Plan ≠ ejecución: ', options: { color: C.dec, bold: true } }, { text: 'el plan proponía bajar los dividendos a 50%; se mantuvieron en 80%.', options: { color: C.mute } }], 800, 700, 1000, 26, { fontSize: 9 });
-  concepts(s, 'light', ['Capacidad instalada', 'Precio según demanda', 'Costo unitario', 'Planificación'], 952, 800);
+  concepts(s, 'light', ['Capacidad instalada', 'Precio según demanda', 'Costo unitario'], 952, 800);
   thread(s, 'light', 1, 800);
   notes(s, 'p1-decision');
 }
@@ -272,12 +466,12 @@ function opening(s: S, num: string, label: string, q: string, a: string, bgc: st
 // 7 P2 selección — apertura ámbar
 {
   const s = rawSlide(C.paper);
-  opening(s, '02', 'Período 2 · 2027', '¿Dónde crecer y dónde producir?', 'USA y Canadá, con fábrica propia', C.dec, 'FFFFFF', 'FFFFFF');
-  txt(s, 'DÓNDE CONSTRUIR · INVERSIÓN', 120, 720, 520, 22, { fontSize: 7.5, color: 'FFE3D8', charSpacing: 2 });
+  opening(s, '02', 'Período 2 · 2027', '¿Dónde crecer y dónde producir?', 'USA y Canadá, con fábrica propia', C.dec, 'FFFFFF', 'FFFFFF', 'en USA, Gama era el único rival y el sector atendía solo el 61–64% de la demanda.');
+  txt(s, 'DÓNDE CONSTRUIR · INVERSIÓN', 120, 752, 520, 22, { fontSize: 7.5, color: 'FFE3D8', charSpacing: 2 });
   ([['HighTechnology · USA ✓', '$31,46M', 'produce donde vende · flete cat. 1'], ['HighTechnology · Japón', '$32,83M', 'más cara; se llenaría con demanda japonesa'], ['Allin One · México', '$16,54M', 'tecnología 0 · impuesto 16%']] as string[][]).forEach(([n, v, x], i) => {
-    hline(s, 120, 750 + i * 76, 500, 'FFB39A', 0.75);
-    txt(s, [{ text: n + '\n', options: { bold: true, fontSize: 10, color: 'FFFFFF' } }, { text: x, options: { fontSize: 8, color: 'FFE3D8' } }], 120, 758 + i * 76, 380, 60, {});
-    txt(s, v, 480, 758 + i * 76, 140, 26, { fontSize: 10, color: 'FFFFFF', align: 'right' });
+    hline(s, 120, 780 + i * 76, 500, 'FFB39A', 0.75);
+    txt(s, [{ text: n + '\n', options: { bold: true, fontSize: 10, color: 'FFFFFF' } }, { text: x, options: { fontSize: 8, color: 'FFE3D8' } }], 120, 788 + i * 76, 380, 60, {});
+    txt(s, v, 480, 788 + i * 76, 140, 26, { fontSize: 10, color: 'FFFFFF', align: 'right' });
   });
   txt(s, 'Fuente: Plan 1 §1.2 · Plan 2 §1.1–§1.3', 1180, 86, 620, 30, { fontSize: 7.5, color: C.mute, align: 'right' });
   txt(s, [{ text: 'El mercado que mejor paga la diferenciación, ', options: { color: C.ink } }, { text: 'con la fábrica en destino.', options: { color: C.mute } }], 800, 150, 1000, 140, { fontSize: 23 });
@@ -346,7 +540,7 @@ function opening(s: S, num: string, label: string, q: string, a: string, bgc: st
 // 10 P3 — apertura partida en azul
 {
   const s = rawSlide(C.paper);
-  opening(s, '03', 'Período 3 · 2028', '¿Cómo seguir creciendo sin gastar más?', 'Mismo presupuesto, mejor repartido', C.omega, 'FFFFFF');
+  opening(s, '03', 'Período 3 · 2028', '¿Cómo seguir creciendo sin gastar más?', 'Mismo presupuesto, mejor repartido', C.omega, 'FFFFFF', 'FFFFFF', 'Gama subió a la referencia (200 / 60 / 650) y quedamos los más baratos de USA sin bajar precio.');
   txt(s, 'PRESUPUESTO ESTRATÉGICO · $M · TOTAL 9,6', 120, 770, 520, 22, { fontSize: 7.5, color: 'DDE4FF', charSpacing: 2 });
   [['Promoción', '6,90 → 6,40', '−0,50'], ['Innovación', '1,85 → 2,20', '+0,35'], ['Tecnología', '0,85 → 1,00', '+0,15']].forEach(([a, b, c], i) => {
     hline(s, 120, 802 + i * 60, 500, '7F9BFF', 0.75);
@@ -370,11 +564,11 @@ function opening(s: S, num: string, label: string, q: string, a: string, bgc: st
 // 11 P4 decisión — apertura grafito + burbujas
 {
   const s = rawSlide(C.paper);
-  opening(s, '04', 'Período 4 · 2029', '¿Qué producto deja más plata?', 'Subir precios y llenar las tres líneas', C.graphite, C.cyan, C.white);
+  opening(s, '04', 'Período 4 · 2029', '¿Qué producto deja más plata?', 'Subir precios y llenar las tres líneas', C.graphite, C.cyan, C.white, 'Delta cobraba 250 / 72 / 710 y en USA había dos rivales nuevos: teníamos espacio para subir.');
   ([['Precios Japón', 'TP 238→250 · DH 685→705'], ['Precios USA', '195→205 · 59→61 · 640→660'], ['Tecnología', '$1,0M → $0,4M (nivel 10)'], ['Promoción', 'Japón −$0,7M · USA +$0,6M'], ['Innovación', 'PE y DH de 6 a 7'], ['Producción', 'DomoHogar completo: 63.000'], ['Dividendos', '50% → 30%']] as string[][]).forEach(([k, v], i) => {
-    hline(s, 120, 736 + i * 36, 500, '2A3248', 0.75);
-    txt(s, k, 120, 742 + i * 36, 150, 26, { fontSize: 8, bold: true, color: C.white });
-    txt(s, v, 270, 742 + i * 36, 350, 26, { fontSize: 8, color: 'B9BECB' });
+    hline(s, 120, 760 + i * 36, 500, '2A3248', 0.75);
+    txt(s, k, 120, 766 + i * 36, 150, 26, { fontSize: 8, bold: true, color: C.white });
+    txt(s, v, 270, 766 + i * 36, 350, 26, { fontSize: 8, color: 'B9BECB' });
   });
   txt(s, 'Fuente: Plan 4 §1–§9 · sin Informe 4 (error de la simulación)', 1180, 86, 620, 30, { fontSize: 7.5, color: C.mute, align: 'right' });
   txt(s, [{ text: 'El producto con más margen porcentual ', options: { color: C.ink } }, { text: 'no es el que más dinero deja.', options: { color: C.mute } }], 800, 150, 1000, 140, { fontSize: 23 });
@@ -420,7 +614,7 @@ function opening(s: S, num: string, label: string, q: string, a: string, bgc: st
 // 13 P5 decisión — apertura invertida (papel sobre oscuro)
 {
   const s = rawSlide(C.night);
-  opening(s, '05', 'Período 5 · 2030', '¿Invertir en el último período? ¿Con qué fondos?', 'Segunda planta en USA, con caja propia', C.paper, C.omega, C.ink);
+  opening(s, '05', 'Período 5 · 2030', '¿Invertir en el último período? ¿Con qué fondos?', 'Segunda planta en USA, con caja propia', C.paper, C.omega, C.ink, 'Beta nos sacaba 68 puntos en endeudamiento: no podíamos financiar la planta con deuda.');
   hline(s, 120, 730, 500, C.line, 0.75);
   txt(s, 'Caja disponible $39,4M · inversión $31,46M + implantación estimada $0,73M.', 120, 742, 500, 60, { fontSize: 9.5, color: C.ink2 });
   hline(s, 120, 820, 500, C.line, 0.75);
@@ -460,10 +654,12 @@ function opening(s: S, num: string, label: string, q: string, a: string, bgc: st
   notes(s, 'p5-resultado');
 }
 
+ppMercadoJuega();
+
 // 15 Valor
 {
   const t: Theme = 'graphite';
-  const s = base(t, { acc: 'Acto 3', rest: 'La evolución global · Valor de la compañía' }, 'Informes 1, 2, 3, 5 §3a · Plan 5 §0');
+  const s = base(t, { acc: 'Acto 3', rest: 'Valor de la compañía' }, 'Informes 1, 2, 3, 5 §3a · Plan 5 §0');
   title(s, t, 'De 3.139 a 3.847 puntos: +22,6%.', 'Primeros en 2028, segundos al cierre, a 44 puntos de Beta.');
   const order = ['Omega', 'Beta', 'Delta', 'Gama', 'Alfa'];
   s.addChart(pptx.ChartType.line, order.map((c) => ({ name: `${c} ${valorCompetencia[c][5].toLocaleString('es-AR')}`, labels: [...SHORT], values: valorCompetencia[c] })), {
@@ -475,21 +671,8 @@ function opening(s: S, num: string, label: string, q: string, a: string, bgc: st
   notes(s, 'valor');
 }
 
-// 16 Ingresos y resultados — columna lateral
-{
-  const s = rawSlide(C.paper);
-  rect(s, 680, 0, 1240, 1080, C.paper2);
-  eyebrowAt(s, 120, [{ text: 'Acto 3  ', options: { color: C.omega, bold: true } }, { text: '·  INGRESOS Y RESULTADOS', options: { color: C.mute } }]);
-  txt(s, 'Fuente: Diagnóstico §4 · Informes 1–5 §3b, §3e · Plan 5 §0', 1180, 86, 620, 30, { fontSize: 7.5, color: C.mute, align: 'right' });
-  txt(s, [{ text: 'Ingresos ×2,35 y resultado ×5,87: ', options: { color: C.ink } }, { text: 'crecimos más en rentabilidad que en tamaño.', options: { color: C.mute } }], 120, 150, 500, 360, { fontSize: 27 });
-  txt(s, ['P1 · Precio, tecnología y DomoHogar: resultado +38,5% con 12,4% más de ingresos.', 'P2 · La planta de USA: ingresos +43,3% y resultado +99,5%.', 'P4 · Precio: margen 50%, el más alto de la etapa.', 'P5 · Segunda planta: ingresos +30,4% y resultado +44,7%.'].map((x) => ({ text: x, options: { breakLine: true } })), 120, 540, 480, 400, { fontSize: 9.5, color: C.ink, paraSpaceAfter: 12 });
-  s.addChart(pptx.ChartType.bar, [
-    { name: 'Ingresos ($M)', labels: [...SHORT], values: serie.ingresos.map((v) => +(v / 1e6).toFixed(1)) },
-    { name: 'Resultado después de impuestos ($M)', labels: [...SHORT], values: serie.resNeto.map((v) => +(v / 1e6).toFixed(1)) },
-  ], { x: p(720), y: p(300), w: p(1100), h: p(560), barDir: 'col', chartColors: [C.others, C.omega], showValue: true, dataLabelFormatCode: '"$"0.0"M"', dataLabelFontSize: 8, ...axisTxt(false), valAxisLabelFormatCode: '"$"0"M"', showLegend: true, legendPos: 't', legendFontFace: F, legendFontSize: 9, barGapWidthPct: 40 } as any);
-  tableRows(s, 'paper2', [['', ...SHORT], ['Margen', ...serie.margen.map((v) => v + '%')], ['Res. op. / ingresos', ...serie.resOperativo.map((r, i) => dec((r / serie.ingresos[i]) * 100, 1) + '%')], ['ROE', ...serie.roe.map((v) => dec(v, 1) + '%')]], 730, 880, [200, ...Array(6).fill(145)], { fontSize: 9, rowH: 30 });
-  notes(s, 'ingresos');
-}
+ppMarketing();
+ppPrecios();
 
 // 17 Comercial
 {
@@ -530,6 +713,25 @@ function opening(s: S, num: string, label: string, q: string, a: string, bgc: st
   notes(s, 'operativa');
 }
 
+// 16 Ingresos y resultados — columna lateral
+{
+  const s = rawSlide(C.paper);
+  rect(s, 680, 0, 1240, 1080, C.paper2);
+  eyebrowAt(s, 120, [{ text: 'Acto 3  ', options: { color: C.omega, bold: true } }, { text: '·  INGRESOS Y RESULTADOS', options: { color: C.mute } }]);
+  txt(s, 'Fuente: Diagnóstico §4 · Informes 1–5 §3b, §3e · Plan 5 §0', 1180, 86, 620, 30, { fontSize: 7.5, color: C.mute, align: 'right' });
+  txt(s, [{ text: 'Ingresos ×2,35 y resultado ×5,87: ', options: { color: C.ink } }, { text: 'crecimos más en rentabilidad que en tamaño.', options: { color: C.mute } }], 120, 150, 500, 360, { fontSize: 27 });
+  txt(s, ['P1 · Precio, tecnología y DomoHogar: resultado +38,5% con 12,4% más de ingresos.', 'P2 · La planta de USA: ingresos +43,3% y resultado +99,5%.', 'P4 · Precio: margen 50%, el más alto de la etapa.', 'P5 · Segunda planta: ingresos +30,4% y resultado +44,7%.'].map((x) => ({ text: x, options: { breakLine: true } })), 120, 540, 480, 400, { fontSize: 9.5, color: C.ink, paraSpaceAfter: 12 });
+  s.addChart(pptx.ChartType.bar, [
+    { name: 'Ingresos ($M)', labels: [...SHORT], values: serie.ingresos.map((v) => +(v / 1e6).toFixed(1)) },
+    { name: 'Resultado después de impuestos ($M)', labels: [...SHORT], values: serie.resNeto.map((v) => +(v / 1e6).toFixed(1)) },
+  ], { x: p(720), y: p(300), w: p(1100), h: p(560), barDir: 'col', chartColors: [C.others, C.omega], showValue: true, dataLabelFormatCode: '"$"0.0"M"', dataLabelFontSize: 8, ...axisTxt(false), valAxisLabelFormatCode: '"$"0"M"', showLegend: true, legendPos: 't', legendFontFace: F, legendFontSize: 9, barGapWidthPct: 40 } as any);
+  tableRows(s, 'paper2', [['', ...SHORT], ['Margen', ...serie.margen.map((v) => v + '%')], ['Res. op. / ingresos', ...serie.resOperativo.map((r, i) => dec((r / serie.ingresos[i]) * 100, 1) + '%')], ['ROE', ...serie.roe.map((v) => dec(v, 1) + '%')]], 730, 880, [200, ...Array(6).fill(145)], { fontSize: 9, rowH: 30 });
+  notes(s, 'ingresos');
+}
+
+ppCuenta();
+ppCashFlow();
+
 // 19 Financiera
 {
   const t: Theme = 'dark';
@@ -546,6 +748,8 @@ function opening(s: S, num: string, label: string, q: string, a: string, bgc: st
   txt(s, 'La planilla de cash flow cierra 2030 en $417.768, pero la caja del balance es de $31,3M: el modelo descuenta la depreciación, que no es salida de dinero.', 1260, 860, 540, 110, { fontSize: 9, color: 'B9BECB' });
   notes(s, 'financiera');
 }
+
+ppInterdependencia();
 
 // 20 Ganar vs valer — azul pleno
 {
@@ -622,6 +826,10 @@ function annex(code: string, ttl: string, src: string, note = '') {
   return s;
 }
 {
+  const s = annex('A0', 'Hojas del simulador: qué se decide en cada una', 'Planes 1–5 (incluido el orden de carga) · Informes 1–5', 'Reconstruido desde planes e informes: no se dispuso de capturas del simulador ni del manual completo.');
+  tableRows(s, 'light', [['HOJA', 'QUÉ SE DECIDE', 'QUÉ HIZO OMEGA', 'A QUÉ AFECTA'], ...HOJAS.map((h) => [...h])], 120, 220, [210, 560, 560, 350], { fontSize: 8, rowH: 64, left: true, boldCol0: true });
+}
+{
   const s = annex('A1', 'Precios por producto y mercado (TP / PE / DH)', 'Diagnóstico · Planes 1–5 · Informes 1–3, 5', `Referencia Japón ${referencia.japon} · referencia USA ${referencia.usa}.`);
   tableRows(s, 'light', [['PERÍODO', 'OMEGA JAPÓN', 'DELTA JAPÓN', 'OMEGA USA', 'COMPETENCIA USA'], ...precios.map((x) => [x.p, x.jp, x.delta, x.usa, x.compUsa])], 120, 240, [240, 300, 300, 300, 540], { fontSize: 10.5, rowH: 56, left: true });
   txt(s, 'Cambios: P1 TP Japón +4,4% (228 → 238). P2 entrada a USA entre Gama y la referencia. P4 subas de 3% a 5% (TP 250, DH 705; USA 205 / 61 / 660). P5 PE Japón 74 → 72 para igualar a Delta.', 120, 660, 1600, 80, { fontSize: 10.5, color: C.ink2 });
@@ -669,7 +877,15 @@ function annex(code: string, ttl: string, src: string, note = '') {
   tableRows(s, 'light', [['PARÁMETRO (PESO)', 'P1', 'P2', 'P3', 'P4', 'P5', 'BETA P5'], ...parametros.map((x) => [`${x.nombre} (${x.peso}%)`, ...x.omega.map(n), n(x.beta2030)])], 990, 230, [330, 75, 75, 75, 75, 75, 105], { fontSize: 9.5, rowH: 44 });
 }
 
+{
+  const s = annex('A9', 'Cuenta de resultados reconstruida 2025–2030', 'Diagnóstico §4 (2025) · planillas D3–D5 filas 14–22 · Informes 1–5 §3b', 'Margen sobre ingresos = margen bruto ÷ ingresos. Gastos operativos incluyen $1,5M anuales no desagregados. Calidad 2026–2028 derivada (fila 20 − impuestos − amortización).');
+  const f = (v: number | null) => (v == null ? '—' : n(v));
+  const rows: [string, (number | null)[]][] = [['Ingresos por ventas', cuenta.ingresos], ['  Fabricación', cuenta.fabricacion], ['  Logística', cuenta.logistica], ['  Calidad y pérdidas', cuenta.calidad], ['Costo de ventas', cuenta.costoVentas], ['Margen bruto', cuenta.margenBruto], ['Gastos operativos', cuenta.gastosOp], ['Resultado operativo', cuenta.resOperativo], ['Gastos financieros', cuenta.gastosFin], ['Resultado antes de impuestos', cuenta.resAntesImp], ['Impuestos', cuenta.impuestos], ['Resultado después de impuestos', cuenta.resNeto], ['Amortización del préstamo (caja, no gasto)', cuenta.amortizacionPrestamo]];
+  tableRows(s, 'light', [['CONCEPTO', ...cuenta.anios], ...rows.map(([k, v]) => [k, ...v.map(f)]), ['Margen bruto / ingresos', ...cuenta.margenBruto.map((m, i) => dec((m / cuenta.ingresos[i]) * 100, 1) + '%')]], 120, 220, [470, ...Array(6).fill(200)], { fontSize: 8.5, rowH: 50, hiRow: 14 });
+}
+
 const out = path.resolve(process.argv[2] ?? '../entregables/OMEGA_Cinco_decisiones.pptx');
 await pptx.writeFile({ fileName: out });
-execFileSync('python3', ['-I', path.resolve('scripts/add_transitions.py'), out, '5,7,10,11,13,15,20']);
+const capitulos = SLIDES.map((sl, i) => (sl.curtain ? i + 1 : 0)).filter(Boolean).join(',');
+execFileSync('python3', ['-I', path.resolve('scripts/add_transitions.py'), out, capitulos]);
 console.log('PPTX:', out);
