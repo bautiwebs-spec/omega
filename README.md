@@ -41,6 +41,10 @@ Con "reducir movimiento" activado en el sistema, todo aparece sin animaciones.
 
 Usa Arial para verse igual en cualquier computadora. La versión web y el PDF usan la tipografía Geist (embebida).
 
+## Material de estudio para el oral (independiente)
+
+`entregables/ESTUDIO/` contiene el **Centro de estudio** (`OMEGA_Centro_de_estudio.html`, interactivo y sin conexión) y su versión completa en PDF. Es un material aparte, **sin ningún vínculo con la presentación**. Fuentes y regeneración en `estudio/README.md`.
+
 ## Estructura V3 (31 diapositivas + anexo de 9)
 
 1. **Acto 1 · La compañía (1–6):** portada, qué es OMEGA, la empresa que recibimos, diagnóstico, tres niveles de estrategia, mapa de decisiones.
