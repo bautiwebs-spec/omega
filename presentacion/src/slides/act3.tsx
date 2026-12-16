@@ -25,7 +25,7 @@ export function EvolucionValor() {
             <text x="200" y={y(v) + 5} fill="#8C93A6" fontSize="16" fontFamily={M} textAnchor="end">{v.toLocaleString('es-AR')}</text>
           </g>
         ))}
-        <text x="120" y="400" fill="#8C93A6" fontSize="15" fontFamily={M}>puntos</text>
+        <text x="120" y="400" fill="#8C93A6" fontSize="16" fontFamily={M}>puntos</text>
         {order.map((c, ci) => {
           const pts = valorCompetencia[c].map((v, i) => `${x(i)},${y(v)}`).join(' ');
           const om = c === 'Omega'; const be = c === 'Beta';
@@ -33,7 +33,7 @@ export function EvolucionValor() {
         })}
         {valorCompetencia.Omega.map((v, i) => <circle key={i} className="rv" style={d(8 + i)} cx={x(i)} cy={y(v)} r={i === 3 ? 12 : 7} fill={i === 3 ? '#F2602F' : '#5B82FF'} />)}
         {ann.map(([i, t]) => <text key={i} className="rv" style={d(9 + i)} x={i === 3 ? x(i) : i === 5 ? x(i) - 16 : x(i) + 14} y={y(valorCompetencia.Omega[i]) + (i === 3 ? -44 : i === 1 ? 36 : i === 5 ? 40 : 34)} fill={i === 3 ? '#F2602F' : '#8DA8FF'} fontSize="17" fontFamily={M} textAnchor={i === 3 ? 'middle' : i === 5 ? 'end' : 'start'}>{i === 3 ? '1° · +5,87%' : t}</text>)}
-        <text x={x(3)} y={y(3769) - 22} className="rv" style={d(12)} fill="#B5AE9F" fontSize="14" fontFamily={M} textAnchor="middle">Beta penalizada ×0,95</text>
+        <text x={x(3)} y={y(3769) - 22} className="rv" style={d(12)} fill="#B5AE9F" fontSize="16" fontFamily={M} textAnchor="middle">Beta penalizada ×0,95</text>
         {order.map((c) => (
           <text key={c} x="1550" y={labY[c]} fill={c === 'Omega' ? '#8DA8FF' : c === 'Beta' ? '#D3CCBD' : '#8C93A6'} fontSize={c === 'Omega' || c === 'Beta' ? 20 : 17} fontFamily={M}>{c} {lab[c].toLocaleString('es-AR')}</text>
         ))}
@@ -74,7 +74,7 @@ export function IngresosResultados() {
         {[0, 40e6, 80e6, 120e6].map((v) => (
           <g key={v}>
             <line x1={x0 - 20} x2={x0 + 6 * (bw + gap)} y1={base - sy(v)} y2={base - sy(v)} stroke="#0E1424" strokeOpacity={v ? 0.08 : 0.5} />
-            <text x={x0 - 30} y={base - sy(v) + 5} fontSize="15" fontFamily={M} fill="#77746C" textAnchor="end">{v ? `$${v / 1e6}M` : '0'}</text>
+            <text x={x0 - 30} y={base - sy(v) + 5} fontSize="16" fontFamily={M} fill="#77746C" textAnchor="end">{v ? `$${v / 1e6}M` : '0'}</text>
           </g>
         ))}
         {serie.ingresos.map((v, i) => {
@@ -93,7 +93,7 @@ export function IngresosResultados() {
             </g>
           );
         })}
-        <g fontSize="13" fontFamily={M} fill="#77746C" textAnchor="end">
+        <g fontSize="16" fontFamily={M} fill="#77746C" textAnchor="end">
           <text x={x0 - 24} y={base + 64}>MARGEN</text><text x={x0 - 24} y={base + 92}>RES.OP./ING.</text><text x={x0 - 24} y={base + 120}>ROE</text>
         </g>
         <g transform={`translate(${x0} 320)`} fontSize="16" fontFamily={M}>
@@ -140,7 +140,7 @@ export function Comercial() {
           );
         })}
         <line x1={x0 - 10} x2={x0 + 6 * (bw + gap) - gap + 10} y1={base} y2={base} stroke="#0E1424" />
-        <g fontSize="13" fontFamily={M} fill="#77746C" textAnchor="end"><text x={x0 - 16} y={base + 62}>PART. UNID.</text><text x={x0 - 16} y={base + 90}>PART. ING.</text></g>
+        <g fontSize="16" fontFamily={M} fill="#77746C" textAnchor="end"><text x={x0 - 16} y={base + 62}>PART. UNID.</text><text x={x0 - 16} y={base + 90}>PART. ING.</text></g>
         <g transform="translate(200 410)" fontSize="16" fontFamily={M}>
           <rect width="14" height="14" fill="#0E1424" /><text x="22" y="13" fill="#77746C">Japón y Corea</text>
           <rect x="170" width="14" height="14" fill="#F2602F" /><text x="192" y="13" fill="#77746C">USA y Canadá</text>
@@ -152,7 +152,7 @@ export function Comercial() {
             <div>
               <div style={{ fontSize: 20, fontWeight: 600 }}>{s.n}</div>
               <div className="big" style={{ fontSize: 44, marginTop: 6 }}>{s.f(s.v[0])} <span className="muted" style={{ fontSize: 26 }}>→</span> <span className="hl">{s.f(s.v[5])}</span></div>
-              <div className="lbl" style={{ fontSize: 14, marginTop: 4 }}>{s.note}</div>
+              <div className="lbl" style={{ fontSize: 16, marginTop: 4 }}>{s.note}</div>
             </div>
             <svg width="360" height="80" style={{ overflow: 'visible' }}>
               <polyline className="draw" pathLength={1} style={d(6 + i)} points={spark(s.v, s.min, s.max)} fill="none" stroke="#2F5BFF" strokeWidth="3" transform="translate(10 5)" />
@@ -178,7 +178,7 @@ export function Operativa() {
     <>
       <Eyebrow acc="Acto 3" sec={2} />
       <Source>Planes 1–5 (capacidad) · Informes 1–5 (unidades, ocupación, costo unitario)</Source>
-      <Title w={1560}>Duplicamos la capacidad <span className="sub">y aun así la demanda fue siempre mayor.</span></Title>
+      <Title w={1560}>Duplicamos la capacidad <span className="sub">y aun así la demanda de TP y PE fue siempre mayor.</span></Title>
       <svg width="1920" height="1080" className="abs" style={{ inset: 0 }} role="img" aria-label="Capacidad instalada y unidades vendidas">
         <text x="120" y="388" fontSize="16" fontFamily={M} fill="#77746C" letterSpacing="2">CAPACIDAD INSTALADA VS. UNIDADES VENDIDAS</text>
         {capacidad.total.map((c, i) => {
@@ -195,7 +195,7 @@ export function Operativa() {
           );
         })}
         <line x1={x0 - 10} x2={x0 + 6 * (bw + gap) - gap + 10} y1={base} y2={base} stroke="#0E1424" />
-        <g fontSize="13" fontFamily={M} fill="#77746C" textAnchor="end"><text x={x0 - 16} y={base + 62}>FÁBRICAS</text><text x={x0 - 16} y={base + 90}>OCUPACIÓN</text></g>
+        <g fontSize="16" fontFamily={M} fill="#77746C" textAnchor="end"><text x={x0 - 16} y={base + 62}>FÁBRICAS</text><text x={x0 - 16} y={base + 90}>OCUPACIÓN</text></g>
         <g transform="translate(200 410)" fontSize="16" fontFamily={M}>
           <rect width="14" height="14" fill="none" stroke="#0E1424" strokeDasharray="3 2" /><text x="22" y="13" fill="#77746C">Capacidad</text>
           <rect x="150" width="14" height="14" fill="#2F5BFF" /><text x="172" y="13" fill="#77746C">Unidades vendidas</text>
@@ -236,10 +236,10 @@ export function Financiera() {
     <>
       <Eyebrow acc="Acto 3" sec={3} />
       <Source>Informes 1–5 §3f · Plan 5 §0 · planillas de cash flow (D3, D4, D5)</Source>
-      <Title w={1560}>El préstamo de 2027 financió la expansión; <span className="sub">lo licuamos con utilidades retenidas, sin pedir más deuda.</span></Title>
+      <Title w={1560}>El préstamo de 2027 financió la expansión; <span className="sub">bajamos el ratio con utilidades retenidas, sin pedir más deuda.</span></Title>
       <svg width="1920" height="1080" className="abs" style={{ inset: 0 }} role="img" aria-label="Caja, préstamo y endeudamiento">
         <text x="120" y="378" fontSize="16" fontFamily={M} fill="#8C93A6" letterSpacing="2">CAJA (BALANCE) Y PRÉSTAMO A LARGO PLAZO · $M</text>
-        <g transform="translate(120 396)" fontSize="15" fontFamily={M}>
+        <g transform="translate(120 396)" fontSize="16" fontFamily={M}>
           <rect width="14" height="14" fill="#35D0E8" /><text x="22" y="13" fill="#8C93A6">Caja</text>
           <rect x="90" width="14" height="14" fill="#D9363E" /><text x="112" y="13" fill="#8C93A6">Préstamo LP</text>
         </g>
@@ -249,9 +249,9 @@ export function Financiera() {
             <g key={i}>
               <rect className="grow" style={d(i)} x={gx} y={base - sy(c)} width="56" height={sy(c)} fill="#35D0E8" />
               <rect className="grow" style={d(2 + i)} x={gx + 60} y={base - sy(l)} width="56" height={sy(l)} fill="#D9363E" />
-              <text x={gx + 28} y={base - sy(c) - 8} fontSize="14" fontFamily={M} fill="#F3F0E8" textAnchor="middle">{dec(c / 1e6, 1)}</text>
-              <text x={gx + 88} y={base - sy(l) - 8} fontSize="14" fontFamily={M} fill="#F3F0E8" textAnchor="middle">{dec(l / 1e6, 1)}</text>
-              <text x={gx + 58} y={base + 26} fontSize="15" fontFamily={M} fill="#8C93A6" textAnchor="middle">{SHORT[i]}</text>
+              <text x={gx + 28} y={base - sy(c) - 8} fontSize="16" fontFamily={M} fill="#F3F0E8" textAnchor="middle">{dec(c / 1e6, 1)}</text>
+              <text x={gx + 88} y={base - sy(l) - 8} fontSize="16" fontFamily={M} fill="#F3F0E8" textAnchor="middle">{dec(l / 1e6, 1)}</text>
+              <text x={gx + 58} y={base + 26} fontSize="16" fontFamily={M} fill="#8C93A6" textAnchor="middle">{SHORT[i]}</text>
             </g>
           );
         })}

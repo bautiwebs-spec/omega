@@ -129,7 +129,7 @@ export function Diagnostico() {
             <div key={q.t} className="rv" style={{ ['--d' as string]: 1 + i, background: '#F3F0E8', padding: '22px 26px 20px', borderTop: `4px solid ${q.c}` }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
                 <div style={{ fontSize: 27, fontWeight: 600 }}>{q.t}</div>
-                <div className="lbl" style={{ fontSize: 14, textTransform: 'uppercase', letterSpacing: '.1em' }}>{i % 2 === 0 ? 'interno' : 'externo'}</div>
+                <div className="lbl" style={{ fontSize: 16, textTransform: 'uppercase', letterSpacing: '.1em' }}>{i % 2 === 0 ? 'interno' : 'externo'}</div>
               </div>
               <ul style={{ listStyle: 'none', marginTop: 12 }}>
                 {q.i.map((t) => <li key={t} style={{ fontSize: 19, lineHeight: 1.32, padding: '5px 0', borderTop: '1px solid #E2DDD0' }}>{t}</li>)}
@@ -146,7 +146,7 @@ export function Diagnostico() {
             <div style={{ fontSize: 19 }}>{f}</div>
             <div style={{ display: 'flex', gap: 6, marginTop: 8, alignItems: 'center' }}>
               {[1, 2, 3, 4].map((s) => <span key={s} style={{ width: 44, height: 8, background: s <= k ? '#0E1424' : '#CFC9BA' }} />)}
-              <span className="lbl" style={{ marginLeft: 10, fontSize: 15 }}>{l}</span>
+              <span className="lbl" style={{ marginLeft: 10, fontSize: 16 }}>{l}</span>
             </div>
           </div>
         ))}
@@ -158,7 +158,7 @@ export function Diagnostico() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: 20, borderTop: '2px solid #0E1424', paddingTop: 14 }}>
           {pestel.map(([k, v]) => (
             <div key={k}>
-              <div className="mono" style={{ fontSize: 14, letterSpacing: '.12em', textTransform: 'uppercase', color: 'var(--omega)' }}>{k}</div>
+              <div className="mono" style={{ fontSize: 16, letterSpacing: '.12em', textTransform: 'uppercase', color: 'var(--omega)' }}>{k}</div>
               <div style={{ fontSize: 16, lineHeight: 1.3, marginTop: 6, color: '#3D3C38' }}>{v}</div>
             </div>
           ))}
@@ -182,7 +182,7 @@ export function CincoDecisiones() {
     <>
       <Eyebrow acc="Acto 2" rest="Cinco períodos, cinco decisiones" />
       <Source>Informes 1, 2, 3, 5 §3 · Plan 5 §0</Source>
-      <Title w={1560}>En cada período la demanda superó a nuestra capacidad. <span className="sub">Cada decisión fue una forma distinta de resolverlo.</span></Title>
+      <Title w={1680}>En cada período la demanda de TP y PE superó a nuestra capacidad. <span className="sub">Cada decisión fue una forma distinta de resolverlo.</span></Title>
       <Box x={120} y={352} className="lbl rv" d={1}>Punto de partida 2025 · valor 3.139 · 2 fábricas · endeudamiento 0,22</Box>
       <svg className="abs" style={{ left: 0, top: 0 }} width="1920" height="1080" aria-hidden>
         <line className="draw" pathLength={1} x1="120" x2="1800" y1="420" y2="420" stroke="#5B82FF" strokeWidth="2" />

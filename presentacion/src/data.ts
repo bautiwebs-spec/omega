@@ -78,7 +78,7 @@ export const capacidad = {
   PE: [206000, 208000, 315000, 315000, 315000, 420000],
   DH: [41200, 41600, 63000, 63000, 63000, 84000],
   total: [309000, 312000, 472500, 472500, 472500, 630000],
-  cobertura: { TP: [54, 62, 70, 62, 72, 76], PE: [null, 74, 85, 62, 70, 80], DH: [null, 86, 88, 78, 73, 95] } as Record<string, (number | null)[]>,
+  cobertura: { TP: [54, 62, 70, 62, 72, 76], PE: [95, 74, 85, 62, 70, 80], DH: [90, 86, 88, 78, 73, 95] } as Record<string, (number | null)[]>,
 };
 
 // Producción cargada (Planes 1–5)

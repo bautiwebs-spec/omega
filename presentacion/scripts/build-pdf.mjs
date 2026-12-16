@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
-const out = path.resolve(process.argv[2] ?? '../entregables/V3/OMEGA_Cinco_decisiones_V3.pdf');
+const out = path.resolve(process.argv[2] ?? '../entregables/V3_FINAL/OMEGA_V3_FINAL.pdf');
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
 await p.goto('file://' + path.resolve('dist/index.html') + '?print');

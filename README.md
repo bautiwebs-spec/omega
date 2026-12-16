@@ -4,13 +4,14 @@ Presentación para el examen final oral de Simulación Empresarial: la evolució
 
 ## Entregables (`entregables/`)
 
-Cada versión queda en su carpeta; ninguna se sobrescribe. **La vigente es `entregables/V3/`.**
+Cada versión queda en su carpeta; ninguna se sobrescribe. **La vigente es `entregables/V3_FINAL/`.**
 
 | Carpeta | Contenido |
 |---|---|
 | `V1/` | Primera versión (22 diapositivas). |
 | `V2/` | Versión auditada (30 + anexo de 10), con conceptos teóricos en pantalla y anexo A0 de hojas del simulador. |
 | `V3/` | **Versión final.** Misma base que V2, sin apoyo teórico en pantalla, con las hojas del simulador integradas a los capítulos y un Tablero de decisiones. Ver `docs/05_v3_cambios.md`. |
+| `V3_FINAL/` | **Versión para el examen.** V3 con las correcciones de la auditoría final (ver `docs/06_v3_final_cambios.md`): `OMEGA_V3_FINAL.html`, `.pdf` y `.pptx`. |
 
 | Archivo V3 | Para qué |
 |---|---|
@@ -67,7 +68,7 @@ Usa Arial para verse igual en cualquier computadora. La versión web y el PDF us
 ```bash
 cd presentacion
 npm install
-npm run all          # web + PDF + PPTX + notas + material de estudio en ../entregables/V3
+npm run all          # web + PDF + PPTX + notas + material de estudio en ../entregables/V3_FINAL
 node scripts/qa.mjs  # auditoría de navegación, escalado, offline y movimiento reducido
 npm run dev          # servidor local para editar
 ```

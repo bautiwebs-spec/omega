@@ -12,7 +12,7 @@ function A({ code, title, src, children, note }: { code: string; title: string; 
       <Source>{src}</Source>
       <h2 className="title" style={{ fontSize: 46, top: 140, width: 1500 }}>{title}</h2>
       <Box x={120} y={240} w={1680}>{children}</Box>
-      {note && <Box x={120} y={990} w={1680} className="lbl" style={{ fontSize: 15 }}>{note}</Box>}
+      {note && <Box x={120} y={990} w={1680} className="lbl" style={{ fontSize: 16 }}>{note}</Box>}
     </>
   );
 }
@@ -45,7 +45,7 @@ export const A2 = () => (
 );
 
 export const A3 = () => (
-  <A code="A3" title="Producción, capacidad instalada y cobertura de la demanda" src="Planes 1–5 (Producción) · Informes 1–5 §3b, §4e" note="Cobertura = ventas / demanda estimada propia (informe interno Análisis Demanda Estimada vs Ventas). 2025: solo se informa TP.">
+  <A code="A3" title="Producción, capacidad instalada y cobertura de la demanda" src="Planes 1–5 (Producción) · Informes 1–5 §3b, §4e" note="Cobertura = ventas / demanda estimada propia (informe interno Análisis Demanda Estimada vs Ventas). 2025: TP del Diagnóstico; PE y DH del Plan 1 (95% y 90% de la demanda estimada).">
     <table className="t" style={{ fontSize: 19 }}>
       <H cols={['Período', 'Fábricas', 'Capacidad TP / PE / DH', 'Cargado TP', 'Cargado PE', 'Cargado DH', 'Ocupación', 'Cobertura TP / PE / DH', 'Nota']} />
       <tbody>{produccionCargada.map((p, i) => (

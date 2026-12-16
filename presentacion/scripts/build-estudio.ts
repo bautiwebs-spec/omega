@@ -8,7 +8,7 @@ import { HOJAS } from '../src/slides/annex';
 import { PREGUNTAS } from '../src/preguntas';
 import { TEAM } from '../src/data';
 
-const out = path.resolve(process.argv[2] ?? '../entregables/V3/OMEGA_Material_de_estudio_V3.docx');
+const out = path.resolve(process.argv[2] ?? '../entregables/V3_FINAL/OMEGA_Material_de_estudio_V3_FINAL.docx');
 const md = out.replace(/\.docx$/, '.md');
 const esc = (s: string) => s.replace(/\|/g, '\\|');
 const ref = (ids: string[]) => ids.map((id) => {

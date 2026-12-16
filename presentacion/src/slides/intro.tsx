@@ -9,10 +9,10 @@ function SegBar({ label, s }: { label: string; s: { innov: number; ahorr: number
   const parts: [string, number, string, string][] = [['Innovadores', s.innov, '#2F5BFF', '#fff'], ['Ahorradores', s.ahorr, '#CFC9BA', '#0E1424'], ['Conservadores', s.cons, '#0E1424', '#fff']];
   return (
     <div style={{ marginTop: 14 }}>
-      <div className="lbl" style={{ fontSize: 15 }}>{label}</div>
+      <div className="lbl" style={{ fontSize: 16 }}>{label}</div>
       <div style={{ display: 'flex', height: 34, marginTop: 6 }}>
         {parts.map(([k, v, bg, fg]) => (
-          <div key={k} style={{ width: `${v}%`, background: bg, color: fg, font: '500 14px var(--mono)', display: 'flex', alignItems: 'center', paddingLeft: 8 }}>{v}%</div>
+          <div key={k} style={{ width: `${v}%`, background: bg, color: fg, font: '500 16px var(--mono)', display: 'flex', alignItems: 'center', paddingLeft: 8 }}>{v}%</div>
         ))}
       </div>
     </div>
@@ -60,8 +60,8 @@ export function QueEsOmega() {
       <Box x={1280} y={560} w={520} className="rv" d={4}>
         <div className="lbl" style={upper}>Cómo genera valor</div>
         <div style={{ fontSize: 20, lineHeight: 1.42, marginTop: 16 }}>Vender con precio respaldado por la marca, en segmentos poco sensibles al precio, con plantas llenas y deuda controlada.</div>
-        <div className="mono" style={{ fontSize: 15, marginTop: 16, lineHeight: 1.7, color: '#3D3C38' }}>
-          Valor de la compañía = Resultados 41% · Participación 13% · Marca 13% · Innovación 13% · Endeudamiento 10% · Tecnología 10%
+        <div className="mono" style={{ fontSize: 16, marginTop: 16, lineHeight: 1.7, color: '#3D3C38' }}>
+          El valor de la compañía se compone de seis parámetros: Resultados 41% · Participación 13% · Marca 13% · Innovación 13% · Endeudamiento 10% · Tecnología 10%
         </div>
         <div className="lbl" style={{ marginTop: 10 }}>Meta del manual: +8% de valor por período.</div>
       </Box>
@@ -89,13 +89,13 @@ export function Estrategia() {
       <Source>Diagnóstico §3 · Planes 1–5</Source>
       <Title w={1600}>Tres niveles de estrategia: <span className="sub">qué ventaja buscamos, cómo crecemos y cómo lo ejecuta cada área.</span></Title>
       <Box x={120} y={330} w={500} className="rv" d={1} style={{ borderTop: '4px solid var(--cyan)', paddingTop: 18 }}>
-        <div className="mono" style={{ fontSize: 15, color: 'var(--cyan)', ...upper }}>1 · Competitiva</div>
+        <div className="mono" style={{ fontSize: 16, color: 'var(--cyan)', ...upper }}>1 · Competitiva</div>
         <div className="big" style={{ fontSize: 58, marginTop: 14 }}>Diferenciación</div>
         <div style={{ fontSize: 20, lineHeight: 1.45, marginTop: 16, color: '#C8CCD6' }}>Marca, tecnología e innovación por encima del rival, con precio cerca de la referencia.</div>
         <div style={{ fontSize: 18, lineHeight: 1.45, marginTop: 14, color: '#8C93A6' }}>No competir por costo contra Delta (mejor margen del sector) ni por escala contra Beta (2,6 veces nuestras unidades).</div>
       </Box>
       <Box x={680} y={330} w={540} className="rv" d={2} style={{ borderTop: '4px solid var(--decision)', paddingTop: 18 }}>
-        <div className="mono" style={{ fontSize: 15, color: 'var(--decision)', ...upper }}>2 · Desarrollo y crecimiento</div>
+        <div className="mono" style={{ fontSize: 16, color: 'var(--decision)', ...upper }}>2 · Desarrollo y crecimiento</div>
         {ansoff.map(([y, h, x]) => (
           <div key={y} style={{ display: 'grid', gridTemplateColumns: '70px 1fr', borderBottom: '1px solid rgba(243,240,232,.12)', padding: '10px 0' }}>
             <span className="mono" style={{ fontSize: 16, color: '#8C93A6' }}>{y}</span>
@@ -105,7 +105,7 @@ export function Estrategia() {
         <div style={{ fontSize: 16, marginTop: 12, color: '#8C93A6', lineHeight: 1.4 }}>Crecimiento orgánico: mismos tres productos, plantas propias, sin adquisiciones.</div>
       </Box>
       <Box x={1280} y={330} w={520} className="rv" d={3} style={{ borderTop: '4px solid var(--omega-d)', paddingTop: 18 }}>
-        <div className="mono" style={{ fontSize: 15, color: 'var(--omega-d)', ...upper }}>3 · Funcionales</div>
+        <div className="mono" style={{ fontSize: 16, color: 'var(--omega-d)', ...upper }}>3 · Funcionales</div>
         {func.map(([k, v]) => (
           <div key={k} style={{ marginTop: 16 }}>
             <div style={{ fontSize: 22, fontWeight: 600 }}>{k}</div>

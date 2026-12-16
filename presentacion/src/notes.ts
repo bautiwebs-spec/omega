@@ -62,7 +62,7 @@ export const NOTAS: Nota[] = [
     decir: [
       'El simulador es un entorno competitivo: cada período leímos qué hicieron los rivales y ajustamos.',
       'Japón: Delta era nuestro único rival. En 2025 vendía más barato y nos sacó 6 puntos de participación. No respondimos bajando precios (sería perder la diferenciación), sino con marca e innovación. Cuando Delta subió precios en P1, quedamos más baratos que ella sin bajar los nuestros.',
-      'USA: Gama era el único rival y no cubría la demanda. Entramos un poco por encima de Gama y debajo de la referencia; cuando Gama subió a la referencia, quedamos los más baratos. Después entraron dos rivales nuevos.',
+      'USA: Gama era el único rival y no cubría la demanda. Entramos un poco por encima de Gama y debajo de la referencia; cuando Gama subió a la referencia, quedamos los más baratos. En 2028 aparecieron en USA otras dos compañías (198/59/645 y 220/70/700).',
       'P4: con Delta en 250 / 72 / 710 subimos precios, pero en Pequeño Electrodoméstico nos pasamos (74 contra 72) y perdimos 14,9%.',
       'El ranking: en P3 fuimos primeros con Beta penalizada; al final Beta ganó $40,5M antes de impuestos contra $25,4M y tenía deuda 0,08 contra 0,35. Mejorar nosotros no alcanza si el rival mejora más.',
       'Aclarar: mostramos lo observado en los informes; no conocemos las intenciones de los rivales.',
@@ -504,7 +504,7 @@ export const NOTAS: Nota[] = [
     decir: [
       'Recibimos una empresa chica, de un mercado y dos fábricas; entregamos una de dos mercados y cuatro fábricas, con 2,35 veces los ingresos y casi 6 veces el resultado.',
       'El aprendizaje principal: ninguna decisión es de un área sola. La marca crea demanda, la demanda pide capacidad, la capacidad pide financiamiento, y el financiamiento se paga en valor.',
-      'Cerramos segundos, a 44 puntos de Beta; lo que nos separó del primer puesto fue la deuda de la expansión.',
+      'Cerramos segundos, a 44 puntos de Beta; la mayor diferencia con el primer puesto fue la deuda de la expansión.',
     ],
     datos: ['Valor +22,6%', 'Unidades 294.412 → 613.882', 'Endeudamiento 0,22 → 0,35 (pico 0,61)'],
     conceptos: ['Gestión integral', 'Estrategia'],

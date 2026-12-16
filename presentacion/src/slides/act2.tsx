@@ -8,7 +8,7 @@ const d = (n: number) => ({ ['--d' as string]: n });
 function Row({ cells, head, hi, w }: { cells: ReactNode[]; head?: boolean; hi?: boolean; w: string }) {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: w, gap: 18, padding: head ? '0 0 10px' : '13px 0', borderBottom: head ? '2px solid currentColor' : '1px solid var(--line)', background: hi ? 'rgba(242,96,47,.08)' : undefined, alignItems: 'baseline' }}>
-      {cells.map((c, i) => <div key={i} className={head ? 'lbl' : ''} style={head ? { fontSize: 14, textTransform: 'uppercase', letterSpacing: '.08em' } : { fontSize: 20, lineHeight: 1.3 }}>{c}</div>)}
+      {cells.map((c, i) => <div key={i} className={head ? 'lbl' : ''} style={head ? { fontSize: 16, textTransform: 'uppercase', letterSpacing: '.08em' } : { fontSize: 20, lineHeight: 1.3 }}>{c}</div>)}
     </div>
   );
 }
@@ -85,7 +85,7 @@ export function P2Costo() {
         </svg>
       </Box>
       <Box x={1100} y={350} w={700} className="rv" d={3}>
-        <div className="lbl" style={{ textTransform: 'uppercase', letterSpacing: '.12em' }}>Cómo se pagó la fábrica ($31,46M)</div>
+        <div className="lbl" style={{ textTransform: 'uppercase', letterSpacing: '.12em' }}>Cómo se pagó la fábrica ($31,46M sin implantación · $32,19M con implantación)</div>
         <svg width="700" height="70" style={{ marginTop: 20 }}>
           <rect x="0" y="0" width={700 * (20 / 31.455)} height="44" fill="#D9363E" />
           <rect x={700 * (20 / 31.455) + 3} y="0" width={700 * (11.455 / 31.455) - 3} height="44" fill="#5B82FF" />
@@ -93,7 +93,7 @@ export function P2Costo() {
           <text x={700 * (20 / 31.455) + 16} y="29" fontSize="18" fontFamily={M} fill="#fff">Propios ≈$11,5M*</text>
         </svg>
         <div style={{ fontSize: 20, color: '#B9BECB', lineHeight: 1.4 }}>Préstamo al 6,3% a 12 años · dividendos 80% → 50% · <span className="risk">endeudamiento 0,61, el más alto del sector</span></div>
-        <div className="lbl" style={{ fontSize: 14, marginTop: 6 }}>* derivado: inversión − préstamo</div>
+        <div className="lbl" style={{ fontSize: 16, marginTop: 6 }}>* derivado: inversión − préstamo (con implantación, ≈$12,2M propios)</div>
         <div style={{ marginTop: 40, borderTop: '1px solid rgba(243,240,232,.16)', paddingTop: 20 }}>
           <div className="lbl" style={{ textTransform: 'uppercase', letterSpacing: '.12em', color: 'var(--decision)' }}>Lo que aprendimos</div>
           <div style={{ fontSize: 22, lineHeight: 1.4, marginTop: 14 }}><b>Innovación premia la mejora, no el nivel.</b> <span style={{ color: '#B9BECB' }}>Sostener 7 / 5 / 5 costó 61 puntos.</span></div>

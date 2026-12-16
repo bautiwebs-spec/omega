@@ -63,7 +63,7 @@ body.print { overflow: visible; background: #fff; }
 
 /* ---------- tables (annex) ---------- */
 table.t { border-collapse: collapse; width: 100%; font-size: 19px; }
-table.t th { font: 500 14px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mute); text-align: right; padding: 0 12px 12px; border-bottom: 2px solid var(--ink); vertical-align: bottom; }
+table.t th { font: 500 15px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mute); text-align: right; padding: 0 12px 12px; border-bottom: 2px solid var(--ink); vertical-align: bottom; }
 table.t td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 table.t th:first-child, table.t td:first-child { text-align: left; padding-left: 0; }
 table.t tr.hi td { background: rgba(47,91,255,.07); }
@@ -79,7 +79,7 @@ table.t td.neg { color: var(--risk); }
 .dark .thread .n { background: var(--night); }
 .thread .n.on { opacity: 1; border-color: var(--omega); background: var(--omega); }
 .thread .n.now { opacity: 1; border-color: var(--decision); background: var(--decision); box-shadow: 0 0 0 7px rgba(242,96,47,.18); }
-.thread .t { position: absolute; top: 26px; transform: translateX(-50%); font: 500 14px var(--mono); letter-spacing: .08em; opacity: .45; white-space: nowrap; }
+.thread .t { position: absolute; top: 26px; transform: translateX(-50%); font: 500 16px var(--mono); letter-spacing: .08em; opacity: .45; white-space: nowrap; }
 .thread .t.now { opacity: 1; color: var(--decision); }
 
 /* ---------- motion ---------- */

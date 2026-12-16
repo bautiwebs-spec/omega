@@ -10,7 +10,7 @@ const upper = { textTransform: 'uppercase' as const, letterSpacing: '.12em' };
 function Row({ cells, head, w }: { cells: ReactNode[]; head?: boolean; w: string }) {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: w, gap: 18, padding: head ? '0 0 10px' : '13px 0', borderBottom: head ? '2px solid currentColor' : '1px solid var(--line)', alignItems: 'baseline' }}>
-      {cells.map((c, i) => <div key={i} className={head ? 'lbl' : ''} style={head ? { fontSize: 14, ...upper, letterSpacing: '.08em' } : { fontSize: 20, lineHeight: 1.3 }}>{c}</div>)}
+      {cells.map((c, i) => <div key={i} className={head ? 'lbl' : ''} style={head ? { fontSize: 16, ...upper, letterSpacing: '.08em' } : { fontSize: 20, lineHeight: 1.3 }}>{c}</div>)}
     </div>
   );
 }
@@ -27,7 +27,7 @@ function Opening({ num, label, q, a, bg, numColor, fg = '#F3F0E8', comp, childre
       <Box x={120} y={360} w={w - 200} className="rv" d={2}>
         <div style={{ fontSize: 42, fontWeight: 500, lineHeight: 1.1, letterSpacing: '-.025em' }}>{q}</div>
         <div className="mono" style={{ fontSize: 17, marginTop: 20, color: numColor, ...upper }}>→ {a}</div>
-        {comp && <div style={{ fontSize: 16, lineHeight: 1.4, marginTop: 16, opacity: 0.85 }}><span className="mono" style={{ fontSize: 13, ...upper, letterSpacing: '.1em', color: numColor }}>Competencia · </span>{comp}</div>}
+        {comp && <div style={{ fontSize: 16, lineHeight: 1.4, marginTop: 16, opacity: 0.85 }}><span className="mono" style={{ fontSize: 16, ...upper, letterSpacing: '.1em', color: numColor }}>Competencia · </span>{comp}</div>}
       </Box>
       {children}
     </Panel>
@@ -53,7 +53,7 @@ export function P1Decision() {
         <Box x={120} y={740} w={500} className="rv" d={3}>
           {alts.map(([t, h, x]) => (
             <div key={t} style={{ borderTop: '1px solid rgba(243,240,232,.16)', padding: '12px 0' }}>
-              <span className="mono" style={{ fontSize: 13, color: '#8C93A6', ...upper }}>{t} · </span>
+              <span className="mono" style={{ fontSize: 16, color: '#8C93A6', ...upper }}>{t} · </span>
               <b style={{ fontSize: 18 }}>{h}</b>
               <div style={{ fontSize: 16, color: '#B9BECB', marginTop: 4 }}>{x}</div>
             </div>
@@ -143,11 +143,11 @@ export function P2Seleccion() {
     <>
       <Opening num="02" label="Período 2 · 2027" q="¿Dónde crecer y dónde producir?" a="USA y Canadá, con fábrica propia" comp="en USA, Gama era el único rival y el sector atendía solo el 61–64% de la demanda." bg="#F2602F" numColor="#FFFFFF" fg="#FFFFFF">
         <Box x={120} y={720} w={500} className="rv" d={3}>
-          <div className="mono" style={{ fontSize: 14, opacity: 0.8, ...upper }}>Dónde construir · inversión</div>
+          <div className="mono" style={{ fontSize: 16, opacity: 0.8, ...upper }}>Dónde construir · inversión</div>
           {fab.map(([n, v, x, ok]) => (
             <div key={n} style={{ borderTop: '1px solid rgba(255,255,255,.35)', padding: '10px 0', marginTop: 4, opacity: ok ? 1 : 0.72 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 19 }}><b>{n}{ok ? ' ✓' : ''}</b><span className="mono">{v}</span></div>
-              <div style={{ fontSize: 15, marginTop: 3 }}>{x}</div>
+              <div style={{ fontSize: 16, marginTop: 3 }}>{x}</div>
             </div>
           ))}
         </Box>
@@ -186,7 +186,7 @@ export function P3() {
     <>
       <Opening num="03" label="Período 3 · 2028" q="¿Cómo seguir creciendo sin gastar más?" a="Mismo presupuesto, mejor repartido" comp="Gama subió a la referencia (200 / 60 / 650) y quedamos los más baratos de USA sin bajar precio." bg="#2F5BFF" numColor="#FFFFFF">
         <Box x={120} y={720} w={500} className="rv" d={3}>
-          <div className="mono" style={{ fontSize: 14, color: 'rgba(255,255,255,.7)', ...upper }}>Presupuesto estratégico · $M · total 9,6</div>
+          <div className="mono" style={{ fontSize: 16, color: 'rgba(255,255,255,.7)', ...upper }}>Presupuesto estratégico · $M · total 9,6</div>
           {mv.map(([a, b, c]) => (
             <div key={a} style={{ display: 'grid', gridTemplateColumns: '170px 1fr 90px', borderTop: '1px solid rgba(255,255,255,.25)', padding: '12px 0', marginTop: 6, fontSize: 20, alignItems: 'baseline' }}>
               <b>{a}</b><span className="mono" style={{ fontSize: 17, opacity: 0.8 }}>{b}</span><span className="mono" style={{ fontSize: 22, textAlign: 'right' }}>{c}</span>
@@ -228,7 +228,7 @@ export function P4Decision() {
   ];
   return (
     <>
-      <Opening num="04" label="Período 4 · 2029" q="¿Qué producto deja más plata?" a="Subir precios y llenar las tres líneas" comp="Delta cobraba 250 / 72 / 710 y en USA había dos rivales nuevos: teníamos espacio para subir." bg="#141B2D" numColor="#35D0E8">
+      <Opening num="04" label="Período 4 · 2029" q="¿Qué producto deja más plata?" a="Subir precios y llenar las tres líneas" comp="Delta cobraba 250 / 72 / 710 y en USA aparecieron otras dos compañías (198/59/645 y 220/70/700): teníamos espacio para subir." bg="#141B2D" numColor="#35D0E8">
         <Box x={120} y={700} w={500} className="rv" d={3}>
           {dec4.map(([k, v]) => (
             <div key={k} style={{ display: 'grid', gridTemplateColumns: '150px 1fr', borderTop: '1px solid rgba(243,240,232,.14)', padding: '8px 0', fontSize: 16 }}>
@@ -244,11 +244,11 @@ export function P4Decision() {
       <svg width="1920" height="1080" className="abs" style={{ inset: 0 }} role="img" aria-label="Margen porcentual frente a margen por unidad, por producto">
         {[0, 100, 200, 300].map((v) => (
           <g key={v}><line x1={X0} x2={X1} y1={sy(v)} y2={sy(v)} stroke="#0E1424" strokeOpacity={v ? 0.08 : 0.5} />
-            <text x={X0 - 14} y={sy(v) + 5} fontSize="15" fontFamily={M} fill="#77746C" textAnchor="end">${v}</text></g>
+            <text x={X0 - 14} y={sy(v) + 5} fontSize="16" fontFamily={M} fill="#77746C" textAnchor="end">${v}</text></g>
         ))}
-        {[40, 45, 50, 55, 60, 65].map((v) => <text key={v} x={sx(v)} y={Y0 + 28} fontSize="15" fontFamily={M} fill="#77746C" textAnchor="middle">{v}%</text>)}
-        <text x={X1} y={Y0 + 54} fontSize="14" fontFamily={M} fill="#77746C" textAnchor="end">MARGEN % (2028) →</text>
-        <text x={X0 - 60} y={Y1 - 26} fontSize="14" fontFamily={M} fill="#77746C">↑ MARGEN POR UNIDAD · TAMAÑO = MARGEN BRUTO TOTAL</text>
+        {[40, 45, 50, 55, 60, 65].map((v) => <text key={v} x={sx(v)} y={Y0 + 28} fontSize="16" fontFamily={M} fill="#77746C" textAnchor="middle">{v}%</text>)}
+        <text x={X1} y={Y0 + 54} fontSize="16" fontFamily={M} fill="#77746C" textAnchor="end">MARGEN % (2028) →</text>
+        <text x={X0 - 60} y={Y1 - 26} fontSize="16" fontFamily={M} fill="#77746C">↑ MARGEN POR UNIDAD · TAMAÑO = MARGEN BRUTO TOTAL</text>
         {prod.map(([n, p, u, m], i) => {
           const left = p > 60;
           const tx = left ? sx(p) - r(m) - 14 : sx(p) + r(m) + 14;
@@ -256,12 +256,12 @@ export function P4Decision() {
             <g key={n} className="rv" style={d(3 + i)}>
               <circle cx={sx(p)} cy={sy(u)} r={r(m)} fill={u > 200 ? '#F2602F' : p > 60 ? '#0E1424' : '#B9B3A6'} fillOpacity={0.9} />
               <text x={tx} y={sy(u) - 4} fontSize="21" fontWeight="600" fill="#0E1424" textAnchor={left ? 'end' : 'start'}>{n}</text>
-              <text x={tx} y={sy(u) + 22} fontSize="15" fontFamily={M} fill="#3D3C38" textAnchor={left ? 'end' : 'start'}>{dec(p, 1)}% · ≈${u}/u · bruto ≈${dec(m, 1)}M</text>
+              <text x={tx} y={sy(u) + 22} fontSize="16" fontFamily={M} fill="#3D3C38" textAnchor={left ? 'end' : 'start'}>{dec(p, 1)}% · ≈${u}/u · bruto ≈${dec(m, 1)}M</text>
             </g>
           );
         })}
       </svg>
-      <Box x={800} y={930} w={1000} className="lbl rv" d={7} style={{ fontSize: 15 }}>Cada planta tiene capacidad separada por producto: producir menos PE no libera capacidad para DH.</Box>
+      <Box x={800} y={930} w={1000} className="lbl rv" d={7} style={{ fontSize: 16 }}>Cada planta tiene capacidad separada por producto: producir menos PE no libera capacidad para DH.</Box>
       <Thread now={4} left={800} />
     </>
   );
@@ -273,7 +273,7 @@ export function P4Resultado() {
     <>
       <Eyebrow num="04" rest="Período 4 · Resultados" />
       <Source>Plan 5 §0, §4 · Informe 5 §3 (columna 2029) · planilla D4</Source>
-      <Title w={1560} size={46}>Ganamos margen sin perder ventas <span className="sub">y quedamos a 5 puntos del primer puesto.</span></Title>
+      <Title w={1560} size={46}>Ganamos margen sin perder ventas totales (+0,4%) <span className="sub">y quedamos a 5 puntos del primer puesto.</span></Title>
       <Box x={120} y={290} w={700} className="rv" d={1}>
         <div className="mono" style={{ fontSize: 20, ...upper, color: 'var(--omega)' }}>Omega · 2°</div>
         <div className="big hl" style={{ fontSize: 190, letterSpacing: '-.055em' }}><Num v={3829} fmt={(x) => Math.round(x).toLocaleString('es-AR')} /></div>
@@ -335,13 +335,13 @@ export function P5Decision() {
             <g key={n} transform={`translate(${10 + i * 155} 0)`}>
               <rect className="grow" style={d(3 + i)} x="0" y={250 - sy(a)} width="58" height={sy(a)} fill="#8C93A6" />
               <rect className="grow" style={d(4 + i)} x="64" y={250 - sy(b)} width="58" height={sy(b)} fill="#5B82FF" />
-              <text x="29" y={242 - sy(a)} fontSize="15" fontFamily={M} fill="#F3F0E8" textAnchor="middle">{(a / 1000).toLocaleString('es-AR')}k</text>
-              <text x="93" y={242 - sy(b)} fontSize="15" fontFamily={M} fill="#F3F0E8" textAnchor="middle">{(b / 1000).toLocaleString('es-AR')}k</text>
+              <text x="29" y={242 - sy(a)} fontSize="16" fontFamily={M} fill="#F3F0E8" textAnchor="middle">{(a / 1000).toLocaleString('es-AR')}k</text>
+              <text x="93" y={242 - sy(b)} fontSize="16" fontFamily={M} fill="#F3F0E8" textAnchor="middle">{(b / 1000).toLocaleString('es-AR')}k</text>
               <text x="61" y="276" fontSize="16" fontFamily={M} fill="#8C93A6" textAnchor="middle">{n}</text>
             </g>
           ))}
         </svg>
-        <div className="lbl" style={{ fontSize: 15 }}><span style={{ color: '#8C93A6' }}>■</span> sin atender (72% / 70% / 73% cubierto) <span style={{ color: '#5B82FF' }}>■</span> una HighTechnology</div>
+        <div className="lbl" style={{ fontSize: 16 }}><span style={{ color: '#8C93A6' }}>■</span> sin atender (72% / 70% / 73% cubierto) <span style={{ color: '#5B82FF' }}>■</span> una HighTechnology</div>
       </Box>
       <Box x={1330} y={340} w={470} className="rv" d={5}>
         <div className="lbl" style={{ ...upper, color: 'var(--decision)' }}>Pasivo y patrimonio de OMEGA ($M)</div>
@@ -349,11 +349,11 @@ export function P5Decision() {
           {bal.map(([y, pas, pat, rr], i) => (
             <g key={y} transform={`translate(0 ${i * 135 + 6})`}>
               <text x="0" y="22" fontSize="22" fontWeight="600" fill="#F3F0E8">{y}</text>
-              <text x="0" y="46" fontSize="14" fontFamily={M} fill="#8C93A6">ratio {rr}</text>
-              <rect className="growx" style={d(6 + i)} x="90" y="4" width={sb(pas)} height="30" fill="#D9363E" />
-              <text x={98 + sb(pas)} y="25" fontSize="14" fontFamily={M} fill="#F3F0E8">pasivo ${dec(pas, 1)}M</text>
-              <rect className="growx" style={d(7 + i)} x="90" y="42" width={sb(pat)} height="30" fill="#35D0E8" />
-              <text x="98" y="104" fontSize="14" fontFamily={M} fill="#8C93A6">{i ? '' : '≈'}patrimonio ${dec(pat, 1)}M</text>
+              <text x="0" y="46" fontSize="16" fontFamily={M} fill="#8C93A6">ratio {rr}</text>
+              <rect className="growx" style={d(6 + i)} x="108" y="4" width={sb(pas)} height="30" fill="#D9363E" />
+              <text x={116 + sb(pas)} y="25" fontSize="16" fontFamily={M} fill="#F3F0E8">pasivo ${dec(pas, 1)}M</text>
+              <rect className="growx" style={d(7 + i)} x="108" y="42" width={sb(pat)} height="30" fill="#35D0E8" />
+              <text x="116" y="104" fontSize="16" fontFamily={M} fill="#8C93A6">{i ? '' : '≈'}patrimonio ${dec(pat, 1)}M</text>
             </g>
           ))}
         </svg>
@@ -411,7 +411,7 @@ export const TABLERO: [string, string[]][] = [
   ['Tecnología', ['$0,75M · nivel 7 → 8', '$0,85M · 8 → 9 (tres plantas)', '$1,0M · 9 → 10, el máximo', '$0,4M · mantenimiento', '$0,5M · cuatro plantas']],
   ['Capacitación', ['$0,7M · innovación y marketing', '$0,9M · logística internacional primero', '$0,9M · dirección, logística y marketing', '$0,9M · compras, marketing e innovación', '$0,9M · + logística internacional (cuarta planta)']],
   ['Financiación', ['Sin préstamo · dividendos 80%', 'Préstamo LP $20M · dividendos 50%', 'Sin préstamo · 50%', 'Sin préstamo · 30%', 'Sin préstamo · 20%']],
-  ['Informes', ['USA, UE, Japón y demanda ($70k)', 'USA, Japón, demanda y promoción ($60k)', 'USA, demanda y comparativa ($40k)', 'Japón, USA y demanda ($50k)', 'Ninguno: llegarían tarde']],
+  ['Informes', ['USA, UE, Japón y demanda ($70k)', 'USA, Japón, demanda y promoción (plan: $60k)', 'Planificados: USA, demanda y comparativa (plan: $40k)', 'Japón, USA y demanda ($50k)', 'Ninguno: llegarían tarde']],
 ];
 export const TABLERO_RES = ['3.483 · 2°', '3.560 · 2°', '3.769 · 1°', '3.829 · 2°', '3.847 · 2°'];
 
@@ -438,7 +438,7 @@ export function Tablero() {
           {res.map((x, i) => <span key={i} className="mono" style={{ fontSize: 17, fontWeight: 600, color: i === 2 ? 'var(--decision)' : 'var(--omega)' }}>{x}</span>)}
         </div>
       </Box>
-      <Box x={120} y={1000} w={1680} className="rv lbl" d={12} style={{ fontSize: 15 }}>
+      <Box x={120} y={1000} w={1680} className="rv lbl" d={12} style={{ fontSize: 16 }}>
         Las dos grandes decisiones (columnas destacadas) fueron las fábricas; el resto de las áreas se ajustó cada período para llenarlas, venderlas y pagarlas.
       </Box>
     </>

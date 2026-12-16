@@ -20,7 +20,7 @@ export function GanarVsValer() {
           <rect x="330" width="14" height="14" fill="#fff" /><text x="352" y="13" fill="rgba(255,255,255,.8)">Valor de la compañía</text>
         </g>
         <line x1={X + sx(8)} x2={X + sx(8)} y1="405" y2="935" stroke="#fff" strokeOpacity=".7" strokeDasharray="4 5" />
-        <text x={X + sx(8) + 8} y="955" fontSize="14" fontFamily={M} fill="rgba(255,255,255,.85)">8%: objetivo del manual para el valor · misma escala</text>
+        <text x={X + sx(8) + 8} y="955" fontSize="16" fontFamily={M} fill="rgba(255,255,255,.85)">8%: objetivo del manual para el valor · misma escala</text>
         {rows.map(([p, r, v], i) => {
           const y = 415 + i * 104;
           return (
@@ -62,7 +62,7 @@ export function Balance() {
     { t: 'Nos costó', c: 'var(--risk)', i: [
       ['Sostener la innovación en P2', '−61 puntos en el parámetro'],
       ['Préstamo de $20M', 'bastaban $13M a $14M; el ratio más alto del sector'],
-      ['Precios quietos en P2 y P3', 'con la demanda 60% mayor: 4° en margen'],
+      ['Precios quietos en P2 y P3', 'con la demanda sobre la capacidad (60% más en 2028): 4° en margen'],
       ['Producción 2030 vendida en Japón', 'logística +78,4%'],
     ] },
     { t: 'Cambiaríamos', c: 'var(--decision)', i: [
@@ -101,12 +101,12 @@ export function Balance() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr) 260px', gap: 0, background: '#0E1424', color: '#F3F0E8' }}>
           {chain.map(([k, v], i) => (
             <div key={k} style={{ padding: '18px 26px', borderRight: '1px solid rgba(243,240,232,.15)', position: 'relative' }}>
-              <div className="mono" style={{ fontSize: 15, letterSpacing: '.12em', textTransform: 'uppercase', color: '#35D0E8' }}>0{i + 1} · {k} →</div>
+              <div className="mono" style={{ fontSize: 16, letterSpacing: '.12em', textTransform: 'uppercase', color: '#35D0E8' }}>0{i + 1} · {k} →</div>
               <div style={{ fontSize: 17, lineHeight: 1.36, marginTop: 8, color: '#D6D9E0' }}>{v}</div>
             </div>
           ))}
           <div style={{ padding: '18px 26px', background: '#2F5BFF' }}>
-            <div className="mono" style={{ fontSize: 15, letterSpacing: '.12em', textTransform: 'uppercase' }}>= Valor</div>
+            <div className="mono" style={{ fontSize: 16, letterSpacing: '.12em', textTransform: 'uppercase' }}>= Valor</div>
             <div style={{ fontSize: 17, lineHeight: 1.36, marginTop: 8 }}>Cada área decide sobre las demás.</div>
           </div>
         </div>
@@ -148,11 +148,11 @@ export function Cierre() {
       ))}
       <Box x={1060} y={860} w={740} className="rv" d={11} style={{ color: '#F3F0E8' }}>
         <div style={{ fontSize: 36, lineHeight: 1.15, letterSpacing: '-.02em', fontWeight: 500 }}><span style={{ color: '#5B82FF' }}>Ω</span> Ninguna decisión es de un área sola.</div>
-        <div style={{ fontSize: 18, color: '#8C93A6', marginTop: 14 }}>La deuda de la expansión fue lo que nos separó del primer puesto.</div>
+        <div style={{ fontSize: 18, color: '#8C93A6', marginTop: 14 }}>La deuda de la expansión fue la mayor diferencia con el primer puesto.</div>
       </Box>
       <Box x={120} y={880} w={780} className="rv" d={12}>
         <div style={{ fontSize: 20, color: '#3D3C38' }}>{TEAM.join(' · ')}</div>
-        <div className="lbl" style={{ marginTop: 10, fontSize: 14 }}>Fuente: Diagnóstico · Informe 5 §3b, §7</div>
+        <div className="lbl" style={{ marginTop: 10, fontSize: 16 }}>Fuente: Diagnóstico · Informe 5 §3b, §7</div>
       </Box>
     </>
   );
