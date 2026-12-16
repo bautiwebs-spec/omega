@@ -85,7 +85,7 @@ export function P2Costo() {
         </svg>
       </Box>
       <Box x={1100} y={350} w={700} className="rv" d={3}>
-        <div className="lbl" style={{ textTransform: 'uppercase', letterSpacing: '.12em' }}>Cómo se pagó la fábrica ($31,46M sin implantación · $32,19M con implantación)</div>
+        <div className="lbl" style={{ textTransform: 'uppercase', letterSpacing: '.12em' }}>Cómo se pagó la fábrica ($31,46M planta y equipos, sin implantación · $32,19M con implantación)</div>
         <svg width="700" height="70" style={{ marginTop: 20 }}>
           <rect x="0" y="0" width={700 * (20 / 31.455)} height="44" fill="#D9363E" />
           <rect x={700 * (20 / 31.455) + 3} y="0" width={700 * (11.455 / 31.455) - 3} height="44" fill="#5B82FF" />

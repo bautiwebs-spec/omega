@@ -162,7 +162,7 @@ function ppMercadoJuega() {
     ['P1', 'Al decidir, Delta vendía a 224/68/680; durante el período subió a 242/70/710. Otros rivales se expandieron a UE y América Central y Sur.', 'Subimos solo TP (228 → 238); con la suba de Delta quedamos más baratos en TP y DH.', 'Japón 42,9% → 44,5%'],
     ['P2', 'En USA, Gama era el único rival; el sector atendía solo el 61–64% de la demanda. Luego subió a la referencia.', 'Entrar entre Gama y la referencia (195/59/640), con fábrica propia.', '85.769 u.; los más baratos de USA'],
     ['P3', 'Al decidir, Gama había vendido 7–12% menos en USA (2027). En 2028 aparecieron en USA otras dos compañías (198/59/645 y 220/70/700). Beta penalizada ×0,95.', 'Mantener precios y vender más en USA.', 'USA +36,2% · OMEGA 1°'],
-    ['P4', 'Delta en 250/72/710. Demanda propia 60% mayor que la capacidad.', 'Subir 3–5%; PE quedó en 74, sobre Delta (72).', 'Margen 50% · PE −14,9%'],
+    ['P4', 'Delta en 250/72/710. Demanda propia sobre la capacidad: TP 60%, PE 60%, DH 23%.', 'Subir 3–5%; PE quedó en 74, sobre Delta (72).', 'Margen 50% · PE −14,9%'],
     ['P5', 'Al decidir (2029): Delta tenía PE en 72, debajo de nuestro 74; Beta nos sacaba 68 puntos en Endeudamiento y Solvencia.', 'Invertir con caja e igualar PE a Delta (72).', '+44,7%; Beta ganó $40,5M y Delta subió a 258/73/720: 2° a 44 pts'],
   ], 120, 320, [70, 470, 380, 260], { fontSize: 8.5, rowH: 84, left: true });
   txt(s, 'Movimientos observados en los informes; las intenciones de los rivales no se conocen.', 120, 950, 1180, 24, { fontSize: 8, color: C.muteD });
@@ -179,7 +179,7 @@ function ppMarketing() {
   const t: Theme = 'light';
   const s = base(t, { acc: 'Acto 3', rest: 'Marketing' }, 'Diagnóstico §3, §5 · Planes 1–5 §3–§4 · Informes 1–5 §3c');
   title(s, t, 'Marketing: la diferenciación aplicada', 'a producto, precio, plaza y promoción.');
-  ([['Producto', 'INNOVACIÓN SIEMPRE ≥ REFERENCIA', 'Tres líneas; innovación 7/4/4 → 8/8/8 (la más alta del sector).\nMarca 55 → 96: el activo que sostiene el precio.'],
+  ([['Producto', 'INNOVACIÓN DESDE P1 ≥ REFERENCIA', 'Tres líneas; innovación 7/4/4 → 8/8/8 (la más alta del sector).\nMarca 55 → 96: el activo que sostiene el precio.'],
     ['Precio', 'CERCA DE LA REFERENCIA, NO DEL MÁS BARATO', 'Sube donde la demanda supera la capacidad (TP 228 → 250).\nEn USA se entra debajo de la referencia: la marca arranca en cero.'],
     ['Plaza', 'PRODUCIR DONDE SE VENDE', 'Japón y Corea → + USA y Canadá (renta 40.400, 55% Innov. + Conserv.).\nFlete local (cat. 1) y delegación comercial en USA (P5, $294.157).'],
     ['Promoción', 'INVERTIR DONDE TODAVÍA RINDE', '$3,7M → $7,0M. Prioridad de segmentos 7 / 6 / 8.\nCon la marca en 100 en Japón, el presupuesto se movió a USA.']] as string[][]).forEach(([k, sub, body], i) => {
@@ -518,7 +518,7 @@ function opening(s: S, num: string, label: string, q: string, a: string, bgc: st
     x: p(110), y: p(370), w: p(900), h: p(470), barDir: 'bar', chartColors: [C.omegaD], invertIfNegative: false, showValue: true, dataLabelColor: C.white, dataLabelFontSize: 9,
     ...axisTxt(true), catAxisLabelPos: 'low', catAxisOrientation: 'maxMin', valAxisHidden: true, valGridLine: { style: 'none' } as any, showLegend: false, barGapWidthPct: 45,
   } as any);
-  txt(s, 'CÓMO SE PAGÓ LA FÁBRICA ($31,46M SIN IMPLANTACIÓN · $32,19M CON IMPLANTACIÓN)', 1100, 340, 700, 22, { fontSize: 8.5, color: C.muteD, charSpacing: 2.5 });
+  txt(s, 'CÓMO SE PAGÓ LA FÁBRICA ($31,46M PLANTA Y EQUIPOS, SIN IMPLANTACIÓN · $32,19M CON IMPLANTACIÓN)', 1100, 340, 700, 22, { fontSize: 8.5, color: C.muteD, charSpacing: 2.5 });
   rect(s, 1100, 378, 445, 44, C.risk); rect(s, 1548, 378, 252, 44, C.omegaD);
   txt(s, 'Préstamo LP $20M · 64%', 1114, 378, 430, 44, { fontSize: 9.5, color: 'FFFFFF', valign: 'middle' });
   txt(s, 'Propios ≈$11,5M*', 1560, 378, 240, 44, { fontSize: 9.5, color: 'FFFFFF', valign: 'middle' });
@@ -705,7 +705,7 @@ ppPrecios();
     txt(s, [{ text: nm + '\n', options: { bold: true, fontSize: 11 } }, { text: l, options: { fontSize: 15, bold: true, color: C.omega } }], 1180, y + 14, 300, 120, { color: C.ink });
     s.addChart(pptx.ChartType.line, [{ name: nm, labels: [...SHORT], values: v }], { x: p(1470), y: p(y + 6), w: p(330), h: p(150), chartColors: [C.omega], lineSize: 2, lineDataSymbol: 'none', catAxisHidden: true, valAxisHidden: true, valGridLine: { style: 'none' } as any, catAxisLineShow: false, showLegend: false, valAxisMinVal: Math.min(...v) * 0.9 } as any);
   });
-  txt(s, 'Posicionamiento: innovación 8 / 8 / 8 frente a referencias de Japón 7 / 6 / 6 y USA 7 / 6 / 5. Esa ventaja, con la marca en 96, sostuvo precios cerca de la referencia (TP Japón 228 → 250).', 1180, 880, 620, 80, { fontSize: 9.5, color: C.ink2 });
+  txt(s, 'Posicionamiento: innovación 8 / 8 / 8 frente a referencias de Japón 7 / 6 / 6 y USA 7 / 6 / 5 (referencias usadas en el Plan de Decisiones 5). Esa ventaja, con la marca en 96, sostuvo precios cerca de la referencia (TP Japón 228 → 250).', 1180, 880, 620, 80, { fontSize: 9.5, color: C.ink2 });
   notes(s, 'comercial');
 }
 

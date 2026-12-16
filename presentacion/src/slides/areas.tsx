@@ -14,7 +14,7 @@ export function MercadoJuega() {
     ['P1', 'Al decidir, Delta vendía a 224 / 68 / 680; durante el período subió a 242 / 70 / 710. Otros rivales se expandieron a UE y América Central y Sur.', 'Subimos solo TP (228 → 238); con la suba de Delta quedamos más baratos que ella en TP y DH.', 'Japón: 42,9% → 44,5%'],
     ['P2', 'En USA, Gama era el único rival y el sector atendía solo el 61–64% de la demanda. Luego subió a la referencia.', 'Entrar entre Gama y la referencia (195 / 59 / 640), con fábrica propia.', '85.769 u. y los más baratos de USA'],
     ['P3', 'Al decidir, Gama había vendido 7–12% menos unidades en USA (2027). En 2028 aparecieron en USA otras dos compañías (198/59/645 y 220/70/700). Beta penalizada ×0,95.', 'Mantener precios y vender más en USA en lugar de enviar a Japón.', 'USA +36,2% · OMEGA 1° en valor'],
-    ['P4', 'Delta en 250 / 72 / 710. La demanda propia superaba la capacidad en 60%.', 'Subir 3–5% sin pasar al más caro. PE quedó en 74, sobre Delta (72).', 'Margen 50% · PE Japón −14,9%'],
+    ['P4', 'Delta en 250 / 72 / 710. La demanda propia superaba la capacidad: TP 60%, PE 60%, DH 23%.', 'Subir 3–5% sin pasar al más caro. PE quedó en 74, sobre Delta (72).', 'Margen 50% · PE Japón −14,9%'],
     ['P5', 'Al decidir (2029): Delta tenía PE en 72, debajo de nuestro 74, y Beta nos sacaba 68 puntos en Endeudamiento y Solvencia.', 'Invertir con caja (no deuda) e igualar PE a Delta (72).', 'Resultado +44,7%; Beta ganó $40,5M y Delta subió a 258/73/720: 2° a 44 pts'],
   ];
   const bars: [string, number | null, number | null][] = [['P1', 5.99, 9.93], ['P2', 11.94, 25.42], ['P3', 14.58, 26.42], ['P4', 17.53, null], ['P5', 25.37, 40.5]];
@@ -63,7 +63,7 @@ export function MercadoJuega() {
 /* Marketing: las cuatro P */
 export function Marketing4P() {
   const P: [string, string, string[]][] = [
-    ['Producto', 'Innovación siempre ≥ referencia', ['Tres líneas; innovación 7/4/4 → 8/8/8 (la más alta del sector).', 'Marca 55 → 96: el activo que sostiene el precio.']],
+    ['Producto', 'Innovación desde P1 ≥ referencia', ['Tres líneas; innovación 7/4/4 → 8/8/8 (la más alta del sector).', 'Marca 55 → 96: el activo que sostiene el precio.']],
     ['Precio', 'Cerca de la referencia, no del más barato', ['Sube donde la demanda supera la capacidad (TP 228 → 250).', 'En USA se entra debajo de la referencia porque la marca arranca en cero.']],
     ['Plaza', 'Producir donde se vende', ['Japón y Corea → + USA y Canadá (renta 40.400, 55% Innov. + Conserv.).', 'Flete local (cat. 1) y delegación comercial en USA (P5, $294.157).']],
     ['Promoción', 'Invertir donde todavía rinde', ['$3,7M → $7,0M. Prioridad de segmentos 7 / 6 / 8.', 'Con la marca en 100 en Japón, el presupuesto se movió a USA.']],

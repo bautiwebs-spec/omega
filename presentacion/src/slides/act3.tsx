@@ -160,7 +160,7 @@ export function Comercial() {
           </div>
         ))}
         <div className="rv" style={{ ...d(9), borderTop: '2px solid #0E1424', paddingTop: 14, fontSize: 19, lineHeight: 1.4 }}>
-          <b>Posicionamiento:</b> innovación 8 / 8 / 8 frente a referencias de Japón 7 / 6 / 6 y USA 7 / 6 / 5. Esa ventaja, con la marca en 96, sostuvo precios cerca de la referencia (TP Japón 228 → 250).
+          <b>Posicionamiento:</b> innovación 8 / 8 / 8 frente a referencias de Japón 7 / 6 / 6 y USA 7 / 6 / 5 (referencias usadas en el Plan de Decisiones 5). Esa ventaja, con la marca en 96, sostuvo precios cerca de la referencia (TP Japón 228 → 250).
         </div>
       </Box>
     </>
